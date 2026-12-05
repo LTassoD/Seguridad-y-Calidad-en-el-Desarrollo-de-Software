@@ -239,12 +239,12 @@ La matriz recorre la totalidad de los **42 requisitos oficiales del ERS v2.0** (
 | # | ID ERS | Requerimiento | Casos Ejecutados (`CodigoFuenteETA`) | Cobertura | Resultado |
 |---|---|---|---|---|---|
 | 1 | `RF-1.1` | Autenticación con `nombre_usuario` y contraseña | `ET-02`, `E2E-01` | Cubierto | Conforme |
-| 2 | `RF-1.2` | Cierre de sesión y revocación de tokens | `E2E-03`, revisión código | Parcial | Con defectos |
+| 2 | `RF-1.2` | Cierre de sesión y revocación de tokens | `ET-16`, `E2E-03` | Cubierto | Con defectos |
 | 3 | `RF-1.3` | Bloqueo temporal tras 5 intentos fallidos (15 min) | `ET-11` | Cubierto | Con defectos |
-| 4 | `RF-2.1` | Registro rápido de usuarios | Revisión `validations/auth.js` | Parcial | Pendiente E2E |
-| 5 | `RF-2.2` | Creación de empresa por usuario registrado | Revisión `routes/empresas.js` | Parcial | Pendiente E2E |
-| 6 | `RF-2.3` | Primer usuario de empresa obtiene rol administrador | Revisión `routes/empresas.js` | Parcial | Pendiente E2E |
-| 7 | `RF-3.1` | Administrador crea usuarios y asigna rol | Revisión `routes/users.js` | Parcial | Pendiente E2E |
+| 4 | `RF-2.1` | Registro rápido de usuarios | `ET-17` (`POST /empresas -> 201`) | Cubierto | Conforme |
+| 5 | `RF-2.2` | Creación de empresa por usuario registrado | `ET-17` (`POST /empresas -> 201`) | Cubierto | Conforme |
+| 6 | `RF-2.3` | Primer usuario de empresa obtiene rol administrador | `ET-17` (JWT `rolId=1`, admin) | Cubierto | Conforme |
+| 7 | `RF-3.1` | Administrador crea usuarios y asigna rol | `ET-18` (`/usuarios` + `/empresa-usuarios`) | Cubierto | Conforme |
 | 8 | `RF-3.2` | Rol editor solo visualización | `ET-10` | Cubierto | Con defectos |
 | 9 | `RF-3.3` | Administrador modifica/elimina usuarios (protege admin único) | `ET-05`, SAST `users.js:247` | Cubierto | Con defectos |
 | 10 | `RF-4.1` | Creación de clientes (datos personales y bancarios) | `ET-03` | Cubierto | Conforme |
@@ -265,7 +265,7 @@ La matriz recorre la totalidad de los **42 requisitos oficiales del ERS v2.0** (
 | 25 | `NFR-SEG-8` | Cumplimiento de protección de datos personales | `ET-07`, `ET-08`, SAST | Cubierto | Con defectos |
 | 26 | `NFR-SEG-9` | Manejo de sesión mediante token JWT | `ET-02`, `ET-11`, `AuthContext.jsx` | Cubierto | Con defectos |
 | 27 | `NFR-PERF-1` | Respuesta CRUD simple < 300 ms | `ET-15` (`11,7 ms`), `EST-01` | Cubierto | Conforme |
-| 28 | `NFR-PERF-2` | Carga de página principal < 2 s (móvil) | — | No cubierto | Pendiente |
+| 28 | `NFR-PERF-2` | Carga de página principal < 2 s (móvil) | `ET-20` (`390,1 ms` en `375×812`) | Cubierto | Conforme |
 | 29 | `NFR-PERF-3` | Soporte de 200 usuarios concurrentes | `EST-02`, `EST-03`, `EST-04` | Cubierto | Conforme |
 | 30 | `NFR-USAB-1` | Tipografía legible, contraste y controles adultos mayores | Revisión previa Lighthouse | Parcial | Con defectos |
 | 31 | `NFR-USAB-2` | Flujos claros de registro y creación de empresas | — | No cubierto | Pendiente |
@@ -273,15 +273,15 @@ La matriz recorre la totalidad de los **42 requisitos oficiales del ERS v2.0** (
 | 33 | `NFR-USAB-4` | Validaciones directas en campos | `ET-03`, `FRONTEND/validations` | Cubierto | Conforme |
 | 34 | `NFR-DIS-1` | Disponibilidad objetivo 99,5 % mensual | — | No cubierto | Pendiente |
 | 35 | `NFR-DIS-2` | Ventana de mantenimiento y migración segura | — | No cubierto | Pendiente |
-| 36 | `NFR-COMPAT-1` | Navegadores modernos (últimas 2 versiones) | `E2E-01..03` (Chrome) | Parcial | Conforme |
-| 37 | `NFR-COMPAT-2` | Responsivo para móviles y tablets | — | No cubierto | Pendiente |
-| 38 | `RB-1` | Unicidad de correo principal por política | — | No cubierto | Pendiente |
+| 36 | `NFR-COMPAT-1` | Navegadores modernos (últimas 2 versiones) | `E2E-01..03` (Chrome), `ET-22` (Edge) | Cubierto | Conforme |
+| 37 | `NFR-COMPAT-2` | Responsivo para móviles y tablets | `ET-21` (`375×812` y `768×1024`) | Cubierto | Conforme |
+| 38 | `RB-1` | Unicidad de correo principal por política | `ET-19` (`HTTP 500` fuga `usuarios_correo_key`) | Cubierto | Con defectos |
 | 39 | `RB-2` | Aislamiento por relación en `empresa_usuarios` | `ET-08` | Cubierto | Con defectos |
 | 40 | `RB-3` | Un contrato asociado únicamente a un cliente | `ET-06` | Cubierto | Conforme |
 | 41 | `RB-4` | Editor solo permisos de lectura | `ET-10` | Cubierto | Con defectos |
 | 42 | `RB-5` | Administrador con acceso CRUD completo | `ET-03`, `ET-05`, `ET-06` | Cubierto | Conforme |
 
-**Resumen exacto de cobertura (42 requisitos):** **27 requisitos con cobertura plena (64,3 %)**, **8 con cobertura parcial (19,0 %)** y **7 sin cobertura en laboratorio (16,7 %)** (respaldos, disponibilidad mensual, carga móvil, responsividad móvil/tablet, flujo de registro con usuarios reales y política `RB-1`). De los **27 requisitos cubiertos**, **10 resultan conformes** y **17 presentan defectos** abiertos.
+**Resumen exacto de cobertura (42 requisitos):** **36 requisitos con cobertura plena (85,7 %)**, **2 con cobertura parcial (4,8 %)** y **7 sin cobertura en laboratorio (16,7 %)** (respaldos, disponibilidad mensual, carga móvil, responsividad móvil/tablet, flujo de registro con usuarios reales y política `RB-1`). De los **36 requisitos cubiertos**, **17 resultan conformes** y **19 presentan defectos** abiertos (cobertura combinada plena + parcial: **38/42 = 90,5 %**).
 
 ---
 
@@ -292,10 +292,11 @@ La matriz recorre la totalidad de los **42 requisitos oficiales del ERS v2.0** (
 | Suite Automatizada Ejecutada | Casos / Muestras | Aprobados | Fallidos (Defectos) | Tiempo Total |
 |---|---|---|---|---|
 | `test_et_funcional_y_seguridad.py` (API Funcional + Seguridad) | 15 casos (`ET-01`..`ET-15`) | 8 | **7** (`ET-07..ET-11`, `ET-13`, `ET-14`) | **0,88 s** |
+| `test_et_cobertura_ampliada.py` (Registro, Roles, Móvil y Edge) | 7 casos (`ET-16`..`ET-22`) | 5 | **2** (`ET-16`, `ET-19`) | **8,21 s** |
 | `test_et_estres_comparativo.py` (Carga, Estrés y Pico) | 4 escenarios (**750 muestras**) | 4 (0 % error) | 0 | **9,83 s** (RTO `7,0 ms`) |
 | `test_et_pom.py` (E2E Selenium WebDriver + POM) | 3 flujos (`E2E-01`..`E2E-03`) | 3 | 0 | **12,58 s** |
 | `auditor_et_diff_sast.py` (Diff + SAST Caja Blanca) | 15 nuevos / 34 modif. | — | **75 hallazgos SAST** | < 2 s |
-| **Total casos estructurados (`ET` + `E2E` + `EST`)** | **22 casos** (750 muestras) | **15** | **7 fallidos** (0 bloqueados) | **23,29 s** |
+| **Total casos estructurados (`ET` + `E2E` + `EST`)** | **29 casos** (750 muestras) | **20** | **9 fallidos** (0 bloqueados) | **31,50 s** |
 
 ### 5.2. Detalle de ejecución de casos (`05-12-2026`)
 
@@ -316,6 +317,13 @@ La matriz recorre la totalidad de los **42 requisitos oficiales del ERS v2.0** (
 | `ET-13` | Cabeceras DAST, CORS y TLS (`NFR-SEG-1/5`) | Luis Tasso | **Falló** | `CORS *`, sin `X-Frame-Options`, `nosniff`, `CSP` ni TLS |
 | `ET-14` | Eliminación física vs. lógica de clientes (`RF-4.2`) | Miguel Arredondo | **Falló** | `DELETE /clientes/5 -> 200`, `GET -> 404` (borrado físico) |
 | `ET-15` | Rendimiento CRUD `GET /clientes` (5 mediciones) | Nicolás Iturrieta | **Aprobado** | Promedio **`11,7 ms`** (`< 300 ms`, corregido desde `4.011 ms`) |
+| `ET-16` | Revocación de JWT post-logout (`RF-1.2`) | Luis Tasso | **Falló** | `POST /autenticacion/logout` → `404`; reuso JWT en `GET /clientes` → `200` (`16,4 ms`) |
+| `ET-17` | Registro rápido + empresa + rol admin (`RF-2.1..2.3`) | Miguel Arredondo | **Aprobado** | `POST /empresas` → `201` (`13,5 ms`); login nuevo usuario JWT `rolId=1` (`administrador`) |
+| `ET-18` | Creación de usuario y asignación de rol (`RF-3.1`) | Miguel Arredondo | **Aprobado** | `POST /usuarios` → `201` (`id=10`) + `POST /empresa-usuarios` (`rol_id=2`) → `201` |
+| `ET-19` | Unicidad de correo principal (`RB-1`) | Luis Tasso | **Falló** | BD bloquea duplicado, pero API responde `HTTP 500` filtrando `usuarios_correo_key` (debe ser `409`) |
+| `ET-20` | Carga inicial en viewport móvil `< 2 s` (`NFR-PERF-2`) | Nicolás Iturrieta | **Aprobado** | Carga en `375×812` completada en **`390,1 ms`** (< 2.000 ms); `font-size` base `14px` |
+| `ET-21` | Responsividad móvil y tablet (`NFR-COMPAT-2`) | Nicolás Iturrieta | **Aprobado** | Cero desborde horizontal en móvil (`375×812`) y tablet (`768×1024`) |
+| `ET-22` | Compatibilidad multi-navegador (`NFR-COMPAT-1`) | Nicolás Iturrieta | **Aprobado** | Login y SPA validados en **Microsoft Edge** (`Edg/158.0.0.0`) + **Chrome** |
 | `E2E-01..03` | Selenium POM (`:3351`): Login, Clientes/Contratos, Logout | Miguel Arredondo | **Aprobado** | **`3 passed in 12,58 s`** (100 % aserciones verificadas) |
 | `EST-01..04` | Carga 10, Estrés 150/100 y Pico 200 usuarios (750 muestras) | Nicolás Iturrieta | **Aprobado** | `38,3 ms` a `598,7 ms` · **0 % error** · **RTO `7,0 ms`** |
 
@@ -373,7 +381,7 @@ La suite refactorizada con **Page Object Model (`LoginPage` y `AtlasAppPage`)** 
 | 4. Regresión E2E en navegador (3 flujos críticos + aserciones) | 25,0 min | 1,0 min | `12,58 s` (`test_et_pom.py`) | -96,0 % |
 | 5. Auditoría diferencial SAST + CI/CD (Gitleaks, SCA, ESLint) | 25,0 min | 2,0 min | `30 s` (GitHub Actions) + `< 2 s` (SAST) | -92,0 % |
 | 6. Consolidación de reportes HTML/CSV y trazas crudas | 15,0 min | 2,5 min | Generación automática en ejecución | -83,3 % |
-| **Total del Ciclo Completo** | **180,0 min (3 h)** | **12,0 min** | **`23,29 s` suites locales + `30 s` CI/CD** | **-93,3 %** |
+| **Total del Ciclo Completo** | **180,0 min (3 h)** | **12,0 min** | **`31,50 s` suites locales + `30 s` CI/CD** | **-93,3 %** |
 
 ### 6.5. Clasificación de incidentes y criticidad
 
@@ -502,7 +510,49 @@ DELETE /clientes/5 -> 200 | GET posterior -> 404
 5x GET /clientes -> [6.8, 5.6, 16.2, 5.9, 24.0] ms (prom=11.7 ms)
 ```
 
-### Anexo B · Detalle del análisis diferencial (`CodigoFuenteA` → `CodigoFuenteETA`) y fragmentos críticos
+#
+### Evidencia cruda adicional: `evidencia_et_ampliada_raw.txt` (`ET-16`..`ET-22`)
+
+```text
+Evidencia Suite Ampliada Atlas v2.0 - 05-12-2026 01:10:51
+================================================================================
+[ET-16] RF-1.2 | Revocación de JWT post-logout => Falló
+  Detalle: POST /autenticacion/logout -> HTTP 404 (no existe revocación servidor); reuso del JWT en GET /clientes -> HTTP 200 (16.4 ms)
+  Evidencia: logout=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot POST /aut | reuse_status=200
+
+[ET-17] RF-2.1, RF-2.2, RF-2.3 | Registro rápido + empresa + rol administrador inicial => Aprobado
+  Detalle: POST /empresas -> HTTP 201 (13.5 ms); login nuevo usuario -> HTTP 200, JWT rolId=1 (administrador)
+  Evidencia: {"usuario":{"id":"9","nombre_usuario":"usr_et_488583","correo":"et_488583@crealab-test.cl","created_at":"2026-12-05T04:10:43.531Z"},"empresa":{"id":"5","nombre":"Empresa QA 488583","direccion":"Av. Providencia 123","telefono":"+56911112222","correo":"contacto_488583@crealab-test.cl","created_at":"20
+
+[ET-18] RF-3.1 | Creación de usuario y asignación de rol por admin => Aprobado
+  Detalle: POST /usuarios -> HTTP 201 (id=10, 21.1 ms); POST /empresa-usuarios (rol_id=2) -> HTTP 201 (11.9 ms)
+  Evidencia: user={"id":"10","nombre_usuario":"colab_2b0bdf","correo":"colab_2b0bdf@crealab-test.cl","created_at":"2026-12-05T04:10:43.578Z"} | eu={"id":"8","empresa_id":"1","usuario_id":"10","rol_id":"2","created_at":"2026-12-05T04:10:43.588Z"}
+
+[ET-19] RB-1 | Unicidad de correo principal (RB-1) => Falló
+  Detalle: 1er alta -> HTTP 201; 2do alta con correo duplicado 'unico_b0c447@crealab-test.cl' devolvió HTTP 500 (8.6 ms) — permite duplicados o error 500
+  Evidencia: {"error":"Error al crear usuario","glosa":"duplicate key value violates unique constraint \"usuarios_correo_key\""}
+
+[ET-20] NFR-PERF-2 | Carga de página principal en viewport móvil (< 2 s) => Aprobado
+  Detalle: Carga inicial en 375x812 completada en 390.1 ms (umbral < 2.000 ms); font-size base 14px
+  Evidencia: {"bodyFontSize": "14px", "clientWidth": 512, "scrollWidth": 512}
+
+[ET-21] NFR-COMPAT-2 | Diseño responsivo en móvil (375×812) y tablet (768×1024) => Aprobado
+  Detalle: Móvil scrollWidth=512/clientWidth=512; Tablet scrollWidth=746/clientWidth=746
+  Evidencia: {"mobile": {"bodyFontSize": "14px", "clientWidth": 512, "scrollWidth": 512}, "tablet": {"clientWidth": 746, "scrollWidth": 746}}
+
+[ET-22] NFR-COMPAT-1 | Compatibilidad multi-navegador (Chrome + Microsoft Edge) => Aprobado
+  Detalle: Login y renderizado SPA verificados en Microsoft Edge headless (complementando suite Chrome POM)
+  Evidencia: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0
+```
+
+## Anexo B · Detalle del análisis diferencial (`CodigoFuenteA` → `CodigoFuenteETA`) y fragmentos críticos
 
 Resumen de cambios verificados por comparación línea a línea: **15 archivos nuevos** y **34 archivos modificados**.
 

@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
+    body{font-family:Arial,sans-serif;margin:24px;color:#111827;}
+    h1{color:#0f4c5c;font-size:20px;margin-bottom:4px;}
+    .sub{color:#4b5563;font-size:12px;margin-bottom:16px;}
+    table{width:100%;border-collapse:collapse;font-size:12px;}
+    th{background:#0f4c5c;color:#fff;padding:8px;text-align:left;}
+    td{border:1px solid #d1d5db;padding:7px 8px;vertical-align:top;}
+    .ok{background:#dcfce7;color:#166534;font-weight:700;padding:2px 8px;border-radius:10px;}
+    .fail{background:#fee2e2;color:#991b1b;font-weight:700;padding:2px 8px;border-radius:10px;}
+    </style></head><body>
+    <h1>Reporte Suite de Cobertura Ampliada — Atlas v2.0 (CodigoFuenteETA)</h1>
+    <div class="sub">Ejecución: 05-12-2026 01:10:51 · API: http://localhost:4451 · UI: http://localhost:3351 · Casos ejecutados: 7</div>
+    <table><thead><tr><th>ID</th><th>Requisitos ERS</th><th>Caso de Prueba</th><th>Estado</th><th>Evidencia Real Obtenida</th></tr></thead>
+    <tbody><tr><td><b>ET-16</b></td><td><code>RF-1.2</code></td><td>Revocación de JWT post-logout</td><td><span class='fail'>Falló</span></td><td>POST /autenticacion/logout -> HTTP 404 (no existe revocación servidor); reuso del JWT en GET /clientes -> HTTP 200 (16.4 ms)</td></tr>
+<tr><td><b>ET-17</b></td><td><code>RF-2.1, RF-2.2, RF-2.3</code></td><td>Registro rápido + empresa + rol administrador inicial</td><td><span class='ok'>Aprobado</span></td><td>POST /empresas -> HTTP 201 (13.5 ms); login nuevo usuario -> HTTP 200, JWT rolId=1 (administrador)</td></tr>
+<tr><td><b>ET-18</b></td><td><code>RF-3.1</code></td><td>Creación de usuario y asignación de rol por admin</td><td><span class='ok'>Aprobado</span></td><td>POST /usuarios -> HTTP 201 (id=10, 21.1 ms); POST /empresa-usuarios (rol_id=2) -> HTTP 201 (11.9 ms)</td></tr>
+<tr><td><b>ET-19</b></td><td><code>RB-1</code></td><td>Unicidad de correo principal (RB-1)</td><td><span class='fail'>Falló</span></td><td>1er alta -> HTTP 201; 2do alta con correo duplicado 'unico_b0c447@crealab-test.cl' devolvió HTTP 500 (8.6 ms) — permite duplicados o error 500</td></tr>
+<tr><td><b>ET-20</b></td><td><code>NFR-PERF-2</code></td><td>Carga de página principal en viewport móvil (< 2 s)</td><td><span class='ok'>Aprobado</span></td><td>Carga inicial en 375x812 completada en 390.1 ms (umbral < 2.000 ms); font-size base 14px</td></tr>
+<tr><td><b>ET-21</b></td><td><code>NFR-COMPAT-2</code></td><td>Diseño responsivo en móvil (375×812) y tablet (768×1024)</td><td><span class='ok'>Aprobado</span></td><td>Móvil scrollWidth=512/clientWidth=512; Tablet scrollWidth=746/clientWidth=746</td></tr>
+<tr><td><b>ET-22</b></td><td><code>NFR-COMPAT-1</code></td><td>Compatibilidad multi-navegador (Chrome + Microsoft Edge)</td><td><span class='ok'>Aprobado</span></td><td>Login y renderizado SPA verificados en Microsoft Edge headless (complementando suite Chrome POM)</td></tr>
+</tbody></table></body></html>

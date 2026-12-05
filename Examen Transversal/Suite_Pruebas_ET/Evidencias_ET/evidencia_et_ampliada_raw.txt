@@ -1,0 +1,36 @@
+Evidencia Suite Ampliada Atlas v2.0 - 05-12-2026 01:10:51
+================================================================================
+[ET-16] RF-1.2 | Revocación de JWT post-logout => Falló
+  Detalle: POST /autenticacion/logout -> HTTP 404 (no existe revocación servidor); reuso del JWT en GET /clientes -> HTTP 200 (16.4 ms)
+  Evidencia: logout=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot POST /aut | reuse_status=200
+
+[ET-17] RF-2.1, RF-2.2, RF-2.3 | Registro rápido + empresa + rol administrador inicial => Aprobado
+  Detalle: POST /empresas -> HTTP 201 (13.5 ms); login nuevo usuario -> HTTP 200, JWT rolId=1 (administrador)
+  Evidencia: {"usuario":{"id":"9","nombre_usuario":"usr_et_488583","correo":"et_488583@crealab-test.cl","created_at":"2026-12-05T04:10:43.531Z"},"empresa":{"id":"5","nombre":"Empresa QA 488583","direccion":"Av. Providencia 123","telefono":"+56911112222","correo":"contacto_488583@crealab-test.cl","created_at":"20
+
+[ET-18] RF-3.1 | Creación de usuario y asignación de rol por admin => Aprobado
+  Detalle: POST /usuarios -> HTTP 201 (id=10, 21.1 ms); POST /empresa-usuarios (rol_id=2) -> HTTP 201 (11.9 ms)
+  Evidencia: user={"id":"10","nombre_usuario":"colab_2b0bdf","correo":"colab_2b0bdf@crealab-test.cl","created_at":"2026-12-05T04:10:43.578Z"} | eu={"id":"8","empresa_id":"1","usuario_id":"10","rol_id":"2","created_at":"2026-12-05T04:10:43.588Z"}
+
+[ET-19] RB-1 | Unicidad de correo principal (RB-1) => Falló
+  Detalle: 1er alta -> HTTP 201; 2do alta con correo duplicado 'unico_b0c447@crealab-test.cl' devolvió HTTP 500 (8.6 ms) — permite duplicados o error 500
+  Evidencia: {"error":"Error al crear usuario","glosa":"duplicate key value violates unique constraint \"usuarios_correo_key\""}
+
+[ET-20] NFR-PERF-2 | Carga de página principal en viewport móvil (< 2 s) => Aprobado
+  Detalle: Carga inicial en 375x812 completada en 390.1 ms (umbral < 2.000 ms); font-size base 14px
+  Evidencia: {"bodyFontSize": "14px", "clientWidth": 512, "scrollWidth": 512}
+
+[ET-21] NFR-COMPAT-2 | Diseño responsivo en móvil (375×812) y tablet (768×1024) => Aprobado
+  Detalle: Móvil scrollWidth=512/clientWidth=512; Tablet scrollWidth=746/clientWidth=746
+  Evidencia: {"mobile": {"bodyFontSize": "14px", "clientWidth": 512, "scrollWidth": 512}, "tablet": {"clientWidth": 746, "scrollWidth": 746}}
+
+[ET-22] NFR-COMPAT-1 | Compatibilidad multi-navegador (Chrome + Microsoft Edge) => Aprobado
+  Detalle: Login y renderizado SPA verificados en Microsoft Edge headless (complementando suite Chrome POM)
+  Evidencia: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0
