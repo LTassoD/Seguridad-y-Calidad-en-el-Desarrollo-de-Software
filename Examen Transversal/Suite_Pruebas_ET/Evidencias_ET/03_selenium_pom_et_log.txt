@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\User\Desktop\Duoc\Duoc 6 semestre\Seguridad y calidad en el desarrollo de software\Evaluaciones\Examen transversal\Suite_Pruebas_ET
+collecting ... collected 3 items
+
+test_et_pom.py::test_et_e2e_01_login PASSED
+test_et_pom.py::test_et_e2e_02_navegacion_clientes_y_contratos PASSED
+test_et_pom.py::test_et_e2e_03_logout PASSED
+
+============================= 3 passed in 12.58s ==============================

@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\User\Desktop\Duoc\Duoc 6 semestre\Seguridad y calidad en el desarrollo de software\Evaluaciones\Examen transversal\Suite_Pruebas_ET
+collecting ... collected 3 items
+
+test_et_estres_comparativo.py::test_et_est_01_carga_constante_clientes PASSED
+test_et_estres_comparativo.py::test_et_est_02_estres_150_hilos PASSED
+test_et_estres_comparativo.py::test_et_est_03_pico_200_y_rto 
+[OK] Reporte Estr�s ET: c:\Users\User\Desktop\Duoc\Duoc 6 semestre\Seguridad y calidad en el desarrollo de software\Evaluaciones\Examen transversal\Suite_Pruebas_ET\reporte_et_estres.html | CSV: c:\Users\User\Desktop\Duoc\Duoc 6 semestre\Seguridad y calidad en el desarrollo de software\Evaluaciones\Examen transversal\Suite_Pruebas_ET\jmeter_resultados_et.csv | RTO: 7.0 ms
+PASSED
+
+============================== 3 passed in 9.83s ==============================

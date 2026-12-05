@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: c:\Users\User\Desktop\Duoc\Duoc 6 semestre\Seguridad y calidad en el desarrollo de software\Evaluaciones\Examen transversal\Suite_Pruebas_ET
+collecting ... collected 11 items
+
+test_et_funcional_y_seguridad.py::test_et_01_salud_y_swagger PASSED
+test_et_funcional_y_seguridad.py::test_et_02_login_valido_e_invalido PASSED
+test_et_funcional_y_seguridad.py::test_et_03_validaciones_yup_clientes PASSED
+test_et_funcional_y_seguridad.py::test_et_04_auditoria_protegida_con_jwt PASSED
+test_et_funcional_y_seguridad.py::test_et_05_proteccion_unico_admin_y_estados PASSED
+test_et_funcional_y_seguridad.py::test_et_06_multiples_documentos_y_contratos_compartidos PASSED
+test_et_funcional_y_seguridad.py::test_et_08_idor_lectura_y_delete_sin_token PASSED
+test_et_funcional_y_seguridad.py::test_et_09_subida_exe_y_xss_html PASSED
+test_et_funcional_y_seguridad.py::test_et_10_rbac_editor_escritura_y_fuerza_bruta_y_sqli PASSED
+test_et_funcional_y_seguridad.py::test_et_13_dast_cabeceras_y_eliminacion_fisica PASSED
+test_et_funcional_y_seguridad.py::test_et_15_rendimiento_crud_sin_delay 
+[OK] Reporte HTML generado: c:\Users\User\Desktop\Duoc\Duoc 6 semestre\Seguridad y calidad en el desarrollo de software\Evaluaciones\Examen transversal\Suite_Pruebas_ET\reporte_et_funcional_seguridad.html
+[OK] Evidencia HTTP cruda: c:\Users\User\Desktop\Duoc\Duoc 6 semestre\Seguridad y calidad en el desarrollo de software\Evaluaciones\Examen transversal\Suite_Pruebas_ET\evidencia_et_raw_http.txt
+PASSED
+
+============================= 11 passed in 0.88s ==============================

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Reporte de Carga, Estrés y Pico — Atlas CodigoFuenteETA</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 28px; color: #1e293b; background: #f8fafc; }
+  h1 { color: #0f4c5c; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; background: #fff; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  th { background: #0f4c5c; color: #fff; }
+  .box { background: #ecfdf5; border-left: 5px solid #059669; padding: 12px; margin-top: 16px; }
+</style></head><body>
+  <h1>Reporte de Rendimiento, Estrés y Pico — Atlas (CodigoFuenteETA)</h1>
+  <p><b>API:</b> <code>http://localhost:4451</code> · <b>Fecha:</b> 05-12-2026 00:17:00 · <b>Total muestras:</b> 750</p>
+  <table>
+    <thead><tr><th>Escenario</th><th>Hilos</th><th>Muestras</th><th>Latencia Prom.</th><th>Mín/Máx</th><th>P95</th><th>Throughput</th><th>Error %</th><th>Docker CPU/RAM</th></tr></thead>
+    <tbody><tr><td><b>A. Carga Constante (10 hilos /clientes con JWT)</b></td><td>10</td><td>50</td><td><b>38.3 ms</b></td><td>15.6 / 105.7 ms</td><td>82.4 ms</td><td><b>245.13 req/s</b></td><td>0.0 %</td><td><small>atlas-frontend-et: CPU 0.00% | RAM 8.879MiB / 11.59GiB ; atlas-backend-et: CPU 0.00% | RAM 28.79MiB / 11.59GiB ; atlas-postgres-et: CPU 0.03% | RAM 73.92MiB / 11.59GiB</small></td></tr><tr><td><b>B1. Estrés Concurrencia Alta (150 hilos /clientes)</b></td><td>150</td><td>300</td><td><b>465.6 ms</b></td><td>9.4 / 746.8 ms</td><td>730.7 ms</td><td><b>271.53 req/s</b></td><td>0.0 %</td><td><small>atlas-frontend-et: CPU 0.00% | RAM 8.879MiB / 11.59GiB ; atlas-backend-et: CPU 0.03% | RAM 48.91MiB / 11.59GiB ; atlas-postgres-et: CPU 0.03% | RAM 75.66MiB / 11.59GiB</small></td></tr><tr><td><b>B2. Estrés sobre /contratos (100 hilos con JWT)</b></td><td>100</td><td>200</td><td><b>313.0 ms</b></td><td>25.7 / 516.7 ms</td><td>507.4 ms</td><td><b>271.36 req/s</b></td><td>0.0 %</td><td><small>atlas-frontend-et: CPU 0.00% | RAM 8.879MiB / 11.59GiB ; atlas-backend-et: CPU 0.02% | RAM 57.33MiB / 11.59GiB ; atlas-postgres-et: CPU 0.03% | RAM 76.3MiB / 11.59GiB</small></td></tr><tr><td><b>C. Prueba de Pico / Spike (200 usuarios /clientes)</b></td><td>200</td><td>200</td><td><b>598.7 ms</b></td><td>86.2 / 725.5 ms</td><td>723.1 ms</td><td><b>240.71 req/s</b></td><td>0.0 %</td><td><small>atlas-frontend-et: CPU 0.00% | RAM 8.879MiB / 11.59GiB ; atlas-backend-et: CPU 0.05% | RAM 64.29MiB / 11.59GiB ; atlas-postgres-et: CPU 0.00% | RAM 76.26MiB / 11.59GiB</small></td></tr></tbody>
+  </table>
+  <div class="box"><b>Verificación de Resiliencia (RTO post-pico de 200 usuarios):</b> Recuperación inmediata en <b>7.0 ms</b> (HTTP 200). La eliminación de <code>delay(4000)</code> corrigió el cuello de botella previo (~4.019 ms).</div>
+</body></html>

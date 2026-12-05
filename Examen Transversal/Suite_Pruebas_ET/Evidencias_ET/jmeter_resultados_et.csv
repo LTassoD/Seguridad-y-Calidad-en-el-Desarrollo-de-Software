@@ -1,0 +1,751 @@
+ts,escenario,endpoint,code,latency_ms,ok,bytes
+1796440610925,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,23.181900032795966,True,3669
+1796440610926,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,22.728699957951903,True,3669
+1796440610928,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,34.36020005028695,True,3669
+1796440610928,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,45.96240003593266,True,3669
+1796440610962,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,22.709299926646054,True,3669
+1796440610974,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,19.070399925112724,True,3669
+1796440610985,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,15.595499891787767,True,3669
+1796440610926,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,77.73539994377643,True,3669
+1796440610927,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,77.17229996342212,True,3669
+1796440610926,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,79.75729997269809,True,3669
+1796440610926,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,82.26439997088164,True,3669
+1796440610927,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,82.40360009949654,True,3669
+1796440610994,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,18.260500044561923,True,3669
+1796440611001,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,23.792600026354194,True,3669
+1796440611004,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,22.66089990735054,True,3669
+1796440611005,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,23.3401000732556,True,3669
+1796440611006,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,23.54590001050383,True,3669
+1796440610949,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,85.39969997946173,True,3669
+1796440610930,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,105.74359993916005,True,3669
+1796440610949,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,88.80429994314909,True,3669
+1796440611009,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,29.53559998422861,True,3669
+1796440611008,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,32.27240010164678,True,3669
+1796440611012,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,32.90320001542568,True,3669
+1796440611025,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,29.31329992134124,True,3669
+1796440611026,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,28.47500005736947,True,3669
+1796440611028,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,28.568999958224595,True,3669
+1796440611038,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,28.300499892793596,True,3669
+1796440611036,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,30.890199937857687,True,3669
+1796440611034,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,34.02339993044734,True,3669
+1796440611030,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,40.73810006957501,True,3669
+1796440611039,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,34.40410003531724,True,3669
+1796440611045,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,32.332299975678325,True,3669
+1796440611040,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,37.608099984936416,True,3669
+1796440611055,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,30.431700055487454,True,3669
+1796440611054,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,32.62089996133,True,3669
+1796440611067,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,27.973299962468445,True,3669
+1796440611066,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,30.216799932532012,True,3669
+1796440611057,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,42.417700053192675,True,3669
+1796440611069,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,32.3983000125736,True,3669
+1796440611071,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,31.49439999833703,True,3669
+1796440611078,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,30.217800056561828,True,3669
+1796440611077,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,31.524799996986985,True,3669
+1796440611073,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,36.608300055377185,True,3669
+1796440611085,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,29.510100022889674,True,3669
+1796440611095,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,25.983700063079596,True,3669
+1796440611087,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,35.94960004556924,True,3669
+1796440611096,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,28.632800094783306,True,3669
+1796440611099,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,26.27170004416257,True,3669
+1796440611102,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,24.687599972821772,True,3669
+1796440611101,A. Carga Constante (10 hilos /clientes con JWT),/clientes,200,26.668000034987926,True,3669
+1796440613260,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,16.682600020430982,True,3669
+1796440613264,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,47.363099991343915,True,3669
+1796440613262,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,47.646100050769746,True,3669
+1796440613261,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,24.376600049436092,True,3669
+1796440613260,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,9.393300046212971,True,3669
+1796440613261,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,47.06820007413626,True,3669
+1796440613261,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,44.259199989028275,True,3669
+1796440613260,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,129.7135999193415,True,3669
+1796440613267,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,123.78290004562587,True,3669
+1796440613266,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,126.178800011985,True,3669
+1796440613265,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,128.49279993679374,True,3669
+1796440613264,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,130.34160004463047,True,3669
+1796440613267,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,130.9441999765113,True,3669
+1796440613268,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,133.09480005409569,True,3669
+1796440613269,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,134.15899989195168,True,3669
+1796440613269,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,134.7249000100419,True,3669
+1796440613271,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,141.0825999919325,True,3669
+1796440613272,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,142.25129992701113,True,3669
+1796440613271,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,145.75630007311702,True,3669
+1796440613274,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,269.21070006210357,True,3669
+1796440613273,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,271.0174999665469,True,3669
+1796440613273,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,273.90859997831285,True,3669
+1796440613275,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,273.64559995476156,True,3669
+1796440613275,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,274.87249998375773,True,3669
+1796440613276,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,275.57199995499104,True,3669
+1796440613276,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,279.1416000109166,True,3669
+1796440613278,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,278.20930001325905,True,3669
+1796440613277,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,282.4949000496417,True,3669
+1796440613278,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,304.8395999940112,True,3669
+1796440613280,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,303.97130001802,True,3669
+1796440613281,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,303.94480004906654,True,3669
+1796440613282,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,304.4771000277251,True,3669
+1796440613283,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,305.02480000723153,True,3669
+1796440613284,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,305.34259998239577,True,3669
+1796440613285,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,306.15710001438856,True,3669
+1796440613286,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,306.7053999984637,True,3669
+1796440613286,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,308.78319998737425,True,3669
+1796440613287,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,421.3300000410527,True,3669
+1796440613288,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,421.7186999740079,True,3669
+1796440613288,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,423.16550004761666,True,3669
+1796440613289,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,426.0241000447422,True,3669
+1796440613289,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,427.6763000525534,True,3669
+1796440613290,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,428.06339997332543,True,3669
+1796440613290,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,429.38230000436306,True,3669
+1796440613291,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,430.10579992551357,True,3669
+1796440613292,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,430.54789991583675,True,3669
+1796440613292,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,450.4878999432549,True,3669
+1796440613293,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,451.0926998918876,True,3669
+1796440613293,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,452.1265000803396,True,3669
+1796440613294,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,456.90280001144856,True,3669
+1796440613294,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,457.73030002601445,True,3669
+1796440613295,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,460.9905000543222,True,3669
+1796440613296,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,461.0088000772521,True,3669
+1796440613297,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,461.6294000297785,True,3669
+1796440613296,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,464.96890007983893,True,3669
+1796440613298,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,484.1164000099525,True,3669
+1796440613299,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,484.2788999667391,True,3669
+1796440613299,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,486.414699931629,True,3669
+1796440613300,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,487.64950002077967,True,3669
+1796440613300,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,488.7437999714166,True,3669
+1796440613301,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,490.0001999922097,True,3669
+1796440613301,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,491.28630000632256,True,3669
+1796440613302,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,491.98029993567616,True,3669
+1796440613303,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,493.35400003474206,True,3669
+1796440613304,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,510.40370005648583,True,3669
+1796440613305,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,511.2609000643715,True,3669
+1796440613305,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,512.1678999857977,True,3669
+1796440613305,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,513.6412000283599,True,3669
+1796440613307,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,513.7246999656782,True,3669
+1796440613306,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,517.4610000103712,True,3669
+1796440613308,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,517.0882000820711,True,3669
+1796440613310,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,517.7651999983937,True,3669
+1796440613309,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,521.9379999907687,True,3669
+1796440613309,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,537.6608000369743,True,3669
+1796440613310,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,538.6901000747457,True,3669
+1796440613311,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,539.4798999186605,True,3669
+1796440613312,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,540.2283000294119,True,3669
+1796440613312,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,542.0925000216812,True,3669
+1796440613314,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,541.2212000228465,True,3669
+1796440613315,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,541.7903999332339,True,3669
+1796440613316,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,542.5213000271469,True,3669
+1796440613316,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,543.4119999408722,True,3669
+1796440613317,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,558.3310999209061,True,3669
+1796440613318,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,558.7085000006482,True,3669
+1796440613318,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,559.6997999818996,True,3669
+1796440613319,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,562.5030000228435,True,3669
+1796440613320,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,566.4068000623956,True,3669
+1796440613320,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,567.1502000186592,True,3669
+1796440613321,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,568.0793999927118,True,3669
+1796440613321,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,569.237899966538,True,3669
+1796440613322,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,570.4009000910446,True,3669
+1796440613323,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,588.7139999540523,True,3669
+1796440613324,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,590.2352998964489,True,3669
+1796440613324,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,592.7971000783145,True,3669
+1796440613325,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,594.543099985458,True,3669
+1796440613326,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,595.3252000035718,True,3669
+1796440613326,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,596.213600016199,True,3669
+1796440613327,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,597.2285000607371,True,3669
+1796440613328,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,597.6959000108764,True,3669
+1796440613328,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,598.7234000349417,True,3669
+1796440613329,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,614.3222999526188,True,3669
+1796440613330,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,614.6806000033394,True,3669
+1796440613331,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,615.4958999250084,True,3669
+1796440613333,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,615.771200042218,True,3669
+1796440613332,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,618.0457000155002,True,3669
+1796440613334,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,618.7871999572963,True,3669
+1796440613334,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,620.5859000328928,True,3669
+1796440613335,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,621.7428999952972,True,3669
+1796440613335,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,623.7008000025526,True,3669
+1796440613336,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,638.6849000118673,True,3669
+1796440613336,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,639.6825999254361,True,3669
+1796440613337,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,640.730999992229,True,3669
+1796440613338,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,642.4932000227273,True,3669
+1796440613337,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,645.110399927944,True,3669
+1796440613338,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,645.4051000764593,True,3669
+1796440613340,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,645.9427999798208,True,3669
+1796440613339,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,648.1409999541938,True,3669
+1796440613340,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,648.917100043036,True,3669
+1796440613270,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,720.9724000422284,True,3669
+1796440613341,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,664.7136999526992,True,3669
+1796440613342,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,665.4700000071898,True,3669
+1796440613343,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,666.3065999746323,True,3669
+1796440613342,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,668.6216000234708,True,3669
+1796440613344,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,669.3412000313401,True,3669
+1796440613345,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,670.808200025931,True,3669
+1796440613347,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,670.5069999443367,True,3669
+1796440613348,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,670.6049999920651,True,3669
+1796440613350,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,670.7166000269353,True,3669
+1796440613350,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,671.4518999215215,True,3669
+1796440613351,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,686.3163999514654,True,3669
+1796440613351,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,686.7803999921307,True,3669
+1796440613352,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,687.4404000118375,True,3669
+1796440613357,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,684.0064999414608,True,3669
+1796440613353,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,689.6187999518588,True,3669
+1796440613358,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,686.3791999639943,True,3669
+1796440613358,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,688.2923999801278,True,3669
+1796440613359,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,690.6941999914125,True,3669
+1796440613359,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,692.4652999732643,True,3669
+1796440613360,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,693.2728999527171,True,3669
+1796440613361,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,710.3766000363976,True,3669
+1796440613361,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,711.2760000163689,True,3669
+1796440613361,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,712.7127000130713,True,3669
+1796440613363,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,713.6489000404254,True,3669
+1796440613362,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,716.2733000004664,True,3669
+1796440613364,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,716.7665999149904,True,3669
+1796440613364,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,718.2047000387684,True,3669
+1796440613365,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,719.3669000407681,True,3669
+1796440613365,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,721.8621000647545,True,3669
+1796440613366,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,723.046200000681,True,3669
+1796440613367,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,739.906599977985,True,3669
+1796440613366,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,742.2991000348702,True,3669
+1796440613367,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,742.2899999655783,True,3669
+1796440613368,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,743.2602000189945,True,3669
+1796440613368,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,743.9788000192493,True,3669
+1796440613369,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,744.9607000453398,True,3669
+1796440613369,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,745.9273000713438,True,3669
+1796440613369,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,746.8406000407413,True,3669
+1796440613389,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,727.9388000024483,True,3669
+1796440613391,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,727.9774000635371,True,3669
+1796440613392,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,742.9384000133723,True,3669
+1796440613393,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,742.6097999559715,True,3669
+1796440613395,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,742.3867000034079,True,3669
+1796440613398,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,739.4807001110166,True,3669
+1796440613401,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,738.2508999435231,True,3669
+1796440613403,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,737.4735999619588,True,3669
+1796440613404,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,737.3455999186262,True,3669
+1796440613412,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,730.7340999832377,True,3669
+1796440613415,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,729.0503000840545,True,3669
+1796440613417,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,727.6339000090957,True,3669
+1796440613543,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,616.4968999801204,True,3669
+1796440613544,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,616.3842999376357,True,3669
+1796440613547,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,615.615899907425,True,3669
+1796440613549,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,615.6481000361964,True,3669
+1796440613550,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,615.4573999810964,True,3669
+1796440613552,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,615.0056000333279,True,3669
+1796440613555,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,613.1294999504462,True,3669
+1796440613557,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,612.5305000459775,True,3669
+1796440613560,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,610.927699948661,True,3669
+1796440613583,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,588.8003000291064,True,3669
+1796440613584,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,591.8372999876738,True,3669
+1796440613585,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,591.7746999766678,True,3669
+1796440613587,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,591.4464000379667,True,3669
+1796440613588,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,592.3888999968767,True,3669
+1796440613590,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,592.9665999719873,True,3669
+1796440613591,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,592.3813000554219,True,3669
+1796440613592,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,592.3363999463618,True,3669
+1796440613595,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,591.4859001059085,True,3669
+1796440613709,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,478.885899996385,True,3669
+1796440613710,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,479.2156000621617,True,3669
+1796440613711,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,479.37269997783005,True,3669
+1796440613715,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,477.2294999565929,True,3669
+1796440613717,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,476.4934000559151,True,3669
+1796440613718,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,476.3214000267908,True,3669
+1796440613720,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,476.31459997501224,True,3669
+1796440613721,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,477.32810000889003,True,3669
+1796440613722,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,477.7664999710396,True,3669
+1796440613743,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,458.8034999324009,True,3669
+1796440613744,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,459.5568999648094,True,3669
+1796440613746,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,459.42600001581013,True,3669
+1796440613751,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,456.66270004585385,True,3669
+1796440613752,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,456.5579999471083,True,3669
+1796440613756,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,453.88149993959814,True,3669
+1796440613757,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,453.87029997073114,True,3669
+1796440613759,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,453.85729998815805,True,3669
+1796440613761,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,453.4874999662861,True,3669
+1796440613782,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,433.88909997884184,True,3669
+1796440613783,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,433.830099995248,True,3669
+1796440613786,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,432.5571999652311,True,3669
+1796440613788,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,432.2861999971792,True,3669
+1796440613789,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,433.2889000652358,True,3669
+1796440613791,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,432.53810005262494,True,3669
+1796440613793,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,431.9440999533981,True,3669
+1796440613794,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,431.82609998621047,True,3669
+1796440613796,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,431.1131000285968,True,3669
+1796440613814,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,415.0219999719411,True,3669
+1796440613816,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,414.834399940446,True,3669
+1796440613817,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,414.8325000423938,True,3669
+1796440613819,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,414.7119000554085,True,3669
+1796440613821,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,414.165599970147,True,3669
+1796440613824,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,414.1384999966249,True,3669
+1796440613825,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,413.94530003890395,True,3669
+1796440613828,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,413.00070006400347,True,3669
+1796440613831,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,411.12770000472665,True,3669
+1796440613847,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,396.96089993231,True,3669
+1796440613849,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,396.0846000118181,True,3669
+1796440613851,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,396.27859997563064,True,3669
+1796440613853,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,395.8519999869168,True,3669
+1796440613854,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,395.8666000980884,True,3669
+1796440613855,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,396.70689997728914,True,3669
+1796440613857,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,401.90159995108843,True,3669
+1796440613858,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,402.9325000010431,True,3669
+1796440613860,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,404.16930010542274,True,3669
+1796440613876,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,389.3271000124514,True,3669
+1796440613877,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,389.6475000074133,True,3669
+1796440613878,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,389.4563000649214,True,3669
+1796440613882,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,387.5752999447286,True,3669
+1796440613886,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,384.5073999837041,True,3669
+1796440613888,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,384.7813999745995,True,3669
+1796440613889,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,388.869300018996,True,3669
+1796440613891,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,390.04900003783405,True,3669
+1796440613893,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,389.7041999734938,True,3669
+1796440613912,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,371.86189997009933,True,3669
+1796440613914,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,370.32880005426705,True,3669
+1796440613917,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,368.2692999718711,True,3669
+1796440613919,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,367.2020999947563,True,3669
+1796440613921,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,366.6437000501901,True,3669
+1796440613923,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,366.05700000654906,True,3669
+1796440613924,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,365.5295000644401,True,3669
+1796440613926,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,365.3722999151796,True,3669
+1796440613927,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,365.3945999685675,True,3669
+1796440613944,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,349.77889992296696,True,3669
+1796440613946,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,349.03260006103665,True,3669
+1796440613947,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,349.9818999553099,True,3669
+1796440613949,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,349.4046999840066,True,3669
+1796440613950,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,349.2201000917703,True,3669
+1796440613953,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,348.20049989502877,True,3669
+1796440613955,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,347.084500011988,True,3669
+1796440613957,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,346.6655999654904,True,3669
+1796440613959,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,345.61540000140667,True,3669
+1796440613975,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,332.3553999653086,True,3669
+1796440613976,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,331.77120005711913,True,3669
+1796440613978,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,331.1920000705868,True,3669
+1796440613981,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,329.4482999481261,True,3669
+1796440613982,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,328.4430999774486,True,3669
+1796440613984,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,328.14789994154125,True,3669
+1796440613986,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,327.97159999608994,True,3669
+1796440613987,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,327.6476999744773,True,3669
+1796440613989,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,326.8988999770954,True,3669
+1796440613991,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,326.3952999841422,True,3669
+1796440614006,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,314.10479999613017,True,3669
+1796440614007,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,314.29340003523976,True,3669
+1796440614009,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,313.56849998701364,True,3669
+1796440614011,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,313.0151000805199,True,3669
+1796440614014,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,311.2713999580592,True,3669
+1796440614016,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,310.33840007148683,True,3669
+1796440614017,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,309.84530004207045,True,3669
+1796440614019,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,309.2452000128105,True,3669
+1796440614021,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,309.64859994128346,True,3669
+1796440614022,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,310.29510009102523,True,3669
+1796440614037,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,296.89320002216846,True,3669
+1796440614038,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,297.2425000043586,True,3669
+1796440614040,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,297.0839999616146,True,3669
+1796440614041,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,296.52219999115914,True,3669
+1796440614043,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,296.70510010328144,True,3669
+1796440614044,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,295.96849996596575,True,3669
+1796440614047,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,294.696299941279,True,3669
+1796440614050,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,292.6823999732733,True,3669
+1796440614052,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,291.5327000664547,True,3669
+1796440614054,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,291.00189998280257,True,3669
+1796440614071,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,276.36739995796233,True,3669
+1796440614072,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,275.9913000045344,True,3669
+1796440614074,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,275.35959996748716,True,3669
+1796440614076,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,273.9770000334829,True,3669
+1796440614078,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,273.22980004828423,True,3669
+1796440614080,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,271.7897000256926,True,3669
+1796440614083,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,270.4627000493929,True,3669
+1796440614084,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,269.64429998770356,True,3669
+1796440614087,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,267.5443000625819,True,3669
+1796440614089,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,266.45280001685023,True,3669
+1796440614107,B1. Estrés Concurrencia Alta (150 hilos /clientes),/clientes,200,251.02620001416653,True,3669
+1796440616513,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,83.06760003324598,True,1000
+1796440616512,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,26.88100002706051,True,1000
+1796440616515,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,84.96000000741333,True,1000
+1796440616514,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,82.94190000742674,True,1000
+1796440616514,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,25.736600044183433,True,1000
+1796440616512,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,25.814600056037307,True,1000
+1796440616516,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,89.88210000097752,True,1000
+1796440616517,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,91.6761999251321,True,1000
+1796440616518,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,92.24359993822873,True,1000
+1796440616519,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,94.44549994077533,True,1000
+1796440616517,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,96.96700004860759,True,1000
+1796440616520,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,94.25139997620136,True,1000
+1796440616519,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,97.04699995927513,True,1000
+1796440616521,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,121.91799993161112,True,1000
+1796440616523,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,133.59459990169853,True,1000
+1796440616523,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,133.25880002230406,True,1000
+1796440616526,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,132.9881000565365,True,1000
+1796440616524,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,135.18560002557933,True,1000
+1796440616527,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,136.42480003181845,True,1000
+1796440616526,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,139.26159997936338,True,1000
+1796440616534,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,223.44169998541474,True,1000
+1796440616532,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,226.58479993697256,True,1000
+1796440616531,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,231.0995999723673,True,1000
+1796440616531,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,235.66060001030564,True,1000
+1796440616530,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,237.31200001202524,True,1000
+1796440616528,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,240.75190001167357,True,1000
+1796440616527,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,243.00299992319196,True,1000
+1796440616524,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,247.27480008732527,True,1000
+1796440616533,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,240.38809991907328,True,1000
+1796440616535,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,242.43930005468428,True,1000
+1796440616538,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,290.5077999457717,True,1000
+1796440616536,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,293.8856000546366,True,1000
+1796440616538,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,293.056600028649,True,1000
+1796440616540,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,292.862799949944,True,1000
+1796440616540,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,295.0147999217734,True,1000
+1796440616541,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,296.77220003213733,True,1000
+1796440616536,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,303.07689995970577,True,1000
+1796440616541,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,301.6798000317067,True,1000
+1796440616544,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,300.5516000557691,True,1000
+1796440616544,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,303.43680002260953,True,1000
+1796440616543,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,355.7534000137821,True,1000
+1796440616546,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,354.060500045307,True,1000
+1796440616549,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,352.50150004867464,True,1000
+1796440616547,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,355.67220009397715,True,1000
+1796440616550,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,354.10780005622655,True,1000
+1796440616551,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,354.56849995534867,True,1000
+1796440616552,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,355.5684000020847,True,1000
+1796440616552,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,356.40569997485727,True,1000
+1796440616553,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,357.4512000195682,True,1000
+1796440616554,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,357.757700025104,True,1000
+1796440616555,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,379.7701000003144,True,1000
+1796440616555,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,380.891399923712,True,1000
+1796440616556,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,382.43330002296716,True,1000
+1796440616557,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,382.7527000103146,True,1000
+1796440616556,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,385.74239995796233,True,1000
+1796440616558,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,385.49399992916733,True,1000
+1796440616559,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,386.61289995070547,True,1000
+1796440616560,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,388.0141999106854,True,1000
+1796440616560,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,388.7416000943631,True,1000
+1796440616561,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,389.243199955672,True,1000
+1796440616563,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,409.76820001378655,True,1000
+1796440616564,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,410.15299991704524,True,1000
+1796440616565,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,411.2687000306323,True,1000
+1796440616566,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,412.4344000592828,True,1000
+1796440616567,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,414.9268999462947,True,1000
+1796440616568,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,415.4536999994889,True,1000
+1796440616569,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,415.95269995741546,True,1000
+1796440616570,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,416.4454999845475,True,1000
+1796440616571,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,416.84300010092556,True,1000
+1796440616571,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,417.60569997131824,True,1000
+1796440616572,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,433.7709000101313,True,1000
+1796440616573,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,434.08389994874597,True,1000
+1796440616574,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,434.0022999094799,True,1000
+1796440616575,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,434.7770999884233,True,1000
+1796440616576,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,435.6037999968976,True,1000
+1796440616576,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,437.3528000432998,True,1000
+1796440616577,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,438.8466998934746,True,1000
+1796440616580,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,437.8507999936119,True,1000
+1796440616582,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,437.7069999463856,True,1000
+1796440616581,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,440.65799994859844,True,1000
+1796440616583,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,454.73200001288205,True,1000
+1796440616584,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,455.62920009251684,True,1000
+1796440616585,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,457.20589999109507,True,1000
+1796440616585,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,461.8612000485882,True,1000
+1796440616586,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,463.05449993815273,True,1000
+1796440616587,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,463.9934999868274,True,1000
+1796440616588,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,464.58150004036725,True,1000
+1796440616588,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,465.4755999799818,True,1000
+1796440616590,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,467.3773000249639,True,1000
+1796440616590,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,469.22819991596043,True,1000
+1796440616589,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,488.24770003557205,True,1000
+1796440616591,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,487.07379994448274,True,1000
+1796440616592,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,489.0362999867648,True,1000
+1796440616593,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,490.5273000476882,True,1000
+1796440616593,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,491.45540001336485,True,1000
+1796440616596,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,489.25699992105365,True,1000
+1796440616594,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,492.8440999938175,True,1000
+1796440616599,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,489.28620002698153,True,1000
+1796440616599,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,490.49490003380924,True,1000
+1796440616600,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,491.0525999730453,True,1000
+1796440616601,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,507.42719997651875,True,1000
+1796440616601,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,507.9250999260694,True,1000
+1796440616602,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,508.29150003846735,True,1000
+1796440616602,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,508.50519991945475,True,1000
+1796440616604,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,508.03159992210567,True,1000
+1796440616603,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,510.8201999682933,True,1000
+1796440616606,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,508.73570004478097,True,1000
+1796440616610,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,505.6087999837473,True,1000
+1796440616609,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,508.2969000795856,True,1000
+1796440616615,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,502.8906000079587,True,1000
+1796440616614,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,516.6825000196695,True,1000
+1796440616615,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,516.7129000183195,True,1000
+1796440616617,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,515.791799989529,True,1000
+1796440616643,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,489.8314999882132,True,1000
+1796440616656,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,477.63610002584755,True,1000
+1796440616656,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,478.76550001092255,True,1000
+1796440616659,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,477.1046000532806,True,1000
+1796440616659,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,478.1821999931708,True,1000
+1796440616663,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,474.6175999753177,True,1000
+1796440616665,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,473.1071999995038,True,1000
+1796440616757,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,393.20629998110235,True,1000
+1796440616759,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,392.3441000515595,True,1000
+1796440616762,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,390.06510004401207,True,1000
+1796440616766,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,387.2530000517145,True,1000
+1796440616767,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,387.1235999977216,True,1000
+1796440616769,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,386.67629996780306,True,1000
+1796440616772,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,384.31240001227707,True,1000
+1796440616774,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,383.69010004680604,True,1000
+1796440616771,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,387.7898999489844,True,1000
+1796440616778,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,381.54169998597354,True,1000
+1796440616829,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,332.4136999435723,True,1000
+1796440616830,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,333.03420001175255,True,1000
+1796440616832,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,332.5389999663457,True,1000
+1796440616833,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,332.11709989700466,True,1000
+1796440616835,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,331.949699902907,True,1000
+1796440616838,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,329.86350008286536,True,1000
+1796440616840,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,329.0268999990076,True,1000
+1796440616842,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,327.4059999966994,True,1000
+1796440616845,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,325.5516999633983,True,1000
+1796440616847,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,324.8341000871733,True,1000
+1796440616899,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,275.0535000814125,True,1000
+1796440616900,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,274.7183000901714,True,1000
+1796440616902,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,274.4419000810012,True,1000
+1796440616903,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,274.2664000252262,True,1000
+1796440616905,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,274.8230000725016,True,1000
+1796440616906,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,275.1159000908956,True,1000
+1796440616908,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,274.98210000339895,True,1000
+1796440616909,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,274.6199000393972,True,1000
+1796440616910,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,273.98459997493774,True,1000
+1796440616912,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,273.06869998574257,True,1000
+1796440616935,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,252.04499997198582,True,1000
+1796440616936,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,251.37950002681464,True,1000
+1796440616938,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,250.36960002034903,True,1000
+1796440616940,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,249.56120003480464,True,1000
+1796440616942,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,248.43769997823983,True,1000
+1796440616944,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,247.66909994650632,True,1000
+1796440616946,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,246.62619992159307,True,1000
+1796440616948,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,245.6352999433875,True,1000
+1796440616949,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,245.14580005779862,True,1000
+1796440616951,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,245.11799996253103,True,1000
+1796440616973,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,225.24950001388788,True,1000
+1796440616974,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,224.94410001672804,True,1000
+1796440616977,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,223.8814999582246,True,1000
+1796440616979,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,222.7628999389708,True,1000
+1796440616982,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,220.418700017035,True,1000
+1796440616984,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,219.4209999870509,True,1000
+1796440616985,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,218.84999994654208,True,1000
+1796440616986,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,218.3780000777915,True,1000
+1796440616988,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,217.92710002046078,True,1000
+1796440616989,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,217.4128000624478,True,1000
+1796440617006,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,201.8734000157565,True,1000
+1796440617007,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,201.63480006158352,True,1000
+1796440617008,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,201.3695000205189,True,1000
+1796440617010,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,200.78539999667555,True,1000
+1796440617012,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,199.73280001431704,True,1000
+1796440617014,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,199.8420999152586,True,1000
+1796440617016,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,199.35550005175173,True,1000
+1796440617018,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,198.74000002164394,True,1000
+1796440617020,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,197.9365999577567,True,1000
+1796440617022,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,197.92289996985346,True,1000
+1796440617038,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,183.94599994644523,True,1000
+1796440617039,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,183.1820000661537,True,1000
+1796440617042,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,181.98300001677126,True,1000
+1796440617047,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,177.71299998275936,True,1000
+1796440617049,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,176.8971000565216,True,1000
+1796440617051,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,175.8827999001369,True,1000
+1796440617053,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,175.72559998370707,True,1000
+1796440617054,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,175.8888999465853,True,1000
+1796440617057,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,174.63909997604787,True,1000
+1796440617060,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,173.34340000525117,True,1000
+1796440617077,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,158.0928999464959,True,1000
+1796440617079,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,157.4743000091985,True,1000
+1796440617081,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,155.41000000666827,True,1000
+1796440617083,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,154.40380002837628,True,1000
+1796440617085,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,153.94839993678033,True,1000
+1796440617086,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,153.39039999525994,True,1000
+1796440617087,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,152.98080001957715,True,1000
+1796440617088,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,152.46000001206994,True,1000
+1796440617090,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,151.42949996516109,True,1000
+1796440617091,B2. Estrés sobre /contratos (100 hilos con JWT),/contratos,200,151.49339998606592,True,1000
+1796440618554,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,86.22890000697225,True,3669
+1796440618554,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,237.11079999338835,True,3669
+1796440618555,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,251.73899997025728,True,3669
+1796440618555,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,253.91269999090582,True,3669
+1796440618555,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,255.54530008230358,True,3669
+1796440618556,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,272.52710005268455,True,3669
+1796440618557,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,273.53949996177107,True,3669
+1796440618556,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,275.44959995429963,True,3669
+1796440618557,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,276.648800005205,True,3669
+1796440618558,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,281.6427000798285,True,3669
+1796440618558,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,283.09829998761415,True,3669
+1796440618559,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,320.43740001972765,True,3669
+1796440618559,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,322.4300999427214,True,3669
+1796440618559,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,326.9880000734702,True,3669
+1796440618560,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,328.5640999674797,True,3669
+1796440618560,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,329.1244999272749,True,3669
+1796440618560,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,329.9612000118941,True,3669
+1796440618561,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,330.43209998868406,True,3669
+1796440618562,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,330.6114999577403,True,3669
+1796440618563,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,331.0600999975577,True,3669
+1796440618564,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,331.69629995245486,True,3669
+1796440618564,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,358.8911999249831,True,3669
+1796440618565,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,359.2964999843389,True,3669
+1796440618565,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,360.08719995152205,True,3669
+1796440618567,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,360.083399922587,True,3669
+1796440618566,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,362.64780000783503,True,3669
+1796440618568,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,362.16180003248155,True,3669
+1796440618568,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,364.02869992889464,True,3669
+1796440618568,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,365.7041999977082,True,3669
+1796440618567,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,366.90119991544634,True,3669
+1796440618567,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,368.3869999367744,True,3669
+1796440618569,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,450.4903999622911,True,3669
+1796440618570,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,451.112600043416,True,3669
+1796440618570,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,451.99790003243834,True,3669
+1796440618571,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,452.496699988842,True,3669
+1796440618571,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,453.12329998705536,True,3669
+1796440618572,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,453.9943999843672,True,3669
+1796440618573,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,454.05249996110797,True,3669
+1796440618574,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,454.01549991220236,True,3669
+1796440618573,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,456.45659998990595,True,3669
+1796440618573,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,458.5783000802621,True,3669
+1796440618574,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,532.0734999841079,True,3669
+1796440618575,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,532.8475999413058,True,3669
+1796440618575,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,533.4708000300452,True,3669
+1796440618575,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,533.8618000969291,True,3669
+1796440618576,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,534.4460000051185,True,3669
+1796440618576,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,535.4205999756232,True,3669
+1796440618577,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,536.8771000066772,True,3669
+1796440618577,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,538.7185999425128,True,3669
+1796440618577,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,539.8230999708176,True,3669
+1796440618578,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,540.3860999504104,True,3669
+1796440618579,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,610.712300054729,True,3669
+1796440618580,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,611.1344000091776,True,3669
+1796440618580,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,611.5109999664128,True,3669
+1796440618581,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,612.1893000090495,True,3669
+1796440618581,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,612.4884999589995,True,3669
+1796440618582,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,613.3439000695944,True,3669
+1796440618583,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,614.7717999992892,True,3669
+1796440618583,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,616.0222999751568,True,3669
+1796440618583,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,616.5818999288604,True,3669
+1796440618584,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,617.1786000486463,True,3669
+1796440618584,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,618.835199973546,True,3669
+1796440618584,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,619.2386000184342,True,3669
+1796440618585,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,620.1106000225991,True,3669
+1796440618585,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,620.7376999082044,True,3669
+1796440618586,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,621.4687000028789,True,3669
+1796440618586,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,622.2192000132054,True,3669
+1796440618586,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,623.1493999948725,True,3669
+1796440618587,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,623.892099945806,True,3669
+1796440618587,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,624.9355999752879,True,3669
+1796440618588,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,626.3220999389887,True,3669
+1796440618588,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,628.0876999953762,True,3669
+1796440618589,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,628.157899947837,True,3669
+1796440618589,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,629.7696999972686,True,3669
+1796440618590,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,629.855899955146,True,3669
+1796440618590,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,630.5614000884816,True,3669
+1796440618591,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,631.143799982965,True,3669
+1796440618591,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,632.3080000001937,True,3669
+1796440618591,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,632.9601999605075,True,3669
+1796440618592,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,634.594599949196,True,3669
+1796440618593,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,635.4446000186726,True,3669
+1796440618592,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,638.3046000264585,True,3669
+1796440618593,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,639.6311999997124,True,3669
+1796440618593,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,640.3907999629155,True,3669
+1796440618594,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,641.3021000334993,True,3669
+1796440618594,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,642.2833999386057,True,3669
+1796440618595,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,642.4316000193357,True,3669
+1796440618596,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,643.5543999541551,True,3669
+1796440618596,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,644.2093999357894,True,3669
+1796440618597,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,645.1983000151813,True,3669
+1796440618597,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,645.7777000032365,True,3669
+1796440618598,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,648.3261999674141,True,3669
+1796440618598,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,649.3188999593258,True,3669
+1796440618599,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,649.5685999980196,True,3669
+1796440618599,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,651.256600045599,True,3669
+1796440618599,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,651.5642000595108,True,3669
+1796440618600,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,652.1565000293776,True,3669
+1796440618600,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,653.3461000071838,True,3669
+1796440618601,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,654.4736999785528,True,3669
+1796440618601,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,655.1941999932751,True,3669
+1796440618601,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,655.928699998185,True,3669
+1796440618602,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,657.5829000212252,True,3669
+1796440618602,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,657.7949000056833,True,3669
+1796440618603,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,659.2470000032336,True,3669
+1796440618603,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,660.149599891156,True,3669
+1796440618603,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,661.2353000091389,True,3669
+1796440618604,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,661.9552000192925,True,3669
+1796440618605,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,662.0951999211684,True,3669
+1796440618605,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,662.6960999565199,True,3669
+1796440618605,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,663.3718999801204,True,3669
+1796440618606,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,663.8335000025108,True,3669
+1796440618607,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,665.0684999767691,True,3669
+1796440618607,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,664.8410999914631,True,3669
+1796440618607,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,666.3907000329345,True,3669
+1796440618608,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,666.6047000326216,True,3669
+1796440618608,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,667.2926000319421,True,3669
+1796440618609,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,667.7284999750555,True,3669
+1796440618609,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,668.2462999597192,True,3669
+1796440618610,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,669.4705000845715,True,3669
+1796440618610,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,671.3139000348747,True,3669
+1796440618610,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,671.5279000345618,True,3669
+1796440618611,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,672.5866000633687,True,3669
+1796440618612,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,671.995299984701,True,3669
+1796440618613,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,672.6077001076192,True,3669
+1796440618613,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,672.9108000872657,True,3669
+1796440618614,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,673.3060999540612,True,3669
+1796440618614,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,673.5714999958873,True,3669
+1796440618615,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,674.0647000260651,True,3669
+1796440618615,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,674.3479000870138,True,3669
+1796440618616,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,674.9565999489278,True,3669
+1796440618616,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,675.5340000381693,True,3669
+1796440618617,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,676.6887999838218,True,3669
+1796440618617,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,677.2252999944612,True,3669
+1796440618617,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,678.7113000173122,True,3669
+1796440618618,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,679.593599983491,True,3669
+1796440618618,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,680.4759999504313,True,3669
+1796440618619,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,681.0756999766454,True,3669
+1796440618619,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,681.7279000533745,True,3669
+1796440618619,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,682.4188000755385,True,3669
+1796440618620,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,683.2436000695452,True,3669
+1796440618620,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,683.9559000218287,True,3669
+1796440618620,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,685.2330999681726,True,3669
+1796440618621,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,685.8495000051335,True,3669
+1796440618621,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,686.5066000027582,True,3669
+1796440618622,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,687.3710000654683,True,3669
+1796440618622,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,687.9972999449819,True,3669
+1796440618622,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,688.7410000199452,True,3669
+1796440618623,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,690.2059999993071,True,3669
+1796440618623,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,690.8620999893174,True,3669
+1796440618624,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,692.085099988617,True,3669
+1796440618624,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,692.789199994877,True,3669
+1796440618624,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,694.5974000263959,True,3669
+1796440618625,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,695.1807000441477,True,3669
+1796440618625,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,696.0097000701353,True,3669
+1796440618625,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,696.7498000012711,True,3669
+1796440618626,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,697.2261999035254,True,3669
+1796440618626,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,697.6939999731258,True,3669
+1796440618627,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,698.3058999758214,True,3669
+1796440618627,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,699.025799985975,True,3669
+1796440618628,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,699.837899999693,True,3669
+1796440618629,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,700.9999000001699,True,3669
+1796440618629,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,702.7679999591783,True,3669
+1796440618630,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,703.2047000247985,True,3669
+1796440618631,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,703.5183999687433,True,3669
+1796440618631,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,703.7184999790043,True,3669
+1796440618631,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,704.8426000401378,True,3669
+1796440618632,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,705.0791999790817,True,3669
+1796440618632,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,705.312000005506,True,3669
+1796440618633,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,705.7408000109717,True,3669
+1796440618633,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,706.1624999623746,True,3669
+1796440618634,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,706.4428000012413,True,3669
+1796440618635,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,708.8814000599086,True,3669
+1796440618636,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,708.0300999805331,True,3669
+1796440618637,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,709.8366999998689,True,3669
+1796440618637,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,711.3015999784693,True,3669
+1796440618637,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,712.5799000496045,True,3669
+1796440618639,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,712.2832000022754,True,3669
+1796440618639,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,713.3128999266773,True,3669
+1796440618640,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,713.2064000470564,True,3669
+1796440618640,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,715.1399999856949,True,3669
+1796440618641,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,714.9849999696016,True,3669
+1796440618641,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,715.8575999783352,True,3669
+1796440618641,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,716.7542000534013,True,3669
+1796440618642,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,716.9375000521541,True,3669
+1796440618643,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,717.1910000033677,True,3669
+1796440618643,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,717.8131999680772,True,3669
+1796440618643,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,719.6641999762505,True,3669
+1796440618643,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,721.2100999895483,True,3669
+1796440618644,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,721.5887999627739,True,3669
+1796440618644,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,723.2976000523195,True,3669
+1796440618645,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,723.0731000890955,True,3669
+1796440618646,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,723.8823999650776,True,3669
+1796440618646,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,723.8470999291167,True,3669
+1796440618648,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,723.4879999887198,True,3669
+1796440618647,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,724.6722000418231,True,3669
+1796440618648,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,724.4995000073686,True,3669
+1796440618648,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,724.6080000186339,True,3669
+1796440618649,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,724.8324999818578,True,3669
+1796440618649,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,725.4969000350684,True,3669
+1796440618650,C. Prueba de Pico / Spike (200 usuarios /clientes),/clientes,200,725.4331998992711,True,3669

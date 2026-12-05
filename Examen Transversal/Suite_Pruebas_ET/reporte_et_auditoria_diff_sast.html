@@ -1,0 +1,3588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Auditoría Transversal Automática — Sistema Atlas (Unidades 1, 2 y 3)</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 28px; color: #1f2937; background: #f8fafc; }
+  h1, h2 { color: #0f4c5c; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; margin-top: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #e8f1f2; color: #0f4c5c; }
+  .badge { padding: 3px 7px; border-radius: 4px; font-weight: bold; font-size: 11px; }
+  .crítico { background: #fee2e2; color: #991b1b; }
+  .grave { background: #ffedd5; color: #9a3412; }
+  .moderado { background: #fef9c3; color: #854d0e; }
+</style>
+</head>
+<body>
+  <h1>Reporte del Auditor Transversal Automático — Sistema Atlas</h1>
+  <p><b>Carpeta auditada:</b> <code>c:\Users\User\Desktop\Duoc\Duoc 6 semestre\Seguridad y calidad en el desarrollo de software\Evaluaciones\Examen transversal\CodigoFuenteETA</code> · <b>Fecha:</b> 04-12-2026 23:58:58</p>
+  <p><b>Resumen de hallazgos en código:</b> 78 detectados
+     (<b>26 CRÍTICOS</b> · <b>4 GRAVES</b> · <b>48 MODERADOS</b>)</p>
+
+  <div class="card">
+    <h2>1. Comparación Diferencial contra Atlas Original (Detección de Cambios del Examen)</h2>
+    <table>
+      <thead><tr><th>Archivo</th><th>Estado</th><th>Resumen</th><th>Diff de líneas modificadas</th></tr></thead>
+      <tbody><tr><td><code>BACKEND/package-lock.json</code></td><td><b>MODIFICADO</b></td><td>44 líneas añadidas / 1 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/package-lock.json
++++ nuevo/BACKEND/package-lock.json
+@@ -16,5 +16,6 @@
+         "multer": "^1.4.5-lts.1",
+         "pg": "^8.12.0",
+-        "swagger-ui-express": "^5.0.1"
++        "swagger-ui-express": "^5.0.1",
++        "yup": "^1.7.1"
+       },
+       "devDependencies": {
+@@ -1281,4 +1282,10 @@
+       "license": "MIT"
+     },
++    "node_modules/property-expr": {
++      "version": "2.0.6",
++      "resolved": "https://registry.npmjs.org/property-expr/-/property-expr-2.0.6.tgz",
++      "integrity": "sha512-SVtmxhRE/CGkn3eZY1T6pC8Nln6Fr/lu1mKSgRud0eC73whjGfoAogbn78LkD8aFL0zz3bAFerKSnOl7NlErBA==",
++      "license": "MIT"
++    },
+     "node_modules/proxy-addr": {
+       "version": "2.0.7",
+@@ -1635,4 +1642,10 @@
+       }
+     },
++    "node_modules/tiny-case": {
++      "version": "1.0.3",
++      "resolved": "https://registry.npmjs.org/tiny-case/-/tiny-case-1.0.3.tgz",
++      "integrity": "sha512-Eet/eeMhkO6TX8mnUteS9zgPbUMQa4I6Kkp5ORiBD5476/m+PIRiumP5tmh5ioJpH7k51Kehawy2UDfsnxxY8Q==",
++      "license": "MIT"
++    },
+     "node_modules/to-regex-range": {
+       "version": "5.0.1",
+@@ -1657,4 +1670,10 @@
+       }
+     },
++    "node_modules/toposort": {
++      "version": "2.0.2",
++      "resolved": "https://registry.npmjs.org/toposort/-/toposort-2.0.2.tgz",
++      "integrity": "sha512-0a5EOkAUp8D4moMi2W8ZF8jcga7BgZd91O/yabJCFY8az+XSzeGyTKs0Aoo897iV1Nj6guFq8orWDS96z91oGg==",
++      "license": "MIT"
++    },
+     "node_modules/touch": {
+       "version": "3.1.1",
+@@ -1667,4 +1686,16 @@
+       }
+     },
++    "node_modules/type-fest": {
++      "version": "2.19.0",
++      "resolved": "https://registry.npmjs.org/type-fest/-/type-fest-2.19.0.tgz",
++      "integrity": "sha512-RAH822pAdBgcNMAfWnCBU3CFZcfZ/i1eZjwFU/dsLKumyuuP3niueg2UAukXYF0E2AAoc82ZSSf9J0WQBinzHA==",
++      "license": "(MIT OR CC0-1.0)",
++      "engines": {
++        "node": ">=12.20"
++      },
++      "funding": {
++        "url": "https://github.com/sponsors/sindresorhus"
++      }
++    },
+     "node_modules/type-is": {
+       "version": "1.6.18",
+@@ -1734,4 +1765,16 @@
+         "node": ">=0.4"
+       }
++    },
++    "node_modules/yup": {
++      "version": "1.7.1",
++      "resolved": "https://registry.npmjs.org/yup/-/yup-1.7.1.tgz",
++      "integrity": "sha512-GKHFX2nXul2/4Dtfxhozv701jLQHdf6J34YDh2cEkpqoo8le5Mg6/LrdseVLrFarmFygZTlfIhHx/QKfb/QWXw==",
++      "license": "MIT",
++      "dependencies": {
++        "property-expr": "^2.0.5",
++        "tiny-case": "^1.0.3",
++        "toposort": "^2.0.2",
++        "type-fest": "^2.19.0"
++      }
+     }
+   }</pre></td></tr>
+<tr><td><code>BACKEND/package.json</code></td><td><b>MODIFICADO</b></td><td>6 líneas añadidas / 6 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/package.json
++++ nuevo/BACKEND/package.json
+@@ -9,12 +9,13 @@
+   },
+   "dependencies": {
++    "cors": "^2.8.5",
++    "dotenv": "^16.4.5",
+     "express": "^4.19.2",
++    "jsonwebtoken": "^9.0.2",
++    "morgan": "^1.10.0",
++    "multer": "^1.4.5-lts.1",
+     "pg": "^8.12.0",
+-    "multer": "^1.4.5-lts.1",
+-    "jsonwebtoken": "^9.0.2",
+-    "cors": "^2.8.5",
+-    "morgan": "^1.10.0",
+     "swagger-ui-express": "^5.0.1",
+-    "dotenv": "^16.4.5"
++    "yup": "^1.7.1"
+   },
+   "devDependencies": {
+@@ -22,3 +23,2 @@
+   }
+ }
+-</pre></td></tr>
+<tr><td><code>BACKEND/sql/dump-atlas.sql</code></td><td><b>MODIFICADO</b></td><td>24 líneas añadidas / 3 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/sql/dump-atlas.sql
++++ nuevo/BACKEND/sql/dump-atlas.sql
+@@ -162,4 +162,7 @@
+     fecha_inicio date NOT NULL,
+     fecha_fin date NOT NULL,
++    share_token text,
++    share_password_hash text,
++    share_enabled boolean DEFAULT false,
+     created_at timestamp with time zone DEFAULT now()
+ );
+@@ -192,4 +195,5 @@
+     contract_id bigint,
+     document bytea NOT NULL,
++    nombre_archivo text,
+     created_at timestamp with time zone DEFAULT now()
+ );
+@@ -345,14 +349,14 @@
+ INSERT INTO public.usuarios OVERRIDING SYSTEM VALUE VALUES (2, 'editor', 'editor', 'editor@atlasfake.com');
+ INSERT INTO public.empresas OVERRIDING SYSTEM VALUE VALUES (1, 'Altavia', 'Avenida Macul 4660, Macul, Santiago', '1234567890', 'altavia@atlasfake.com');
++
+ INSERT INTO public.clientes OVERRIDING SYSTEM VALUE VALUES (1,'María González','maria.gonzalez@biotec.cl',
+   '987654321','Av. Providencia 1234, Providencia, Santiago',true,'17654321-9','Biotec Solutions','Servicios Tecnológicos','Carlos Rojas','Gerente General','carlos.rojas@biotec.cl','912345678','Representante Legal','Av. Providencia','1234','Providencia','Region Metropolitana','https://www.biotec.cl','912345678','Banco Santander','9876543210','Biotec Solutions SpA','transferencia','5','CLP',1);
+ INSERT INTO public.clientes OVERRIDING SYSTEM VALUE VALUES (2,'Pedro Morales','pedro.morales@constructoraandes.cl','998877665','Av. Apoquindo 4500, Las Condes, Santiago',true,'18933456-2','Constructora Andes','Construcción y Obras Civiles','Laura Fernández','Directora de Administración','laura.fernandez@constructoraandes.cl','934567890','Apoderada','Av. Apoquindo','4500','Las Condes','Region Metropolitana','https://www.constructoraandes.cl','998877665','Banco BCI','4567891230','Constructora Andes Ltda.','transferencia','10','CLP',1);
+   
+-INSERT INTO public.contratos OVERRIDING SYSTEM VALUE VALUES (1, 1, 'Contrato de Servicios', 'Contrato de servicios de Biotec Solutions', '2026-01-01', '2026-12-31');
+-INSERT INTO public.contratos OVERRIDING SYSTEM VALUE VALUES (2, 2, 'Contrato de Servicios', 'Contrato de servicios de Construcción y Obras Civiles', '2026-01-01', '2026-12-31');
++INSERT INTO public.contratos OVERRIDING SYSTEM VALUE VALUES (1, 1, 'Contrato de Servicios', 'Contrato de servicios de Biotec Solutions', '2026-01-01', '2026-12-31', '', '', false);
++INSERT INTO public.contratos OVERRIDING SYSTEM VALUE VALUES (2, 2, 'Contrato de Servicios', 'Contrato de servicios de Construcción y Obras Civiles', '2026-01-01', '2026-12-31', '', '', false);
+ 
+ INSERT INTO public.empresa_usuarios OVERRIDING SYSTEM VALUE VALUES (1, 1, 1, 1);
+ INSERT INTO public.empresa_usuarios OVERRIDING SYSTEM VALUE VALUES (2, 1, 2, 2);
+-
+ --
+ -- TOC entry 3092 (class 0 OID 0)
+@@ -464,4 +468,13 @@
+ 
+ --
++-- TOC entry (class 2606 OID)
++-- Name: contratos contratos_share_token_key; Type: CONSTRAINT; Schema: public; Owner: postgres
++--
++
++ALTER TABLE ONLY public.contratos
++    ADD CONSTRAINT contratos_share_token_key UNIQUE (share_token);
++
++
++--
+ -- TOC entry 2924 (class 2606 OID 69004)
+ -- Name: documentos_contrato documentos_contrato_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+@@ -563,4 +576,12 @@
+ 
+ --
++-- TOC entry (class 1259 OID)
++-- Name: idx_contratos_share_token; Type: INDEX; Schema: public; Owner: postgres
++--
++
++CREATE INDEX idx_contratos_share_token ON public.contratos(share_token) WHERE share_token IS NOT NULL;
++
++
++--
+ -- TOC entry 2935 (class 2606 OID 69005)
+ -- Name: documentos_contrato documentos_contrato_contract_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres</pre></td></tr>
+<tr><td><code>BACKEND/sql/init.sql</code></td><td><b>MODIFICADO</b></td><td>6 líneas añadidas / 0 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/sql/init.sql
++++ nuevo/BACKEND/sql/init.sql
+@@ -60,6 +60,11 @@
+   fecha_inicio date not null,
+   fecha_fin date not null,
++  share_token text unique,
++  share_password_hash text,
++  share_enabled boolean default false,
+   created_at timestamp with time zone default now()
+ );
++
++create index idx_contratos_share_token on contratos(share_token) where share_token is not null;
+ 
+ create table documentos_contrato (
+@@ -67,4 +72,5 @@
+   contract_id bigint references contratos (id),
+   document bytea not null,
++  nombre_archivo text,
+   created_at timestamp with time zone default now()
+ );</pre></td></tr>
+<tr><td><code>BACKEND/src/app.js</code></td><td><b>MODIFICADO</b></td><td>2 líneas añadidas / 0 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/app.js
++++ nuevo/BACKEND/src/app.js
+@@ -12,4 +12,5 @@
+ const clientRoutes = require("./routes/clients");
+ const contractRoutes = require("./routes/contracts");
++const publicContractRoutes = require("./routes/public-contracts");
+ const auditRoutes = require("./routes/audit");
+ const empresasRoutes = require("./routes/empresas");
+@@ -31,4 +32,5 @@
+ app.use("/clientes", clientRoutes);
+ app.use("/contratos", contractRoutes);
++app.use("/public/contratos", publicContractRoutes);
+ app.use("/auditoria", auditRoutes);
+ app.use("/empresas", empresasRoutes);</pre></td></tr>
+<tr><td><code>BACKEND/src/middleware/validate.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>const validate = (schema, source = "body") => {
+  return async (req, res, next) => {
+    try {
+      const data = req[source];
+      await schema.validate(data, { abortEarly: false, stripUnknown: true });
+      next();
+    } catch (error) {
+      if (error.name === "ValidationError") {
+        const errors = error.inner.map((err) => ({
+          field: err.path,
+          message: err.message,
+        }));
+        return res.status(400).json({
+          error: "Error de validación",
+          glosa: "Los datos proporcionados no son válidos",
+          detalles: errors,
+        });
+      }
+      return res.status(500).json({
+        error: "Error en la validación",
+        glosa: error.message || error.toString(),
+      });
+    }
+  };
+};
+
+module.exports = validate;
+</pre></td></tr>
+<tr><td><code>BACKEND/src/openapi.json</code></td><td><b>MODIFICADO</b></td><td>786 líneas añadidas / 188 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/openapi.json
++++ nuevo/BACKEND/src/openapi.json
+@@ -5,5 +5,5 @@
+     "version": "1.0.0"
+   },
+-  "servers": [{ "url": "http://localhost:4450" }],
++  "servers": [{ "url": "http://localhost:4451" }],
+   "paths": {
+     "/autenticacion/login": {
+@@ -50,5 +50,10 @@
+       "get": {
+         "summary": "Listar usuarios",
+-        "responses": { "200": { "description": "OK" } }
++        "description": "Lista todos los usuarios de la empresa del usuario autenticado.",
++        "security": [{ "bearerAuth": [] }],
++        "responses": {
++          "200": { "description": "OK" },
++          "401": { "description": "No autorizado" }
++        }
+       },
+       "post": {
+@@ -68,16 +73,24 @@
+       "get": {
+         "summary": "Obtener usuario",
+-        "parameters": [
+-          {
+-            "in": "path",
+-            "name": "id",
+-            "schema": { "type": "integer" },
+-            "required": true
+-          }
+-        ],
+-        "responses": { "200": { "description": "OK" } }
++        "description": "Obtiene la información de un usuario específico, incluyendo su rol en la empresa.",
++        "security": [{ "bearerAuth": [] }],
++        "parameters": [
++          {
++            "in": "path",
++            "name": "id",
++            "schema": { "type": "integer" },
++            "required": true
++          }
++        ],
++        "responses": {
++          "200": { "description": "OK" },
++          "401": { "description": "No autorizado" },
++          "404": { "description": "Usuario no encontrado" }
++        }
+       },
+       "put": {
+         "summary": "Actualizar usuario",
++        "description": "Actualiza la información de un usuario. Puede incluir actualización de rol. No se puede cambiar el rol del único administrador ni el propio rol.",
++        "security": [{ "bearerAuth": [] }],
+         "parameters": [
+           {
+@@ -92,21 +105,53 @@
+           "content": {
+             "application/json": {
+-              "schema": { "$ref": "#/components/schemas/UsuarioCrear" }
+-            }
+-          }
+-        },
+-        "responses": { "200": { "description": "OK" } }
++              "schema": {
++                "type": "object",
++                "properties": {
++                  "nombre_usuario": { "type": "string" },
++                  "contrasena_hash": { "type": "string" },
++                  "correo": { "type": "string" },
++                  "rol_id": {
++                    "type": "integer",
++                    "description": "ID del rol a asignar"
++                  }
++                }
++              }
++            }
++          }
++        },
++        "responses": {
++          "200": { "description": "OK" },
++          "400": { "description": "No se puede cambiar el rol" },
++          "401": { "description": "No autorizado" },
++          "404": { "description": "Usuario no encontrado" }
++        }
+       },
+       "delete": {
+         "summary": "Eliminar usuario",
+-        "parameters": [
+-          {
+-            "in": "path",
+-            "name": "id",
+-            "schema": { "type": "integer" },
+-            "required": true
+-          }
+-        ],
+-        "responses": { "200": { "description": "OK" } }
++        "security": [{ "bearerAuth": [] }],
++        "parameters": [
++          {
++            "in": "path",
++            "name": "id",
++            "schema": { "type": "integer" },
++            "required": true
++          }
++        ],
++        "responses": {
++          "200": {
++            "description": "Usuario eliminado",
++            "content": {
++              "application/json": {
++                "schema": {
++                  "type": "object",
++                  "properties": {
++                    "deleted": { "type": "boolean" }
++                  }
++                }
++              }
++            }
++          },
++          "404": { "description": "Usuario no encontrado" }</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/audit.js</code></td><td><b>MODIFICADO</b></td><td>16 líneas añadidas / 3 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/audit.js
++++ nuevo/BACKEND/src/routes/audit.js
+@@ -17,5 +17,4 @@
+ }
+ 
+-// Registrar log manualmente
+ router.post("/", async (req, res) => {
+   const { accion, detalles } = req.body;
+@@ -34,8 +33,22 @@
+ });
+ 
+-// Listar logs
+ router.get("/", async (req, res) => {
+   try {
+-    const result = await pool.query("SELECT * FROM auditoria ORDER BY id DESC");
++    const authUser = getUserFromAuthHeader(req);
++    if (!authUser || !authUser.empresaId) {
++      return res.status(401).json({
++        error: "No autorizado",
++        glosa: "Token inválido o sin empresa asociada",
++      });
++    }
++
++    const result = await pool.query(
++      `SELECT a.* FROM auditoria a
++       INNER JOIN usuarios u ON u.nombre_usuario = a.usuario_id
++       INNER JOIN empresa_usuarios eu ON eu.usuario_id = u.id
++       WHERE eu.empresa_id = $1
++       ORDER BY a.id DESC`,
++      [authUser.empresaId]
++    );
+     res.json(result.rows);
+   } catch (err) {</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/auth.js</code></td><td><b>MODIFICADO</b></td><td>22 líneas añadidas / 13 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/auth.js
++++ nuevo/BACKEND/src/routes/auth.js
+@@ -2,18 +2,12 @@
+ const jwt = require("jsonwebtoken");
+ const { pool } = require("../db");
+-
++const validate = require("../middleware/validate");
++const { loginSchema } = require("../validations/auth");
+ const router = express.Router();
+-
+ const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
+ 
+-// Función helper para simular latencia
+-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+-
+-// Login simple: usuario + contraseña en texto plano
+-router.post("/login", async (req, res) => {
++router.post("/login", validate(loginSchema), async (req, res) => {
+   const { nombre_usuario, password } = req.body;
+   try {
+-    // Simular latencia de 4 segundos
+-    await delay(4000);
+     const result = await pool.query(
+       "SELECT id, nombre_usuario, contrasena_hash FROM usuarios WHERE nombre_usuario = $1",
+@@ -28,7 +22,15 @@
+     }
+ 
+-    // Obtener el empresa_usuario id y empresa_id más reciente para este usuario
+     const empresaUsuarioResult = await pool.query(
+-      "SELECT id, empresa_id FROM empresa_usuarios WHERE usuario_id = $1 ORDER BY id DESC LIMIT 1",
++      `SELECT 
++        eu.id, 
++        eu.empresa_id, 
++        eu.rol_id,
++        r.nombre AS rol_nombre
++      FROM empresa_usuarios eu
++      LEFT JOIN roles r ON r.id = eu.rol_id
++      WHERE eu.usuario_id = $1 
++      ORDER BY eu.id DESC 
++      LIMIT 1`,
+       [user.id]
+     );
+@@ -39,4 +41,10 @@
+       ? empresaUsuarioResult.rows[0].empresa_id 
+       : null;
++    const rolId = empresaUsuarioResult.rows.length > 0 
++      ? empresaUsuarioResult.rows[0].rol_id 
++      : null;
++    const rolNombre = empresaUsuarioResult.rows.length > 0 
++      ? empresaUsuarioResult.rows[0].rol_nombre 
++      : null;
+ 
+     const token = jwt.sign(
+@@ -45,5 +53,7 @@
+         nombreUsuario: user.nombre_usuario,
+         empresaUsuarioId: empresaUsuarioId,
+-        empresaId: empresaId
++        empresaId: empresaId,
++        rolId: rolId,
++        rolNombre: rolNombre
+       },
+       JWT_SECRET,
+@@ -51,5 +61,4 @@
+     );
+ 
+-    // Registrar en auditoría
+     await pool.query(
+       "INSERT INTO auditoria (usuario_id, accion) VALUES ($1, $2)",</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/clients.js</code></td><td><b>MODIFICADO</b></td><td>22 líneas añadidas / 51 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/clients.js
++++ nuevo/BACKEND/src/routes/clients.js
+@@ -2,10 +2,8 @@
+ const { pool } = require("../db");
+ const jwt = require("jsonwebtoken");
+-
++const validate = require("../middleware/validate");
++const { clienteSchema } = require("../validations/clients");
+ const router = express.Router();
+ const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
+-
+-// Función helper para simular latencia
+-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+ 
+ function getUserFromAuthHeader(req) {
+@@ -20,6 +18,5 @@
+ }
+ 
+-// Crear cliente (empresa)
+-router.post("/", async (req, res) => {
++router.post("/", validate(clienteSchema), async (req, res) => {
+   const {
+     nombre,
+@@ -31,9 +28,7 @@
+     numero_cuenta = null,
+     titular_cuenta = null,
+-    // Información del cliente
+     rut = null,
+     nombre_fantasia = null,
+     giro_actividad_economica = null,
+-    // Información del representante
+     nombre_representante = null,
+     cargo_representante = null,
+@@ -41,5 +36,4 @@
+     telefono_representante = null,
+     relacion_representante = null,
+-    // Información de contacto
+     direccion_calle = null,
+     direccion_numero = null,
+@@ -48,5 +42,4 @@
+     sitio_web = null,
+     telefono_corporativo = null,
+-    // Información financiera
+     metodo_pago = null,
+     dia_pago = null,
+@@ -55,8 +48,6 @@
+ 
+   try {
+-    // Obtener empresa_id del token
+-    const authUser = getUserFromAuthHeader(req);
+-
+-    // Validar que exista el token y el empresaId
++    const authUser = getUserFromAuthHeader(req);
++
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -125,12 +116,8 @@
+ });
+ 
+-// Listar clientes filtrados por empresa del token
+ router.get("/", async (req, res) => {
+   try {
+-    // Simular latencia de 4 segundos
+-    await delay(4000);
+-    const authUser = getUserFromAuthHeader(req);
+-
+-    // Si no hay token o no hay empresaId, retornar error
++    const authUser = getUserFromAuthHeader(req);
++
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -142,5 +129,4 @@
+     console.log("authUser", authUser.empresaId);
+ 
+-    // Filtrar clientes por empresa_id del token
+     const result = await pool.query(
+       "SELECT * FROM clientes WHERE empresa_id = $1 ORDER BY id DESC",
+@@ -158,5 +144,4 @@
+ });
+ 
+-// Buscar cliente por nombre (contiene) filtrado por empresa del token
+ router.get("/search", async (req, res) => {
+   const { name } = req.query;
+@@ -164,5 +149,4 @@
+     const authUser = getUserFromAuthHeader(req);
+ 
+-    // Si no hay token o no hay empresaId, retornar error
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -186,10 +170,8 @@
+ });
+ 
+-// Obtener cliente por id (validando que pertenezca a la empresa del token)
+ router.get("/:id", async (req, res) => {
+   try {
+     const authUser = getUserFromAuthHeader(req);
+ 
+-    // Si no hay token o no hay empresaId, retornar error
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -217,6 +199,5 @@
+ });
+ 
+-// Editar cliente (validando que pertenezca a la empresa del token)
+-router.put("/:id", async (req, res) => {
++router.put("/:id", validate(clienteSchema), async (req, res) => {
+   const {
+     nombre,
+@@ -228,9 +209,7 @@
+     numero_cuenta = null,
+     titular_cuenta = null,
+-    // Información del cliente
+     rut = null,
+     nombre_fantasia = null,
+     giro_actividad_economica = null,
+-    // Información del representante
+     nombre_representante = null,
+     cargo_representante = null,
+@@ -238,5 +217,4 @@
+     telefono_representante = null,</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/contracts.js</code></td><td><b>MODIFICADO</b></td><td>346 líneas añadidas / 64 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/contracts.js
++++ nuevo/BACKEND/src/routes/contracts.js
+@@ -4,14 +4,13 @@
+ const multer = require("multer");
+ const jwt = require("jsonwebtoken");
++const crypto = require("crypto");
+ const { pool } = require("../db");
++const validate = require("../middleware/validate");
++const { createContractSchema, updateContractSchema } = require("../validations/contracts");
+ 
+ const router = express.Router();
+ const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
+-
+-// Función helper para simular latencia
+-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+-
+ const storage = multer.memoryStorage();
+-const upload = multer({ storage });
++const upload = multer({ storage, limits: { fileSize: 10 * 1024 * 1024 } }); // 10MB por archivo
+ 
+ function getUserFromAuthHeader(req) {
+@@ -26,6 +25,5 @@
+ }
+ 
+-// Crear contrato con archivo PDF (guardado en DB como bytea)
+-router.post("/", upload.single("file"), async (req, res) => {
++router.post("/", upload.array("files", 10), validate(createContractSchema), async (req, res) => {
+   const {
+     cliente_id,
+@@ -42,9 +40,16 @@
+     );
+ 
+-    if (req.file && req.file.buffer) {
+-      await pool.query(
+-        "INSERT INTO documentos_contrato (contract_id, document) VALUES ($1, $2)",
+-        [contractInsert.rows[0].id, req.file.buffer]
+-      );
++    const contractId = contractInsert.rows[0].id;
++
++    // Procesar múltiples archivos
++    if (req.files && req.files.length > 0) {
++      for (const file of req.files) {
++        if (file.buffer) {
++          await pool.query(
++            "INSERT INTO documentos_contrato (contract_id, document, nombre_archivo) VALUES ($1, $2, $3)",
++            [contractId, file.buffer, file.originalname || `archivo_${Date.now()}.pdf`]
++          );
++        }
++      }
+     }
+ 
+@@ -69,9 +74,6 @@
+ });
+ 
+-// Listar contratos
+ router.get("/", async (req, res) => {
+   try {
+-    // Simular latencia de 4 segundos
+-    await delay(4000);
+     const authUser = getUserFromAuthHeader(req);
+ 
+@@ -110,10 +112,8 @@
+ });
+ 
+-// Servicio 1: Contratos por estado (por_vencer y vencido)
+ router.get("/estados", async (req, res) => {
+   try {
+     const authUser = getUserFromAuthHeader(req);
+ 
+-    // Validar token y empresaId
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -130,5 +130,4 @@
+     const fecha30DiasFormateada = fecha30Dias.toISOString().split("T")[0];
+ 
+-    // Contratos por vencer (fecha_fin entre hoy y 30 días)
+     const porVencer = await pool.query(
+       `SELECT c.id, c.cliente_id, c.titulo, c.descripcion, c.fecha_inicio, c.fecha_fin, c.created_at
+@@ -143,5 +142,4 @@
+     );
+ 
+-    // Contratos vencidos (fecha_fin ya pasó)
+     const vencidos = await pool.query(
+       `SELECT c.id, c.cliente_id, c.titulo, c.descripcion, c.fecha_inicio, c.fecha_fin, c.created_at
+@@ -155,5 +153,4 @@
+     );
+ 
+-    // Agregar estado a cada contrato
+     const porVencerConEstado = porVencer.rows.map((contrato) => ({
+       ...contrato,
+@@ -176,10 +173,8 @@
+ });
+ 
+-// Servicio 2: Dashboard con estadísticas de la empresa
+ router.get("/dashboard", async (req, res) => {
+   try {
+     const authUser = getUserFromAuthHeader(req);
+ 
+-    // Validar token y empresaId
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -193,5 +188,4 @@
+     const hoyFormateado = hoy.toISOString().split("T")[0];
+ 
+-    // Fechas para los próximos 7, 15 y 30 días
+     const fecha7Dias = new Date(hoy);
+     fecha7Dias.setDate(fecha7Dias.getDate() + 7);
+@@ -206,5 +200,4 @@
+     const fecha30DiasFormateada = fecha30Dias.toISOString().split("T")[0];
+ 
+-    // Total de usuarios de la empresa
+     const totalUsuariosResult = await pool.query(
+       "SELECT COUNT(*) as total FROM empresa_usuarios WHERE empresa_id = $1",
+@@ -213,5 +206,4 @@
+     const totalUsuarios = parseInt(totalUsuariosResult.rows[0].total);
+ 
+-    // Total de clientes asociados a la empresa
+     const totalClientesResult = await pool.query(
+       "SELECT COUNT(*) as total FROM clientes WHERE empresa_id = $1",
+@@ -220,5 +212,4 @@</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/empresa_usuarios.js</code></td><td><b>MODIFICADO</b></td><td>10 líneas añadidas / 19 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/empresa_usuarios.js
++++ nuevo/BACKEND/src/routes/empresa_usuarios.js
+@@ -2,4 +2,9 @@
+ const { pool } = require("../db");
+ const jwt = require("jsonwebtoken");
++const validate = require("../middleware/validate");
++const {
++  createEmpresaUsuarioSchema,
++  updateEmpresaUsuarioSchema,
++} = require("../validations/empresa_usuarios");
+ 
+ const router = express.Router();
+@@ -17,10 +22,8 @@
+ }
+ 
+-// Crear relación empresa-usuario con rol (crea usuario si no existe)
+-router.post("/", async (req, res) => {
+-  try {
+-    const authUser = getUserFromAuthHeader(req);
+-
+-    // Validar token y empresaId
++router.post("/", validate(createEmpresaUsuarioSchema), async (req, res) => {
++  try {
++    const authUser = getUserFromAuthHeader(req);
++
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -35,10 +38,7 @@
+       req.body;
+ 
+-    // Si viene usuario_id, usar ese (compatibilidad con formato anterior)
+-    // Si vienen datos del usuario, crear el usuario primero
+     if (usuario_id) {
+       usuarioId = usuario_id;
+     } else if (nombre_usuario && contrasena_hash && correo) {
+-      // Crear usuario primero
+       const usuarioResult = await pool.query(
+         "INSERT INTO usuarios (nombre_usuario, contrasena_hash, correo) VALUES ($1, $2, $3) RETURNING id, nombre_usuario, correo, created_at",
+@@ -54,5 +54,4 @@
+     }
+ 
+-    // Validar que venga rol_id
+     if (!rol_id) {
+       return res.status(400).json({
+@@ -62,5 +61,4 @@
+     }
+ 
+-    // Crear relación empresa-usuario
+     const result = await pool.query(
+       "INSERT INTO empresa_usuarios (empresa_id, usuario_id, rol_id) VALUES ($1, $2, $3) RETURNING *",
+@@ -86,10 +84,8 @@
+ });
+ 
+-// Listar usuarios de la empresa (filtrado por empresa del token)
+ router.get("/", async (req, res) => {
+   try {
+     const authUser = getUserFromAuthHeader(req);
+ 
+-    // Validar token y empresaId
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -100,6 +96,4 @@
+ 
+     const empresaId = authUser.empresaId;
+-
+-    // Obtener todos los usuarios de la empresa con la estructura solicitada
+     const result = await pool.query(
+       `
+@@ -130,5 +124,4 @@
+ });
+ 
+-// Obtener vínculo por id
+ router.get("/:id", async (req, res) => {
+   try {
+@@ -149,6 +142,5 @@
+ });
+ 
+-// Actualizar vínculo
+-router.put("/:id", async (req, res) => {
++router.put("/:id", validate(updateEmpresaUsuarioSchema), async (req, res) => {
+   const { empresa_id, usuario_id, rol_id } = req.body;
+   try {
+@@ -179,5 +171,4 @@
+ });
+ 
+-// Eliminar vínculo
+ router.delete("/:id", async (req, res) => {
+   try {</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/empresas.js</code></td><td><b>MODIFICADO</b></td><td>45 líneas añadidas / 11 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/empresas.js
++++ nuevo/BACKEND/src/routes/empresas.js
+@@ -2,4 +2,10 @@
+ const { pool } = require("../db");
+ const jwt = require("jsonwebtoken");
++const validate = require("../middleware/validate");
++const {
++  createEmpresaSchema,
++  createEmpresaConUsuarioSchema,
++  updateEmpresaSchema,
++} = require("../validations/empresas");
+ 
+ const router = express.Router();
+@@ -17,8 +23,25 @@
+ }
+ 
+-// Crear empresa (con usuario y relación)
+ router.post("/", async (req, res) => {
+-  // Verificar si viene el formato nuevo con usuario y empresa
+   if (req.body.usuario && req.body.empresa) {
++    try {
++      await createEmpresaConUsuarioSchema.validate(req.body, { abortEarly: false, stripUnknown: true });
++    } catch (error) {
++      if (error.name === "ValidationError") {
++        const errors = error.inner.map((err) => ({
++          field: err.path,
++          message: err.message,
++        }));
++        return res.status(400).json({
++          error: "Error de validación",
++          glosa: "Los datos proporcionados no son válidos",
++          detalles: errors,
++        });
++      }
++      return res.status(500).json({
++        error: "Error en la validación",
++        glosa: error.message || error.toString(),
++      });
++    }
+     const { usuario, empresa } = req.body;
+     const { nombre_usuario, contrasena_hash, correo: correoUsuario } = usuario;
+@@ -26,5 +49,4 @@
+ 
+     try {
+-      // 1. Crear usuario
+       const usuarioResult = await pool.query(
+         "INSERT INTO usuarios (nombre_usuario, contrasena_hash, correo) VALUES ($1, $2, $3) RETURNING id, nombre_usuario, correo, created_at",
+@@ -33,5 +55,4 @@
+       const usuarioId = usuarioResult.rows[0].id;
+ 
+-      // 2. Crear empresa
+       const empresaResult = await pool.query(
+         "INSERT INTO empresas (nombre, direccion, telefono, correo) VALUES ($1, $2, $3, $4) RETURNING *",
+@@ -40,5 +61,4 @@
+       const empresaId = empresaResult.rows[0].id;
+ 
+-      // 3. Crear relación empresa-usuario con rol administrador (ID 1)
+       await pool.query(
+         "INSERT INTO empresa_usuarios (empresa_id, usuario_id, rol_id) VALUES ($1, $2, $3) RETURNING *",
+@@ -60,5 +80,23 @@
+     }
+   } else {
+-    // Formato anterior: solo crear empresa
++    try {
++      await createEmpresaSchema.validate(req.body, { abortEarly: false, stripUnknown: true });
++    } catch (error) {
++      if (error.name === "ValidationError") {
++        const errors = error.inner.map((err) => ({
++          field: err.path,
++          message: err.message,
++        }));
++        return res.status(400).json({
++          error: "Error de validación",
++          glosa: "Los datos proporcionados no son válidos",
++          detalles: errors,
++        });
++      }
++      return res.status(500).json({
++        error: "Error en la validación",
++        glosa: error.message || error.toString(),
++      });
++    }
+     const { nombre, direccion = null, telefono = null, correo } = req.body;
+     try {
+@@ -90,5 +128,4 @@
+ });
+ 
+-// Listar empresas
+ router.get("/", async (req, res) => {
+   try {
+@@ -106,5 +143,4 @@
+ });
+ 
+-// Obtener empresa por id
+ router.get("/:id", async (req, res) => {
+   try {
+@@ -126,6 +162,5 @@
+ });
+ 
+-// Actualizar empresa
+-router.put("/:id", async (req, res) => {
++router.put("/:id", validate(updateEmpresaSchema), async (req, res) => {
+   const { nombre, direccion = null, telefono = null, correo } = req.body;
+   try {
+@@ -158,5 +193,4 @@
+ });
+ 
+-// Eliminar empresa
+ router.delete("/:id", async (req, res) => {
+   try {</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/metricas.js</code></td><td><b>MODIFICADO</b></td><td>0 líneas añadidas / 24 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/metricas.js
++++ nuevo/BACKEND/src/routes/metricas.js
+@@ -2,10 +2,6 @@
+ const jwt = require("jsonwebtoken");
+ const { pool } = require("../db");
+-
+ const router = express.Router();
+ const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
+-
+-// Función helper para simular latencia
+-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+ 
+ function getUserFromAuthHeader(req) {
+@@ -20,10 +16,7 @@
+ }
+ 
+-// Función auxiliar para calcular días entre dos fechas
+-// Retorna la diferencia en días (puede ser positiva o negativa)
+ function calcularDiasEntreFechas(fecha1, fecha2) {
+   const date1 = new Date(fecha1);
+   const date2 = new Date(fecha2);
+-  // Normalizar a medianoche para evitar problemas con horas
+   date1.setHours(0, 0, 0, 0);
+   date2.setHours(0, 0, 0, 0);
+@@ -33,12 +26,7 @@
+ }
+ 
+-// Endpoint de métricas
+ router.get("/", async (req, res) => {
+   try {
+-    // Simular latencia de 4 segundos
+-    await delay(4000);
+     const authUser = getUserFromAuthHeader(req);
+-
+-    // Validar token y empresaId
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -52,5 +40,4 @@
+     const hoyFormateado = hoy.toISOString().split("T")[0]; // YYYY-MM-DD
+ 
+-    // Fechas para los próximos 15 y 30 días
+     const fecha15Dias = new Date(hoy);
+     fecha15Dias.setDate(fecha15Dias.getDate() + 15);
+@@ -61,5 +48,4 @@
+     const fecha30DiasFormateada = fecha30Dias.toISOString().split("T")[0];
+ 
+-    // 1. Obtener 10 contratos próximos a vencer (fecha_fin >= hoy y <= 30 días)
+     const contratosProximosAVencerResult = await pool.query(
+       `SELECT 
+@@ -77,5 +63,4 @@
+     );
+ 
+-    // Formatear contratos próximos a vencer con días restantes
+     const contratosProximosAVencer = contratosProximosAVencerResult.rows.map(
+       (contrato) => {
+@@ -93,5 +78,4 @@
+     );
+ 
+-    // 2. Obtener 10 contratos ya vencidos (fecha_fin < hoy)
+     const contratosVencidosResult = await pool.query(
+       `SELECT 
+@@ -108,5 +92,4 @@
+     );
+ 
+-    // Formatear contratos vencidos con días vencidos
+     const contratosVencidos = contratosVencidosResult.rows.map((contrato) => {
+       const diasVencidos = Math.abs(
+@@ -121,7 +104,4 @@
+     });
+ 
+-    // 3. Métricas por empresa
+-
+-    // Total de usuarios asociados a la empresa
+     const totalUsuariosResult = await pool.query(
+       "SELECT COUNT(*) as total FROM empresa_usuarios WHERE empresa_id = $1",
+@@ -130,5 +110,4 @@
+     const totalUsuarios = parseInt(totalUsuariosResult.rows[0].total);
+ 
+-    // Total de clientes de la empresa
+     const totalClientesResult = await pool.query(
+       "SELECT COUNT(*) as total FROM clientes WHERE empresa_id = $1",
+@@ -137,5 +116,4 @@
+     const totalClientes = parseInt(totalClientesResult.rows[0].total);
+ 
+-    // Contratos que vencen en los próximos 15 días
+     const contratos15DiasResult = await pool.query(
+       `SELECT COUNT(*) as total 
+@@ -149,5 +127,4 @@
+     const contratos15Dias = parseInt(contratos15DiasResult.rows[0].total);
+ 
+-    // Contratos que vencen en los próximos 30 días
+     const contratos30DiasResult = await pool.query(
+       `SELECT COUNT(*) as total 
+@@ -161,5 +138,4 @@
+     const contratos30Dias = parseInt(contratos30DiasResult.rows[0].total);
+ 
+-    // Respuesta final
+     res.json({
+       contratosProximosAVencer,</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/public-contracts.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>const express = require("express");
+const { pool } = require("../db");
+
+const router = express.Router();
+
+// Endpoint público para verificar contraseña y obtener información del contrato
+router.post("/:token/verify", async (req, res) => {
+  try {
+    const { token } = req.params;
+    const { password } = req.body;
+
+    if (!password) {
+      return res.status(400).json({
+        error: "Contraseña requerida",
+        glosa: "Debe proporcionar una contraseña",
+      });
+    }
+
+    const result = await pool.query(
+      `SELECT 
+        c.id, 
+        c.titulo, 
+        c.descripcion, 
+        c.fecha_inicio, 
+        c.fecha_fin, 
+        c.share_password_hash,
+        c.share_enabled,
+        cl.nombre AS cliente_nombre
+      FROM contratos c
+      INNER JOIN clientes cl ON cl.id = c.cliente_id
+      WHERE c.share_token = $1`,
+      [token]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        error: "Contrato no encontrado",
+        glosa: "El enlace compartido no es válido o ha sido desactivado",
+      });
+    }
+
+    const contrato = result.rows[0];
+
+    if (!contrato.share_enabled) {
+      return res.status(403).json({
+        error: "Enlace desactivado",
+        glosa: "Este enlace compartido ha sido desactivado",
+      });
+    }
+
+    // Verificar contraseña (en este sistema vulnerable, comparación directa)
+    // En producción debería usarse bcrypt.compare
+    if (contrato.share_password_hash !== password) {
+      return res.status(401).</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/roles.js</code></td><td><b>MODIFICADO</b></td><td>0 líneas añadidas / 6 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/roles.js
++++ nuevo/BACKEND/src/routes/roles.js
+@@ -2,5 +2,4 @@
+ const { pool } = require('../db');
+ const jwt = require('jsonwebtoken');
+-
+ const router = express.Router();
+ const JWT_SECRET = process.env.JWT_SECRET || 'inseguro';
+@@ -17,5 +16,4 @@
+ }
+ 
+-// Crear rol
+ router.post('/', async (req, res) => {
+   const { nombre } = req.body;
+@@ -36,5 +34,4 @@
+ });
+ 
+-// Listar roles
+ router.get('/', async (req, res) => {
+   try {
+@@ -47,5 +44,4 @@
+ });
+ 
+-// Obtener rol por id
+ router.get('/:id', async (req, res) => {
+   try {
+@@ -59,5 +55,4 @@
+ });
+ 
+-// Actualizar rol
+ router.put('/:id', async (req, res) => {
+   const { nombre } = req.body;
+@@ -79,5 +74,4 @@
+ });
+ 
+-// Eliminar rol
+ router.delete('/:id', async (req, res) => {
+   try {</pre></td></tr>
+<tr><td><code>BACKEND/src/routes/users.js</code></td><td><b>MODIFICADO</b></td><td>151 líneas añadidas / 27 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/BACKEND/src/routes/users.js
++++ nuevo/BACKEND/src/routes/users.js
+@@ -2,4 +2,6 @@
+ const { pool } = require("../db");
+ const jwt = require("jsonwebtoken");
++const validate = require("../middleware/validate");
++const { createUserSchema, updateUserSchema } = require("../validations/users");
+ 
+ const router = express.Router();
+@@ -19,6 +21,5 @@
+ }
+ 
+-// Crear usuario
+-router.post("/", async (req, res) => {
++router.post("/", validate(createUserSchema), async (req, res) => {
+   const { nombre_usuario, contrasena_hash, correo } = req.body;
+   try {
+@@ -37,11 +38,8 @@
+ });
+ 
+-// Listar usuarios filtrados por empresa del token
+ router.get("/", async (req, res) => {
+   try {
+     const authUser = getUserFromAuthHeader(req);
+     console.log("authUser", authUser);
+-    /* console.log("authUser.empresaId", authUser.empresaId); */
+-    // Si no hay token o no hay empresaId, retornar error
+     if (!authUser || !authUser.empresaId) {
+       return res.status(401).json({
+@@ -51,5 +49,4 @@
+     }
+ 
+-    // Filtrar usuarios que pertenecen a la empresa del token
+     const result = await pool.query(
+       `SELECT DISTINCT u.id, u.nombre_usuario, u.correo, u.created_at 
+@@ -71,14 +68,49 @@
+ });
+ 
+-// Obtener usuario por id
+ router.get("/:id", async (req, res) => {
+   try {
+-    const result = await pool.query(
+-      "SELECT id, nombre_usuario, correo, created_at FROM usuarios WHERE id = $1",
+-      [req.params.id]
+-    );
++    const authUser = getUserFromAuthHeader(req);
++    if (!authUser || !authUser.empresaId) {
++      return res.status(401).json({
++        error: "No autorizado",
++        glosa: "Token inválido o sin empresa asociada",
++      });
++    }
++
++    // Obtener información del usuario y su rol desde empresa_usuarios
++    const result = await pool.query(
++      `SELECT 
++        u.id, 
++        u.nombre_usuario, 
++        u.correo, 
++        u.created_at,
++        eu.rol_id,
++        r.nombre AS rol_nombre
++      FROM usuarios u
++      INNER JOIN empresa_usuarios eu ON eu.usuario_id = u.id AND eu.empresa_id = $2
++      LEFT JOIN roles r ON r.id = eu.rol_id
++      WHERE u.id = $1 AND eu.empresa_id = $2`,
++      [req.params.id, authUser.empresaId]
++    );
++    
+     if (result.rows.length === 0)
+       return res.status(404).json({ error: "No encontrado" });
+-    res.json(result.rows[0]);
++    
++    const usuario = result.rows[0];
++    
++    // Verificar si es el único administrador de la empresa
++    if (usuario.rol_id === 1) { // 1 = administrador
++      const adminCount = await pool.query(
++        `SELECT COUNT(*) as count 
++         FROM empresa_usuarios 
++         WHERE empresa_id = $1 AND rol_id = 1`,
++        [authUser.empresaId]
++      );
++      usuario.es_unico_administrador = parseInt(adminCount.rows[0].count) === 1;
++    } else {
++      usuario.es_unico_administrador = false;
++    }
++    
++    res.json(usuario);
+   } catch (err) {
+     console.error(err);
+@@ -90,25 +122,118 @@
+ });
+ 
+-// Actualizar usuario
+-router.put("/:id", async (req, res) => {
+-  const { nombre_usuario, contrasena_hash, correo } = req.body;
+-  try {
+-    const result = await pool.query(
+-      "UPDATE usuarios SET nombre_usuario=$1, contrasena_hash=$2, correo=$3 WHERE id=$4 RETURNING id, nombre_usuario, correo, created_at",
+-      [nombre_usuario, contrasena_hash, correo, req.params.id]
+-    );
+-    if (result.rows.length === 0)
+-      return res.status(404).json({ error: "No encontrado" });
+-
+-    const authUser = getUserFromAuthHeader(req);
++router.put("/:id", validate(updateUserSchema), async (req, res) => {
++  const { nombre_usuario, contrasena_hash, correo, rol_id } = req.body;
++  try {
++    const authUser = getUserFromAuthHeader(req);
++    if (!authUser || !authUser.empresaId) {
++      return res.status(401).json({
++        error: "No autorizado",
++        glosa: "Token inválido o sin empresa asociada",
++      });
++    }
++
++    // Verificar si se está intentando cambiar el rol
++    if (rol_id !== undefined) {
++      // Verificar si el usuario está intentando cambiar su propio rol</pre></td></tr>
+<tr><td><code>BACKEND/src/validations/auth.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>const yup = require("yup");
+
+const loginSchema = yup.object().shape({
+  nombre_usuario: yup
+    .string()
+    .required("El nombre de usuario es requerido")
+    .min(3, "El nombre de usuario debe tener al menos 3 caracteres")
+    .max(50, "El nombre de usuario no puede exceder 50 caracteres"),
+  password: yup
+    .string()
+    .required("La contraseña es requerida")
+    .min(1, "La contraseña es requerida"),
+});
+
+module.exports = {
+  loginSchema,
+};
+</pre></td></tr>
+<tr><td><code>BACKEND/src/validations/clients.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>const yup = require("yup");
+
+const clienteSchema = yup.object().shape({
+  nombre: yup
+    .string()
+    .required("El nombre es requerido")
+    .min(2, "El nombre debe tener al menos 2 caracteres")
+    .max(255, "El nombre no puede exceder 255 caracteres"),
+  correo: yup
+    .string()
+    .required("El correo es requerido")
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres"),
+  telefono: yup
+    .string()
+    .required("El teléfono es requerido")
+    .max(50, "El teléfono no puede exceder 50 caracteres"),
+  es_empresa: yup
+    .boolean()
+    .default(false),
+  rut: yup
+    .string()
+    .required("El RUT es requerido")
+    .max(20, "El RUT no puede exceder 20 caracteres"),
+  nombre_fantasia: yup
+    .string()
+    .required("El nombre de fantasía es requerido")
+    .max(255, "El nombre de fantasía no puede exceder 255 caracteres"),
+  giro_actividad_economica: yup
+    .string()
+    .required("El giro o actividad económica es requerido")
+    .max(255, "El giro no puede exceder 255 caracteres"),
+  nombre_representante: yup
+    .string()
+    .required("El nombre del representante es requerido")
+    .max(255, "El nombre del representante no puede exceder 255 caracteres"),
+  cargo_representante: yup
+    .string()
+    .required("El cargo del representante es requerido")
+    .max(100, "El cargo no puede exceder 100 caracteres"),
+  correo_representante: yup
+    .string()
+    .required("El correo del representante es requerido"</pre></td></tr>
+<tr><td><code>BACKEND/src/validations/contracts.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>const yup = require("yup");
+
+const createContractSchema = yup.object().shape({
+  cliente_id: yup
+    .mixed()
+    .required("El ID del cliente es requerido")
+    .test("is-number", "El ID del cliente debe ser un número válido", (value) => {
+      const num = Number(value);
+      return !isNaN(num) && Number.isInteger(num) && num > 0;
+    })
+    .transform((value) => (value ? Number(value) : null)),
+  titulo: yup
+    .string()
+    .required("El título es requerido")
+    .min(3, "El título debe tener al menos 3 caracteres")
+    .max(255, "El título no puede exceder 255 caracteres"),
+  descripcion: yup
+    .string()
+    .nullable()
+    .transform((value) => (value === "" ? null : value))
+    .max(2000, "La descripción no puede exceder 2000 caracteres"),
+  fecha_inicio: yup
+    .date()
+    .required("La fecha de inicio es requerida")
+    .typeError("La fecha de inicio debe ser una fecha válida")
+    .transform((value, originalValue) => {
+      if (originalValue === "" || originalValue == null) return null;
+      return new Date(originalValue);
+    }),
+  fecha_fin: yup
+    .date()
+    .required("La fecha de fin es requerida")
+    .typeError("La fecha de fin debe ser una fecha válida")
+    .min(yup.ref("fecha_inicio"), "La fecha de fin debe ser posterior a la fecha de inicio")
+    .transform((value, originalValue) => {
+      if (originalValue === "" || originalValue == null) return null;
+      return new Date(originalValue);
+    }),
+});
+
+const updateContractSchema = yup.object().sh</pre></td></tr>
+<tr><td><code>BACKEND/src/validations/empresa_usuarios.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>const yup = require("yup");
+
+const createEmpresaUsuarioSchema = yup.object().shape({
+  usuario_id: yup
+    .number()
+    .integer("El ID del usuario debe ser un número entero")
+    .positive("El ID del usuario debe ser positivo")
+    .optional(),
+  rol_id: yup
+    .number()
+    .required("El ID del rol es requerido")
+    .integer("El ID del rol debe ser un número entero")
+    .positive("El ID del rol debe ser positivo"),
+  nombre_usuario: yup
+    .string()
+    .min(3, "El nombre de usuario debe tener al menos 3 caracteres")
+    .max(50, "El nombre de usuario no puede exceder 50 caracteres")
+    .optional(),
+  contrasena_hash: yup
+    .string()
+    .min(6, "La contraseña debe tener al menos 6 caracteres")
+    .optional(),
+  correo: yup
+    .string()
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres")
+    .optional(),
+}).test(
+  "usuario-id-or-user-data",
+  "Debe proporcionar usuario_id o los datos del usuario (nombre_usuario, contrasena_hash, correo)",
+  function (value) {
+    const hasUsuarioId = !!value.usuario_id;
+    const hasUserData = !!(value.nombre_usuario && value.contrasena_hash && value.correo);
+    return hasUsuarioId || hasUserData;
+  }
+);
+
+const updateEmpresaUsuarioSchema = yup.object().shape({
+  empresa_id: yup
+    .number()
+    .required("El ID de la empresa es requerido")
+    .integer("El ID de la empresa debe ser un número entero")
+    .positive("El ID de la empresa debe ser positivo"),
+  usuario_id:</pre></td></tr>
+<tr><td><code>BACKEND/src/validations/empresas.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>const yup = require("yup");
+
+const createEmpresaSchema = yup.object().shape({
+  nombre: yup
+    .string()
+    .required("El nombre es requerido")
+    .min(2, "El nombre debe tener al menos 2 caracteres")
+    .max(255, "El nombre no puede exceder 255 caracteres"),
+  direccion: yup
+    .string()
+    .nullable()
+    .max(500, "La dirección no puede exceder 500 caracteres"),
+  telefono: yup
+    .string()
+    .nullable()
+    .max(50, "El teléfono no puede exceder 50 caracteres"),
+  correo: yup
+    .string()
+    .required("El correo es requerido")
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres"),
+});
+
+const createEmpresaConUsuarioSchema = yup.object().shape({
+  usuario: yup.object().shape({
+    nombre_usuario: yup
+      .string()
+      .required("El nombre de usuario es requerido")
+      .min(3, "El nombre de usuario debe tener al menos 3 caracteres")
+      .max(50, "El nombre de usuario no puede exceder 50 caracteres"),
+    contrasena_hash: yup
+      .string()
+      .required("La contraseña es requerida")
+      .min(6, "La contraseña debe tener al menos 6 caracteres"),
+    correo: yup
+      .string()
+      .required("El correo del usuario es requerido")
+      .email("El correo debe tener un formato válido")
+      .max(255, "El correo no puede exceder 255 caracteres"),
+  }).required(),
+  empresa: yup.object().shape({
+    nombre: yup
+      .string()
+      .required("El nombre de la empresa es requerido")
+      .min(2, "E</pre></td></tr>
+<tr><td><code>BACKEND/src/validations/users.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>const yup = require("yup");
+
+const createUserSchema = yup.object().shape({
+  nombre_usuario: yup
+    .string()
+    .required("El nombre de usuario es requerido")
+    .min(3, "El nombre de usuario debe tener al menos 3 caracteres")
+    .max(50, "El nombre de usuario no puede exceder 50 caracteres"),
+  contrasena_hash: yup
+    .string()
+    .required("La contraseña es requerida")
+    .min(6, "La contraseña debe tener al menos 6 caracteres"),
+  correo: yup
+    .string()
+    .required("El correo es requerido")
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres"),
+});
+
+const updateUserSchema = yup.object().shape({
+  nombre_usuario: yup
+    .string()
+    .min(3, "El nombre de usuario debe tener al menos 3 caracteres")
+    .max(50, "El nombre de usuario no puede exceder 50 caracteres")
+    .optional(),
+  contrasena_hash: yup
+    .string()
+    .min(6, "La contraseña debe tener al menos 6 caracteres")
+    .optional(),
+  correo: yup
+    .string()
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres")
+    .optional(),
+}).test(
+  "at-least-one-field",
+  "Debe proporcionar al menos un campo para actualizar",
+  function (value) {
+    return Object.keys(value).length > 0;
+  }
+);
+
+module.exports = {
+  createUserSchema,
+  updateUserSchema,
+};
+</pre></td></tr>
+<tr><td><code>FRONTEND/package-lock.json</code></td><td><b>MODIFICADO</b></td><td>167 líneas añadidas / 1 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/package-lock.json
++++ nuevo/FRONTEND/package-lock.json
+@@ -11,15 +11,19 @@
+         "@emotion/react": "^11.14.0",
+         "@emotion/styled": "^11.14.1",
++        "@fdograph/rut-utilities": "^1.4.0",
+         "@mui/icons-material": "^7.3.4",
+         "@mui/material": "^7.3.4",
+         "@mui/x-charts": "^8.18.0",
+         "axios": "^1.13.1",
++        "formik": "^2.4.9",
+         "jwt-decode": "^4.0.0",
+         "material-react-table": "^3.2.1",
+         "react": "^19.1.1",
+         "react-dom": "^19.1.1",
++        "react-dropzone": "^14.3.8",
+         "react-hook-form": "^7.65.0",
+         "react-router-dom": "^7.9.5",
+-        "sonner": "^1.7.1"
++        "sonner": "^1.7.1",
++        "yup": "^1.7.1"
+       },
+       "devDependencies": {
+@@ -1083,4 +1087,10 @@
+         "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
+       }
++    },
++    "node_modules/@fdograph/rut-utilities": {
++      "version": "1.4.0",
++      "resolved": "https://registry.npmjs.org/@fdograph/rut-utilities/-/rut-utilities-1.4.0.tgz",
++      "integrity": "sha512-M+t9YzoI0QIuLhkovXAIcj14dWqVs6YsbJy3fpASnFgSCkPEkZgZvc+LKJvkB/AkAe3/U8c2hDf4ikw1pajazw==",
++      "license": "Apache-2.0"
+     },
+     "node_modules/@humanfs/core": {
+@@ -2140,4 +2150,16 @@
+       "license": "MIT"
+     },
++    "node_modules/@types/hoist-non-react-statics": {
++      "version": "3.3.7",
++      "resolved": "https://registry.npmjs.org/@types/hoist-non-react-statics/-/hoist-non-react-statics-3.3.7.tgz",
++      "integrity": "sha512-PQTyIulDkIDro8P+IHbKCsw7U2xxBYflVzW/FgWdCAePD9xGSidgA76/GeJ6lBKoblyhf9pBY763gbrN+1dI8g==",
++      "license": "MIT",
++      "dependencies": {
++        "hoist-non-react-statics": "^3.3.0"
++      },
++      "peerDependencies": {
++        "@types/react": "*"
++      }
++    },
+     "node_modules/@types/json-schema": {
+       "version": "7.0.15",
+@@ -2304,4 +2326,13 @@
+       "integrity": "sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==",
+       "license": "MIT"
++    },
++    "node_modules/attr-accept": {
++      "version": "2.2.5",
++      "resolved": "https://registry.npmjs.org/attr-accept/-/attr-accept-2.2.5.tgz",
++      "integrity": "sha512-0bDNnY/u6pPwHDMoF0FieU354oBi0a8rD9FcsLwzcGWbc8KS8KPIi7y+s13OlVY+gMWc/9xEMUgNE6Qm8ZllYQ==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=4"
++      }
+     },
+     "node_modules/autoprefixer": {
+@@ -2860,4 +2891,13 @@
+       "dev": true,
+       "license": "MIT"
++    },
++    "node_modules/deepmerge": {
++      "version": "2.2.1",
++      "resolved": "https://registry.npmjs.org/deepmerge/-/deepmerge-2.2.1.tgz",
++      "integrity": "sha512-R9hc1Xa/NOBi9WRVUWg19rl1UB7Tt4kuPd+thNJgFZoxXsTz7ncaPaeIm+40oSGuP33DfMb4sZt1QIGiJzC4EA==",
++      "license": "MIT",
++      "engines": {
++        "node": ">=0.10.0"
++      }
+     },
+     "node_modules/delayed-stream": {
+@@ -3284,4 +3324,16 @@
+       }
+     },
++    "node_modules/file-selector": {
++      "version": "2.1.2",
++      "resolved": "https://registry.npmjs.org/file-selector/-/file-selector-2.1.2.tgz",
++      "integrity": "sha512-QgXo+mXTe8ljeqUFaX3QVHc5osSItJ/Km+xpocx0aSqWGMSCf6qYs/VnzZgS864Pjn5iceMRFigeAV7AfTlaig==",
++      "license": "MIT",
++      "dependencies": {
++        "tslib": "^2.7.0"
++      },
++      "engines": {
++        "node": ">= 12"
++      }
++    },
+     "node_modules/fill-range": {
+       "version": "7.1.1",
+@@ -3381,4 +3433,29 @@
+       "engines": {
+         "node": ">= 6"
++      }
++    },
++    "node_modules/formik": {
++      "version": "2.4.9",
++      "resolved": "https://registry.npmjs.org/formik/-/formik-2.4.9.tgz",
++      "integrity": "sha512-5nI94BMnlFDdQRBY4Sz39WkhxajZJ57Fzs8wVbtsQlm5ScKIR1QLYqv/ultBnobObtlUyxpxoLodpixrsf36Og==",
++      "funding": [
++        {
++          "type": "individual",
++          "url": "https://opencollective.com/formik"
++        }
++      ],
++      "license": "Apache-2.0",
++      "dependencies": {
++        "@types/hoist-non-react-statics": "^3.3.1",
++        "deepmerge": "^2.1.1",
++        "hoist-non-react-statics": "^3.3.0",
++        "lodash": "^4.17.21",
++        "lodash-es": "^4.17.21",
++        "react-fast-compare": "^2.0.1",
++        "tiny-warning": "^1.0.2",</pre></td></tr>
+<tr><td><code>FRONTEND/package.json</code></td><td><b>MODIFICADO</b></td><td>5 líneas añadidas / 1 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/package.json
++++ nuevo/FRONTEND/package.json
+@@ -13,15 +13,19 @@
+     "@emotion/react": "^11.14.0",
+     "@emotion/styled": "^11.14.1",
++    "@fdograph/rut-utilities": "^1.4.0",
+     "@mui/icons-material": "^7.3.4",
+     "@mui/material": "^7.3.4",
+     "@mui/x-charts": "^8.18.0",
+     "axios": "^1.13.1",
++    "formik": "^2.4.9",
+     "jwt-decode": "^4.0.0",
+     "material-react-table": "^3.2.1",
+     "react": "^19.1.1",
+     "react-dom": "^19.1.1",
++    "react-dropzone": "^14.3.8",
+     "react-hook-form": "^7.65.0",
+     "react-router-dom": "^7.9.5",
+-    "sonner": "^1.7.1"
++    "sonner": "^1.7.1",
++    "yup": "^1.7.1"
+   },
+   "devDependencies": {</pre></td></tr>
+<tr><td><code>FRONTEND/src/App.jsx</code></td><td><b>MODIFICADO</b></td><td>10 líneas añadidas / 15 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/App.jsx
++++ nuevo/FRONTEND/src/App.jsx
+@@ -5,5 +5,5 @@
+ import UsuarioForm from "./pages/usuarios/UsuarioForm";
+ import EmpresaForm from "./pages/empresas/EmpresaForm";
+-import { RequireAuth, RequireAdmin } from "./components/RoleGuard";
++import { RequireAuth, RequireAdmin, RequireAdminOrOwnUser } from "./components/RoleGuard";
+ import Login from "./pages/auth/Login";
+ import Register from "./pages/auth/Register";
+@@ -13,4 +13,5 @@
+ import ContratoForm from "./pages/contratos/ContratoForm";
+ import ContratoDetalle from "./pages/contratos/ContratoDetalle";
++import ContratoCompartido from "./pages/contratos/ContratoCompartido";
+ import AuditoriaList from "./pages/auditoria/AuditoriaList";
+ import Home from "./pages/Home";
+@@ -27,4 +28,5 @@
+       <Route path="/login" element={<Login />} />
+       <Route path="/registro" element={<Register />} />
++      <Route path="/contratos/compartido/:token" element={<ContratoCompartido />} />
+       <Route
+         element={
+@@ -37,26 +39,19 @@
+         <Route path="/home" element={<Home />} />
+         <Route path="/clientes" element={<ClientesList />} />
+-        <Route path="/clientes/nuevo" element={<RequireAdmin><ClienteForm /></RequireAdmin>} />
+-        <Route path="/clientes/:id/editar" element={<RequireAdmin><ClienteForm /></RequireAdmin>} />
++        <Route path="/clientes/nuevo" element={<ClienteForm />} />
++        <Route path="/clientes/:id/editar" element={<ClienteForm />} />
+         <Route path="/contratos" element={<ContratosList />} />
+-        <Route path="/contratos/nuevo" element={<RequireAdmin><ContratoForm /></RequireAdmin>} />
+-        <Route path="/contratos/:id/editar" element={<RequireAdmin><ContratoForm /></RequireAdmin>} />
++        <Route path="/contratos/nuevo" element={<ContratoForm />} />
++        <Route path="/contratos/:id/editar" element={<ContratoForm />} />
+         <Route path="/contratos/:id" element={<ContratoDetalle />} />
+         <Route path="/empresas/:id/editar" element={<RequireAdmin><EmpresaForm /></RequireAdmin>} />
+         <Route path="/auditoria" element={<AuditoriaList />} />
+-        <Route
+-          path="/usuarios"
+-          element={
+-            <RequireAdmin>
+-              <UsuariosList />
+-            </RequireAdmin>
+-          }
+-        />
++        <Route path="/usuarios" element={<UsuariosList />} />
+         <Route
+           path="/usuarios/:id/editar"
+           element={
+-            <RequireAdmin>
++            <RequireAdminOrOwnUser>
+               <UsuarioForm />
+-            </RequireAdmin>
++            </RequireAdminOrOwnUser>
+           }
+         /></pre></td></tr>
+<tr><td><code>FRONTEND/src/components/Layout.jsx</code></td><td><b>MODIFICADO</b></td><td>26 líneas añadidas / 30 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/components/Layout.jsx
++++ nuevo/FRONTEND/src/components/Layout.jsx
+@@ -36,11 +36,9 @@
+     { to: "/contratos", label: "Contratos", icon: <DescriptionIcon /> },
+     { to: "/auditoria", label: "Auditoría", icon: <HistoryIcon /> },
+-  ];
+-  const adminItems = [
+     { to: "/usuarios", label: "Usuarios", icon: <PeopleIcon /> },
+   ];
+ 
+   const handleEditAccount = () => {
+-    navigate(`/usuarios/${user?.id || 1}/editar`);
++    navigate(`/usuarios/${user?.usuarioId || 1}/editar`);
+   };
+ 
+@@ -68,31 +66,29 @@
+       {/* Listado de accesos */}
+       <List sx={{ flex: 1, py: 2 }}>
+-        {[...menuItems, ...(role === "administrador" ? adminItems : [])].map(
+-          (item) => {
+-            const active = location.pathname.startsWith(item.to);
+-            return (
+-              <ListItemButton
+-                key={item.to}
+-                selected={active}
+-                component={Link}
+-                to={item.to}
+-                data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+-                sx={{ mx: 1, mb: 0.5, borderRadius: 1 }}
+-              >
+-                <ListItemIcon className="!text-primary">
+-                  {item.icon}
+-                </ListItemIcon>
+-                <ListItemText
+-                  primary={item.label}
+-                  primaryTypographyProps={{
+-                    fontFamily: '"Rubik", sans-serif',
+-                    fontWeight: 500,
+-                    fontSize: 14,
+-                  }}
+-                />
+-              </ListItemButton>
+-            );
+-          }
+-        )}
++        {[...menuItems].map((item) => {
++          const active = location.pathname.startsWith(item.to);
++          return (
++            <ListItemButton
++              key={item.to}
++              selected={active}
++              component={Link}
++              to={item.to}
++              data-testid={`link-nav-${item.label
++                .toLowerCase()
++                .replace(/\s+/g, "-")}`}
++              sx={{ mx: 1, mb: 0.5, borderRadius: 1 }}
++            >
++              <ListItemIcon className="!text-primary">{item.icon}</ListItemIcon>
++              <ListItemText
++                primary={item.label}
++                primaryTypographyProps={{
++                  fontFamily: '"Rubik", sans-serif',
++                  fontWeight: 500,
++                  fontSize: 14,
++                }}
++              />
++            </ListItemButton>
++          );
++        })}
+       </List>
+ </pre></td></tr>
+<tr><td><code>FRONTEND/src/components/RoleGuard.jsx</code></td><td><b>MODIFICADO</b></td><td>18 líneas añadidas / 1 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/components/RoleGuard.jsx
++++ nuevo/FRONTEND/src/components/RoleGuard.jsx
+@@ -1,3 +1,3 @@
+-import { Navigate, useLocation } from 'react-router-dom'
++import { Navigate, useLocation, useParams } from 'react-router-dom'
+ import { useAuth } from '../hooks/useAuth'
+ 
+@@ -15,3 +15,20 @@
+ }
+ 
++export function RequireAdminOrOwnUser({ children }) {
++  const { role, user } = useAuth()
++  const { id } = useParams()
++  const location = useLocation()
++  
++  // Si es administrador, permitir acceso
++  if (role === 'administrador') return children
++  
++  // Si es editor, solo permitir si está editando su propio usuario
++  if (role === 'editor' && user?.usuarioId && id && Number(user.usuarioId) === Number(id)) {
++    return children
++  }
++  
++  // No autorizado
++  return <div>No autorizado. Solo puedes editar tu propio usuario.</div>
++}
+ 
++</pre></td></tr>
+<tr><td><code>FRONTEND/src/context/AuthContext.jsx</code></td><td><b>MODIFICADO</b></td><td>16 líneas añadidas / 13 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/context/AuthContext.jsx
++++ nuevo/FRONTEND/src/context/AuthContext.jsx
+@@ -12,8 +12,14 @@
+     return u ? JSON.parse(u) : null;
+   });
+-  const [role, setRole] = useState(
+-    () => localStorage.getItem("role") || "administrador"
+-  );
+   const [loading, setLoading] = useState(false);
++
++  // Obtener el rol del usuario desde el token decodificado
++  const role = useMemo(() => {
++    if (user?.rolNombre) {
++      return user.rolNombre;
++    }
++    // Fallback para compatibilidad
++    return user?.rolId === 1 ? "administrador" : "editor";
++  }, [user]);
+ 
+   useEffect(() => {
+@@ -32,5 +38,5 @@
+       localStorage.setItem("token", newToken);
+       setAuthToken(newToken);
+-      
++
+       // Decodificar el token JWT usando jwt-decode
+       let decodedToken = null;
+@@ -38,19 +44,15 @@
+         decodedToken = jwtDecode(newToken);
+       } catch (error) {
+-        console.error('Error al decodificar JWT:', error);
++        console.error("Error al decodificar JWT:", error);
+       }
+-      
++
+       // Crear objeto user con nombre_usuario y todo el contenido descifrado del token
+       const userData = {
+         nombre_usuario,
+-        ...(decodedToken || {})
++        ...(decodedToken || {}),
+       };
+-      
++
+       setUser(userData);
+       localStorage.setItem("user", JSON.stringify(userData));
+-      // Si el backend provee rol, léelo; por ahora mantenemos localStorage
+-      const r = localStorage.getItem("role") || "administrador";
+-      setRole(r);
+-      localStorage.setItem("role", r);
+     } finally {
+       setLoading(false);
+@@ -63,8 +65,9 @@
+     localStorage.removeItem("token");
+     localStorage.removeItem("user");
++    // No eliminamos "role" porque ya no se guarda en localStorage
+   };
+ 
+   const value = useMemo(
+-    () => ({ token, user, role, setRole, loading, login, logout }),
++    () => ({ token, user, role, loading, login, logout }),
+     [token, user, role, loading]
+   );</pre></td></tr>
+<tr><td><code>FRONTEND/src/lib/api.jsx</code></td><td><b>MODIFICADO</b></td><td>5 líneas añadidas / 3 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/lib/api.jsx
++++ nuevo/FRONTEND/src/lib/api.jsx
+@@ -2,5 +2,5 @@
+ import { toast } from "sonner";
+ 
+-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4450";
++const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4451";
+ 
+ export const api = axios.create({
+@@ -29,7 +29,9 @@
+       config.method?.toLowerCase() === "post" &&
+       !token;
++    // Rutas públicas de contratos compartidos
++    const isPublicContract = url.includes("/public/contratos");
+ 
+-    // Si no es login ni registro, agregar el token si existe
+-    if (!isLogin && !isRegister && token) {
++    // Si no es login, registro ni ruta pública, agregar el token si existe
++    if (!isLogin && !isRegister && !isPublicContract && token) {
+       config.headers.Authorization = `Bearer ${token}`;
+     }</pre></td></tr>
+<tr><td><code>FRONTEND/src/lib/utils.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>export const cargosRepresentante = [
+  "Administrador",
+  "Analista",
+  "Asistente",
+  "Auxiliar",
+  "Consultor",
+  "Coordinador",
+  "Director",
+  "Ejecutivo",
+  "Encargado",
+  "Especialista",
+  "Gerente General",
+  "Jefe de Área",
+  "Líder de Equipo",
+  "Operador",
+  "Practicante",
+  "Profesional",
+  "Subdirector",
+  "Supervisor",
+  "Técnico",
+  "Trainee"
+];
+
+export const regionesDeChile = [
+  "Región de Antofagasta",
+  "Región de Arica y Parinacota",
+  "Región de Aysén del General Carlos Ibáñez del Campo",
+  "Región de Atacama",
+  "Región de Coquimbo",
+  "Región de La Araucanía",
+  "Región de Los Lagos",
+  "Región de Los Ríos",
+  "Región de Magallanes y de la Antártica Chilena",
+  "Región de Ñuble",
+  "Región de Tarapacá",
+  "Región de Valparaíso",
+  "Región del Biobío",
+  "Región del Libertador General Bernardo O'Higgins",
+  "Región del Maule",
+  "Región Metropolitana de Santiago"
+];
+
+export const bancosChile = [
+  "Banco BICE",
+  "Banco Consorcio",
+  "Banco de Chile",
+  "Banco de Crédito e Inversiones (BCI)",
+  "Banco del Estado de Chile (BancoEstado)",
+  "Banco Falabella",
+  "Banco Internacional",
+  "Banco Paris",
+  "Banco Penta",
+  "Banco Ripley",
+  "Banco Santander-Chile",
+  "Banco Security",
+  "BBVA Chile",
+  "Corpbanca",
+  "HSBC Bank Chile",
+  "Itaú Chile",
+  "Rabobank Chile",
+  "Scotiabank Chile"
+];
+
+export const giros = [
+  "Actividades Artísticas y de Entretenimiento",
+  "Administración de Inversiones",
+  "Administración de Propiedades",
+  "Agencias de Viajes",
+  </pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/auth/Register.jsx</code></td><td><b>MODIFICADO</b></td><td>311 líneas añadidas / 197 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/auth/Register.jsx
++++ nuevo/FRONTEND/src/pages/auth/Register.jsx
+@@ -1,8 +1,11 @@
+ import { useState } from "react";
+-import { useForm } from "react-hook-form";
++import { Formik, Form, Field, ErrorMessage } from "formik";
+ import { api } from "../../lib/api.jsx";
+ import { useNavigate, Link } from "react-router-dom";
+ import { toast } from "sonner";
+ import bgRegistro from "../../assets/bg-registro.jpg";
++import { registerUserSchema, registerEmpresaSchema } from "../../validations/auth";
++import { Autocomplete, TextField } from "@mui/material";
++import { Comunas, regionesDeChile, comunaARegion } from "../../lib/utils";
+ 
+ export default function Register() {
+@@ -10,23 +13,4 @@
+   const [userData, setUserData] = useState(null);
+   const navigate = useNavigate();
+-
+-  const userForm = useForm({
+-    defaultValues: {
+-      nombre_usuario: "",
+-      correo: "",
+-      contrasena_hash: "",
+-    },
+-  });
+-
+-  const empresaForm = useForm({
+-    defaultValues: {
+-      nombre: "",
+-      calle: "",
+-      comuna: "",
+-      region: "",
+-      telefono: "",
+-      correo: "",
+-    },
+-  });
+ 
+   const onUserSubmit = (values) => {
+@@ -120,99 +104,134 @@
+ 
+           {step === 1 ? (
+-            <form
++            <Formik
+               key="user-form"
+-              onSubmit={userForm.handleSubmit(onUserSubmit)}
+-              className="space-y-6"
++              initialValues={{
++                nombre_usuario: "",
++                correo: "",
++                contrasena_hash: "",
++              }}
++              validationSchema={registerUserSchema}
++              onSubmit={onUserSubmit}
+             >
+-              <div>
+-                <label
+-                  htmlFor="nombre_usuario"
+-                  className="block text-sm font-medium text-gray-700 mb-2"
++              <Form className="space-y-6">
++                <div>
++                  <label
++                    htmlFor="nombre_usuario"
++                    className="block text-sm font-medium text-gray-700 mb-2"
++                  >
++                    Nombre de usuario *
++                  </label>
++                  <Field
++                    id="nombre_usuario"
++                    name="nombre_usuario"
++                    type="text"
++                    data-testid="input-registro-nombre-usuario"
++                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent hover:border-secondary transition-colors"
++                  />
++                  <ErrorMessage
++                    name="nombre_usuario"
++                    component="div"
++                    className="text-red-500 text-sm mt-1"
++                  />
++                </div>
++
++                <div>
++                  <label
++                    htmlFor="correo"
++                    className="block text-sm font-medium text-gray-700 mb-2"
++                  >
++                    Correo electrónico *
++                  </label>
++                  <Field
++                    id="correo"
++                    name="correo"
++                    type="email"
++                    data-testid="input-registro-correo"
++                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent hover:border-secondary transition-colors"
++                  />
++                  <ErrorMessage
++                    name="correo"
++                    component="div"
++                    className="text-red-500 text-sm mt-1"
++                  />
++                </div>
++
++                <div>
++                  <label
++                    htmlFor="contrasena_hash"
++                    className="block text-sm font-medium text-gray-700 mb-2"
++                  >
++                    Contraseña *
++                  </label>
++                  <Field
++                    id="contrasena_hash"
++                    name="contrasena_hash"
++                    type="password"
++                    data-testid="input-registro-password"
++                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent hover:border-secondary transition-colors"
++                  />
++                  <ErrorMessage
++                    name="contrasena_hash"
++                    component="div"
++                    className="text-red-500 text-sm mt-1"</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/clientes/ClienteForm.jsx</code></td><td><b>MODIFICADO</b></td><td>281 líneas añadidas / 176 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/clientes/ClienteForm.jsx
++++ nuevo/FRONTEND/src/pages/clientes/ClienteForm.jsx
+@@ -14,4 +14,5 @@
+   FormControl,
+   InputLabel,
++  Autocomplete,
+ } from "@mui/material";
+ import EditIcon from "@mui/icons-material/Edit";
+@@ -21,4 +22,8 @@
+ import { useNavigate, useParams } from "react-router-dom";
+ import { toast } from "sonner";
++import { useFormik } from "formik";
++import { clienteSchema } from "../../validations/clients";
++import { cargosRepresentante, regionesDeChile, bancosChile, giros } from "../../lib/utils";
++import { formatRut, RutFormat } from "@fdograph/rut-utilities";
+ 
+ export default function ClienteForm() {
+@@ -27,34 +32,57 @@
+   const navigate = useNavigate();
+   const [loading, setLoading] = useState(false);
+-  const [form, setForm] = useState({
+-    // Información del cliente
+-    es_empresa: false,
+-    rut: "",
+-    nombre: "",
+-    nombre_fantasia: "",
+-    giro_actividad_economica: "",
+-    // Información del representante
+-    nombre_representante: "",
+-    cargo_representante: "",
+-    correo_representante: "",
+-    telefono_representante: "",
+-    relacion_representante: "",
+-    // Información de contacto
+-    direccion_calle: "",
+-    direccion_numero: "",
+-    direccion_ciudad: "",
+-    direccion_region: "",
+-    sitio_web: "",
+-    telefono_corporativo: "",
+-    correo: "",
+-    telefono: "",
+-    direccion: "",
+-    // Información financiera
+-    metodo_pago: "",
+-    dia_pago: "",
+-    moneda: "",
+-    nombre_banco: "",
+-    numero_cuenta: "",
+-    titular_cuenta: "",
++  
++  const formik = useFormik({
++    initialValues: {
++      // Información del cliente
++      es_empresa: false,
++      rut: "",
++      nombre: "",
++      nombre_fantasia: "",
++      giro_actividad_economica: "",
++      // Información del representante
++      nombre_representante: "",
++      cargo_representante: "",
++      correo_representante: "",
++      telefono_representante: "",
++      relacion_representante: "",
++      // Información de contacto
++      direccion_calle: "",
++      direccion_numero: "",
++      direccion_ciudad: "",
++      direccion_region: "",
++      sitio_web: "",
++      telefono_corporativo: "",
++      correo: "",
++      telefono: "",
++      direccion: "",
++      // Información financiera
++      metodo_pago: "",
++      dia_pago: "",
++      moneda: "",
++      nombre_banco: "",
++      numero_cuenta: "",
++      titular_cuenta: "",
++    },
++    validationSchema: clienteSchema,
++    enableReinitialize: true,
++    onSubmit: async (values) => {
++      console.log(values);
++      setLoading(true);
++      try {
++        if (isEdit) {
++          await api.put(`/clientes/${id}`, values);
++          toast.success("Cliente actualizado");
++        } else {
++          await api.post("/clientes", values);
++          toast.success("Cliente creado");
++        }
++        navigate("/clientes");
++      } catch (error) {
++        console.log(error);
++      } finally {
++        setLoading(false);
++      }
++    },
+   });
+ 
+@@ -64,8 +92,8 @@
+       try {
+         const { data } = await api.get(`/clientes/${id}`);
+-        setForm({
++        const formData = {
+           // Información del cliente
+           es_empresa: data.es_empresa || false,
+-          rut: data.rut || "",
++          rut: data.rut ? formatRut(data.rut, RutFormat.DOTS_DASH) : "",
+           nombre: data.nombre || "",
+           nombre_fantasia: data.nombre_fantasia || "",
+@@ -94,33 +122,12 @@
+           numero_cuenta: data.numero_cuenta || "",
+           titular_cuenta: data.titular_cuenta || "",
+-        });</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/clientes/ClientesList.jsx</code></td><td><b>MODIFICADO</b></td><td>7 líneas añadidas / 9 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/clientes/ClientesList.jsx
++++ nuevo/FRONTEND/src/pages/clientes/ClientesList.jsx
+@@ -101,12 +101,10 @@
+               className="!min-h-[auto] !h-auto !pt-4"
+             />
+-            {role === "administrador" && (
+-              <Tab
+-                label="Crear Cliente"
+-                icon={<AddIcon />}
+-                iconPosition="start"
+-                className="!min-h-[auto] !h-auto !pt-4"
+-              />
+-            )}
++            <Tab
++              label="Crear Cliente"
++              icon={<AddIcon />}
++              iconPosition="start"
++              className="!min-h-[auto] !h-auto !pt-4"
++            />
+           </Tabs>
+         </Box>
+@@ -123,5 +121,5 @@
+ 
+         {/* Pestaña: Crear Cliente */}
+-        {tabValue === 1 && role === "administrador" && (
++        {tabValue === 1 && (
+           <ClientesTabCreate onSuccess={handleCreateSuccess} onLoad={load} />
+         )}</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/clientes/ClientesTabCreate.jsx</code></td><td><b>MODIFICADO</b></td><td>271 líneas añadidas / 187 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/clientes/ClientesTabCreate.jsx
++++ nuevo/FRONTEND/src/pages/clientes/ClientesTabCreate.jsx
+@@ -11,4 +11,5 @@
+   FormControl,
+   InputLabel,
++  Autocomplete,
+ } from "@mui/material";
+ import PersonAddIcon from "@mui/icons-material/PersonAdd";
+@@ -16,44 +17,15 @@
+ import { toast } from "sonner";
+ import { useAuth } from "../../hooks/useAuth";
++import { useFormik } from "formik";
++import { clienteSchema } from "../../validations/clients";
++import { cargosRepresentante, regionesDeChile, bancosChile, giros } from "../../lib/utils";
++import { formatRut, RutFormat } from "@fdograph/rut-utilities";
+ 
+ export default function ClientesTabCreate({ onSuccess, onLoad }) {
+   const { role } = useAuth();
+-  const [form, setForm] = useState({
+-    // Información del cliente
+-    es_empresa: false,
+-    rut: "",
+-    nombre: "",
+-    nombre_fantasia: "",
+-    giro_actividad_economica: "",
+-    // Información del representante
+-    nombre_representante: "",
+-    cargo_representante: "",
+-    correo_representante: "",
+-    telefono_representante: "",
+-    relacion_representante: "",
+-    // Información de contacto
+-    direccion_calle: "",
+-    direccion_numero: "",
+-    direccion_ciudad: "",
+-    direccion_region: "",
+-    sitio_web: "",
+-    telefono_corporativo: "",
+-    correo: "",
+-    telefono: "",
+-    direccion: "",
+-    // Información financiera
+-    metodo_pago: "",
+-    dia_pago: "",
+-    moneda: "",
+-    nombre_banco: "",
+-    numero_cuenta: "",
+-    titular_cuenta: "",
+-  });
+-
+-  const onCreate = async () => {
+-    if (role !== "administrador") return;
+-    await api.post("/clientes", form);
+-    toast.success("Cliente creado");
+-    setForm({
++  const [loading, setLoading] = useState(false);
++
++  const formik = useFormik({
++    initialValues: {
+       // Información del cliente
+       es_empresa: false,
+@@ -85,8 +57,21 @@
+       numero_cuenta: "",
+       titular_cuenta: "",
+-    });
+-    onLoad();
+-    onSuccess(); // Cambiar a la pestaña de listar después de crear
+-  };
++    },
++    validationSchema: clienteSchema,
++    onSubmit: async (values) => {
++      setLoading(true);
++      try {
++        await api.post("/clientes", values);
++        toast.success("Cliente creado");
++        formik.resetForm();
++        onLoad();
++        onSuccess(); // Cambiar a la pestaña de listar después de crear
++      } catch {
++        // El error ya se maneja en el interceptor
++      } finally {
++        setLoading(false);
++      }
++    },
++  });
+ 
+   return (
+@@ -111,8 +96,8 @@
+               <InputLabel>Tipo de cliente</InputLabel>
+               <Select
+-                value={form.es_empresa ? "empresa" : "persona"}
++                value={formik.values.es_empresa ? "empresa" : "persona"}
+                 label="Tipo de cliente"
+                 onChange={(e) =>
+-                  setForm((f) => ({ ...f, es_empresa: e.target.value === "empresa" }))
++                  formik.setFieldValue("es_empresa", e.target.value === "empresa")
+                 }
+               >
+@@ -124,18 +109,27 @@
+               id="rut-cliente-create"
+               label="RUT"
+-              value={form.rut}
+-              onChange={(e) =>
+-                setForm((f) => ({ ...f, rut: e.target.value }))
+-              }
+-              sx={{ flex: 1, minWidth: 200 }}
+-              variant="outlined"
++              name="rut"
++              value={formik.values.rut}
++              onChange={formik.handleChange}
++              onBlur={(e) => {
++                const formatted = formatRut(e.target.value, RutFormat.DOTS_DASH);
++                formik.setFieldValue("rut", formatted);
++                formik.handleBlur(e);
++              }}
++              error={formik.touched.rut && Boolean(formik.errors.rut)}
++              helperText={formik.touched.rut && formik.errors.rut}
++              sx={{ flex: 1, minWidth: 200 }}
++              variant="outlined"
++              required</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/clientes/ClientesTabList.jsx</code></td><td><b>MODIFICADO</b></td><td>60 líneas añadidas / 54 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/clientes/ClientesTabList.jsx
++++ nuevo/FRONTEND/src/pages/clientes/ClientesTabList.jsx
+@@ -107,21 +107,33 @@
+         accessorKey: "direccion",
+         header: "Dirección",
+-        size: 200,
+-        Cell: ({ row }) => (
+-          <Stack direction="row" spacing={1} alignItems="center">
+-            <LocationOnIcon fontSize="small" color="action" />
+-            <Typography
+-              variant="body2"
+-              color="text.secondary"
+-              sx={{
+-                maxWidth: 200,
+-                overflow: "hidden",
+-                textOverflow: "ellipsis",
+-              }}
+-            >
+-              {row.original.direccion}
+-            </Typography>
+-          </Stack>
+-        ),
++        size: 300,
++        Cell: ({ row }) => {
++          const direccionParts = [
++            row.original.direccion_calle,
++            row.original.direccion_numero,
++            row.original.direccion_ciudad,
++            row.original.direccion_region,
++          ].filter(Boolean); // Filtra valores vacíos, null o undefined
++          
++          const direccionCompleta = direccionParts.join(", ");
++          
++          return (
++            <Stack direction="row" spacing={1} alignItems="center">
++              <LocationOnIcon fontSize="small" color="action" />
++              <Typography
++                variant="body2"
++                color="text.secondary"
++                sx={{
++                  maxWidth: 300,
++                  overflow: "hidden",
++                  textOverflow: "ellipsis",
++                }}
++                title={direccionCompleta}
++              >
++                {direccionCompleta || "Sin dirección"}
++              </Typography>
++            </Stack>
++          );
++        },
+       },
+       {
+@@ -134,41 +146,35 @@
+         Cell: ({ row }) => (
+           <Stack direction="row" spacing={1} justifyContent="flex-end">
+-            {role === "administrador" ? (
+-              <>
+-                <IconButton
+-                  color="primary"
+-                  size="small"
+-                  data-testid={`button-cliente-editar-${row.original.id}`}
+-                  onClick={() =>
+-                    navigate(`/clientes/${row.original.id}/editar`)
+-                  }
+-                  sx={{
+-                    "&:hover": {
+-                      backgroundColor: "rgba(102, 126, 234, 0.1)",
+-                    },
+-                  }}
+-                >
+-                  <EditIcon />
+-                </IconButton>
+-                <IconButton
+-                  color="error"
+-                  size="small"
+-                  data-testid={`button-cliente-eliminar-${row.original.id}`}
+-                  onClick={() =>
+-                    handleDeleteClick(row.original.id, row.original.nombre)
+-                  }
+-                  sx={{
+-                    "&:hover": {
+-                      backgroundColor: "rgba(211, 47, 47, 0.1)",
+-                    },
+-                  }}
+-                >
+-                  <DeleteIcon />
+-                </IconButton>
+-              </>
+-            ) : (
+-              <Typography variant="body2" color="text.secondary">
+-                Solo lectura
+-              </Typography>
++            <IconButton
++              color="primary"
++              size="small"
++              data-testid={`button-cliente-editar-${row.original.id}`}
++              onClick={() =>
++                navigate(`/clientes/${row.original.id}/editar`)
++              }
++              sx={{
++                "&:hover": {
++                  backgroundColor: "rgba(102, 126, 234, 0.1)",
++                },
++              }}
++            >
++              <EditIcon />
++            </IconButton>
++            {role === "administrador" && (
++              <IconButton
++                color="error"
++                size="small"
++                data-testid={`button-cliente-eliminar-${row.original.id}`}
++                onClick={() =>
++                  handleDeleteClick(row.original.id, row.original.nombre)
++                }
++                sx={{
++                  "&:hover": {
++                    backgroundColor: "rgba(211, 47, 47, 0.1)",
++                  },</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/contratos/ContratoCompartido.jsx</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import {
+  Card,
+  CardContent,
+  Stack,
+  Typography,
+  TextField,
+  Button,
+  Divider,
+  Box,
+  Paper,
+  CircularProgress,
+  Alert,
+} from "@mui/material";
+import DescriptionIcon from "@mui/icons-material/Description";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import LockIcon from "@mui/icons-material/Lock";
+import { api } from "../../lib/api";
+import { toast } from "sonner";
+
+export default function ContratoCompartido() {
+  const { token } = useParams();
+  const navigate = useNavigate();
+  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4451";
+
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [contrato, setContrato] = useState(null);
+  const [files, setFiles] = useState([]);
+  const [error, setError] = useState("");
+
+  const handleVerify = async (e) => {
+    e.preventDefault();
+    if (!password) {
+      toast.error("Por favor ingresa la contraseña");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+
+    try {
+      // Verificar contraseña y obtener información del contrato
+      const { data } = await api.post(`/public/contratos/${token}/verify`, {
+        password,
+      });
+      setContrato(data);
+      setVerified(true);
+
+      // Cargar archivos
+      const filesResponse = await api.get(
+        `/public/contrato</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/contratos/ContratoDetalle.jsx</code></td><td><b>MODIFICADO</b></td><td>361 líneas añadidas / 31 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/contratos/ContratoDetalle.jsx
++++ nuevo/FRONTEND/src/pages/contratos/ContratoDetalle.jsx
+@@ -2,58 +2,388 @@
+ import { useNavigate, useParams } from "react-router-dom";
+ import { api } from "../../lib/api";
+-import { Button, Card, CardContent, Stack, Typography } from "@mui/material";
++import {
++  Button,
++  Card,
++  CardContent,
++  Stack,
++  Typography,
++  Divider,
++  IconButton,
++  Chip,
++  Dialog,
++  DialogTitle,
++  DialogContent,
++  DialogActions,
++  TextField,
++  Box,
++  InputAdornment,
++} from "@mui/material";
++import DeleteIcon from "@mui/icons-material/Delete";
++import DescriptionIcon from "@mui/icons-material/Description";
++import ShareIcon from "@mui/icons-material/Share";
++import ContentCopyIcon from "@mui/icons-material/ContentCopy";
++import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+ import { useAuth } from "../../hooks/useAuth";
+ import { toast } from "sonner";
+ 
+ export default function ContratoDetalle() {
+-  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4450";
++  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4451";
+ 
+   const { id } = useParams();
+   const [item, setItem] = useState(null);
++  const [files, setFiles] = useState([]);
++  const [loading, setLoading] = useState(false);
++  const [shareDialogOpen, setShareDialogOpen] = useState(false);
++  const [sharePassword, setSharePassword] = useState("");
++  const [shareUrl, setShareUrl] = useState("");
++  const [shareInfo, setShareInfo] = useState(null);
+   const navigate = useNavigate();
+   const { role } = useAuth();
+ 
+   const load = async () => {
+-    const { data } = await api.get(`/contratos/${id}`);
+-    setItem(data);
+-  };
++    try {
++      const { data } = await api.get(`/contratos/${id}`);
++      setItem(data);
++    } catch {
++      toast.error("Error al cargar contrato");
++    }
++  };
++
++  const loadFiles = async () => {
++    try {
++      const { data } = await api.get(`/contratos/${id}/files`);
++      setFiles(data || []);
++    } catch {
++      // Si no hay archivos, no es un error crítico
++      setFiles([]);
++    }
++  };
++
++  const loadShareInfo = async () => {
++    try {
++      const { data } = await api.get(`/contratos/${id}/share`);
++      setShareInfo(data);
++      if (data.shareUrl) {
++        setShareUrl(data.shareUrl);
++      }
++    } catch {
++      // Si no hay información de compartir, no es un error crítico
++      setShareInfo(null);
++    }
++  };
++
+   useEffect(() => {
+     load();
++    loadFiles();
++    loadShareInfo();
+   }, [id]); // eslint-disable-line
+ 
+   const onDelete = async () => {
+     if (role !== "administrador") return;
+-    await api.delete(`/contratos/${id}`);
+-    toast.success("Contrato eliminado");
+-    navigate("/contratos");
++    if (!window.confirm("¿Estás seguro de eliminar este contrato?")) return;
++    try {
++      await api.delete(`/contratos/${id}`);
++      toast.success("Contrato eliminado");
++      navigate("/contratos");
++    } catch {
++      toast.error("Error al eliminar contrato");
++    }
++  };
++
++  const onDeleteFile = async (fileId, fileName) => {
++    if (role !== "administrador") return;
++    if (
++      !window.confirm(
++        `¿Estás seguro de eliminar el archivo "${fileName || "este archivo"}"?`
++      )
++    )
++      return;
++    try {
++      setLoading(true);
++      await api.delete(`/contratos/${id}/file/${fileId}`);
++      toast.success("Archivo eliminado");
++      loadFiles();
++    } catch {
++      toast.error("Error al eliminar archivo");
++    } finally {
++      setLoading(false);
++    }</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/contratos/ContratoForm.jsx</code></td><td><b>MODIFICADO</b></td><td>813 líneas añadidas / 110 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/contratos/ContratoForm.jsx
++++ nuevo/FRONTEND/src/pages/contratos/ContratoForm.jsx
+@@ -1,3 +1,3 @@
+-import { useState, useEffect } from "react";
++import { useState, useEffect, useCallback } from "react";
+ import {
+   Button,
+@@ -9,10 +9,31 @@
+   Divider,
+   MenuItem,
++  Box,
++  Paper,
++  IconButton,
+ } from "@mui/material";
+ import DescriptionIcon from "@mui/icons-material/Description";
+ import EditIcon from "@mui/icons-material/Edit";
++import CloudUploadIcon from "@mui/icons-material/CloudUpload";
++import DeleteIcon from "@mui/icons-material/Delete";
++import CheckCircleIcon from "@mui/icons-material/CheckCircle";
++import VisibilityIcon from "@mui/icons-material/Visibility";
++import CloseIcon from "@mui/icons-material/Close";
++import ShareIcon from "@mui/icons-material/Share";
++import ContentCopyIcon from "@mui/icons-material/ContentCopy";
++import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
++import Chip from "@mui/material/Chip";
++import Dialog from "@mui/material/Dialog";
++import DialogTitle from "@mui/material/DialogTitle";
++import DialogContent from "@mui/material/DialogContent";
++import DialogActions from "@mui/material/DialogActions";
++import InputAdornment from "@mui/material/InputAdornment";
++import WarningIcon from "@mui/icons-material/Warning";
+ import { api } from "../../lib/api";
+ import { useNavigate, useParams } from "react-router-dom";
+ import { toast } from "sonner";
++import { useFormik } from "formik";
++import { contratoSchema } from "../../validations/contracts";
++import { useAuth } from "../../hooks/useAuth";
+ 
+ export default function ContratoForm() {
+@@ -20,14 +41,70 @@
+   const isEdit = Boolean(id);
+   const navigate = useNavigate();
++  const { role } = useAuth();
+   const [loading, setLoading] = useState(false);
+-  const [form, setForm] = useState({
+-    cliente_id: "",
+-    titulo: "",
+-    fecha_inicio: "",
+-    fecha_fin: "",
+-    descripcion: "",
++  const [clientes, setClientes] = useState([]);
++  const [files, setFiles] = useState([]); // Archivos nuevos a subir
++  const [existingFiles, setExistingFiles] = useState([]); // Archivos existentes del servidor
++  const [filesToDelete, setFilesToDelete] = useState([]); // IDs de archivos a eliminar
++  const [isDragging, setIsDragging] = useState(false);
++  const [previewOpen, setPreviewOpen] = useState(false);
++  const [previewUrl, setPreviewUrl] = useState(null);
++  const [previewFileName, setPreviewFileName] = useState("");
++  const [shareDialogOpen, setShareDialogOpen] = useState(false);
++  const [sharePassword, setSharePassword] = useState("");
++  const [shareUrl, setShareUrl] = useState("");
++  const [shareInfo, setShareInfo] = useState(null);
++
++  const formik = useFormik({
++    initialValues: {
++      cliente_id: "",
++      titulo: "",
++      fecha_inicio: "",
++      fecha_fin: "",
++      descripcion: "",
++    },
++    validationSchema: contratoSchema,
++    enableReinitialize: true,
++    onSubmit: async (values) => {
++      setLoading(true);
++      try {
++        const formData = new FormData();
++        Object.entries(values).forEach(([k, v]) => formData.append(k, v ?? ""));
++
++        // Agregar múltiples archivos nuevos
++        files.forEach((file) => {
++          formData.append("files", file);
++        });
++
++        if (isEdit) {
++          // Eliminar archivos del servidor primero si hay alguno marcado para eliminar
++          if (filesToDelete.length > 0) {
++            await Promise.all(
++              filesToDelete.map((fileId) =>
++                api.delete(`/contratos/${id}/file/${fileId}`)
++              )
++            );
++          }
++
++          // Actualizar el contrato con los nuevos archivos
++          await api.put(`/contratos/${id}`, formData, {
++            headers: { "Content-Type": "multipart/form-data" },
++          });
++
++          toast.success("Contrato actualizado");
++        } else {
++          await api.post("/contratos", formData, {
++            headers: { "Content-Type": "multipart/form-data" },
++          });
++          toast.success("Contrato creado");
++        }
++        navigate("/contratos");
++      } catch {
++        // El error ya se maneja en el interceptor
++      } finally {
++        setLoading(false);
++      }
++    },
+   });
+-  const [clientes, setClientes] = useState([]);
+-  const [file, setFile] = useState(null);
+ 
+   useEffect(() => {
+@@ -47,52 +124,233 @@
+       try {</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/contratos/ContratosList.jsx</code></td><td><b>MODIFICADO</b></td><td>7 líneas añadidas / 9 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/contratos/ContratosList.jsx
++++ nuevo/FRONTEND/src/pages/contratos/ContratosList.jsx
+@@ -101,12 +101,10 @@
+               className="!min-h-[auto] !h-auto !pt-4"
+             />
+-            {role === "administrador" && (
+-              <Tab
+-                label="Crear Contrato"
+-                icon={<AddIcon />}
+-                iconPosition="start"
+-                className="!min-h-[auto] !h-auto !pt-4"
+-              />
+-            )}
++            <Tab
++              label="Crear Contrato"
++              icon={<AddIcon />}
++              iconPosition="start"
++              className="!min-h-[auto] !h-auto !pt-4"
++            />
+           </Tabs>
+         </Box>
+@@ -123,5 +121,5 @@
+ 
+         {/* Pestaña: Crear Contrato */}
+-        {tabValue === 1 && role === "administrador" && (
++        {tabValue === 1 && (
+           <ContratosTabCreate onSuccess={handleCreateSuccess} onLoad={load} />
+         )}</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/contratos/ContratosTabCreate.jsx</code></td><td><b>MODIFICADO</b></td><td>268 líneas añadidas / 16 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/contratos/ContratosTabCreate.jsx
++++ nuevo/FRONTEND/src/pages/contratos/ContratosTabCreate.jsx
+@@ -1,3 +1,3 @@
+-import { useState, useEffect } from "react";
++import { useState, useEffect, useCallback } from "react";
+ import {
+   Button,
+@@ -8,6 +8,18 @@
+   Divider,
+   MenuItem,
++  Box,
++  Paper,
++  IconButton,
++  Chip,
++  Dialog,
++  DialogTitle,
++  DialogContent,
++  DialogActions,
+ } from "@mui/material";
+ import DescriptionIcon from "@mui/icons-material/Description";
++import CloudUploadIcon from "@mui/icons-material/CloudUpload";
++import DeleteIcon from "@mui/icons-material/Delete";
++import VisibilityIcon from "@mui/icons-material/Visibility";
++import CloseIcon from "@mui/icons-material/Close";
+ import { api } from "../../lib/api";
+ import { toast } from "sonner";
+@@ -22,5 +34,9 @@
+   });
+   const [clientes, setClientes] = useState([]);
+-  const [file, setFile] = useState(null);
++  const [files, setFiles] = useState([]);
++  const [isDragging, setIsDragging] = useState(false);
++  const [previewOpen, setPreviewOpen] = useState(false);
++  const [previewUrl, setPreviewUrl] = useState(null);
++  const [previewFileName, setPreviewFileName] = useState("");
+ 
+   useEffect(() => {
+@@ -29,5 +45,5 @@
+         const { data } = await api.get("/clientes");
+         setClientes(data || []);
+-      } catch (error) {
++      } catch {
+         toast.error("Error al cargar clientes");
+       }
+@@ -35,8 +51,93 @@
+   }, []);
+ 
++  const validateFile = (file) => {
++    if (file.type !== "application/pdf") {
++      toast.error(`El archivo ${file.name} no es un PDF válido`);
++      return false;
++    }
++    if (file.size > 10 * 1024 * 1024) {
++      toast.error(`El archivo ${file.name} excede el tamaño máximo de 10MB`);
++      return false;
++    }
++    return true;
++  };
++
++  const handleFiles = useCallback((fileList) => {
++    const newFiles = Array.from(fileList).filter(validateFile);
++    
++    if (newFiles.length === 0) return;
++    
++    if (files.length + newFiles.length > 10) {
++      toast.error("Máximo 10 archivos permitidos");
++      return;
++    }
++
++    setFiles((prev) => [...prev, ...newFiles]);
++  }, [files.length]);
++
++  const handleDrop = useCallback((e) => {
++    e.preventDefault();
++    setIsDragging(false);
++    
++    const droppedFiles = e.dataTransfer.files;
++    if (droppedFiles.length > 0) {
++      handleFiles(droppedFiles);
++    }
++  }, [handleFiles]);
++
++  const handleDragOver = useCallback((e) => {
++    e.preventDefault();
++    setIsDragging(true);
++  }, []);
++
++  const handleDragLeave = useCallback((e) => {
++    e.preventDefault();
++    setIsDragging(false);
++  }, []);
++
++  const handleFileInput = useCallback((e) => {
++    const selectedFiles = e.target.files;
++    if (selectedFiles && selectedFiles.length > 0) {
++      handleFiles(selectedFiles);
++    }
++  }, [handleFiles]);
++
++  const removeFile = useCallback((index) => {
++    setFiles((prev) => prev.filter((_, i) => i !== index));
++  }, []);
++
++  const previewNewFile = useCallback((file) => {
++    try {
++      const reader = new FileReader();
++      reader.onload = (e) => {
++        setPreviewUrl(e.target.result);
++        setPreviewFileName(file.name);
++        setPreviewOpen(true);
++      };
++      reader.onerror = () => {
++        toast.error("Error al leer el archivo");
++      };
++      reader.readAsDataURL(file);
++    } catch {
++      toast.error("Error al previsualizar el archivo");
++    }
++  }, []);
++</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/contratos/ContratosTabList.jsx</code></td><td><b>MODIFICADO</b></td><td>34 líneas añadidas / 65 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/contratos/ContratosTabList.jsx
++++ nuevo/FRONTEND/src/pages/contratos/ContratosTabList.jsx
+@@ -33,5 +33,5 @@
+   loading = false,
+ }) {
+-  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4450";
++  const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4451";
+   const navigate = useNavigate();
+   const { role } = useAuth();
+@@ -165,29 +165,4 @@
+       },
+       {
+-        accessorKey: "archivo",
+-        header: "Archivo",
+-        size: 150,
+-        Cell: ({ row }) => (
+-          <MLink
+-            href={`${apiUrl}/contratos/${row.original.id}/file`}
+-            target="_blank"
+-            rel="noreferrer"
+-            sx={{
+-              display: "inline-flex",
+-              alignItems: "center",
+-              gap: 0.5,
+-              textDecoration: "none",
+-              "&:hover": {
+-                textDecoration: "underline",
+-              },
+-            }}
+-          >
+-            <AttachFileIcon fontSize="small" />
+-            Ver archivo
+-            <OpenInNewIcon fontSize="small" />
+-          </MLink>
+-        ),
+-      },
+-      {
+         id: "acciones",
+         header: "Acciones",
+@@ -198,43 +173,37 @@
+         Cell: ({ row }) => (
+           <Stack direction="row" spacing={1} justifyContent="flex-end">
+-            {role === "administrador" ? (
+-              <>
+-                <IconButton
+-                  color="primary"
+-                  size="small"
+-                  data-testid={`button-contrato-editar-${row.original.id}`}
+-                  onClick={(e) => {
+-                    e.stopPropagation();
+-                    navigate(`/contratos/${row.original.id}/editar`);
+-                  }}
+-                  sx={{
+-                    "&:hover": {
+-                      backgroundColor: "rgba(102, 126, 234, 0.1)",
+-                    },
+-                  }}
+-                >
+-                  <EditIcon />
+-                </IconButton>
+-                <IconButton
+-                  color="error"
+-                  size="small"
+-                  data-testid={`button-contrato-eliminar-${row.original.id}`}
+-                  onClick={(e) => {
+-                    e.stopPropagation();
+-                    handleDeleteClick(row.original.id, row.original.titulo);
+-                  }}
+-                  sx={{
+-                    "&:hover": {
+-                      backgroundColor: "rgba(211, 47, 47, 0.1)",
+-                    },
+-                  }}
+-                >
+-                  <DeleteIcon />
+-                </IconButton>
+-              </>
+-            ) : (
+-              <Typography variant="body2" color="text.secondary">
+-                Solo lectura
+-              </Typography>
++            <IconButton
++              color="primary"
++              size="small"
++              data-testid={`button-contrato-editar-${row.original.id}`}
++              onClick={(e) => {
++                e.stopPropagation();
++                navigate(`/contratos/${row.original.id}/editar`);
++              }}
++              sx={{
++                "&:hover": {
++                  backgroundColor: "rgba(102, 126, 234, 0.1)",
++                },
++              }}
++            >
++              <EditIcon />
++            </IconButton>
++            {role === "administrador" && (
++              <IconButton
++                color="error"
++                size="small"
++                data-testid={`button-contrato-eliminar-${row.original.id}`}
++                onClick={(e) => {
++                  e.stopPropagation();
++                  handleDeleteClick(row.original.id, row.original.titulo);
++                }}
++                sx={{
++                  "&:hover": {
++                    backgroundColor: "rgba(211, 47, 47, 0.1)",
++                  },
++                }}
++              >
++                <DeleteIcon />
++              </IconButton>
+             )}
+           </Stack></pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/empresas/EmpresaForm.jsx</code></td><td><b>MODIFICADO</b></td><td>52 líneas añadidas / 39 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/empresas/EmpresaForm.jsx
++++ nuevo/FRONTEND/src/pages/empresas/EmpresaForm.jsx
+@@ -17,4 +17,6 @@
+ import EditIcon from '@mui/icons-material/Edit'
+ import ArrowBackIcon from '@mui/icons-material/ArrowBack'
++import { useFormik } from 'formik'
++import { updateEmpresaSchema } from '../../validations/empresas'
+ 
+ export default function EmpresaForm() {
+@@ -22,9 +24,25 @@
+   const navigate = useNavigate()
+   const [loading, setLoading] = useState(false)
+-  const [empresaInfo, setEmpresaInfo] = useState({
+-    nombre: '',
+-    direccion: '',
+-    telefono: '',
+-    correo: ''
++
++  const formik = useFormik({
++    initialValues: {
++      nombre: '',
++      direccion: '',
++      telefono: '',
++      correo: ''
++    },
++    validationSchema: updateEmpresaSchema,
++    enableReinitialize: true,
++    onSubmit: async (values) => {
++      setLoading(true)
++      try {
++        await api.put(`/empresas/${id}`, values)
++        toast.success('Información de la empresa actualizada')
++      } catch (error) {
++        // El error ya se maneja en el interceptor
++      } finally {
++        setLoading(false)
++      }
++    },
+   })
+ 
+@@ -34,10 +52,11 @@
+       try {
+         const { data } = await api.get(`/empresas/${id}`)
+-        setEmpresaInfo({
++        const empresaData = {
+           nombre: data.nombre || '',
+           direccion: data.direccion || '',
+           telefono: data.telefono || '',
+           correo: data.correo || ''
+-        })
++        }
++        formik.setValues(empresaData)
+       } catch (error) {
+         toast.error('Error al cargar empresa')
+@@ -45,26 +64,4 @@
+     })()
+   }, [id])
+-
+-  const onUpdateEmpresa = async () => {
+-    if (!empresaInfo.nombre || !empresaInfo.direccion || !empresaInfo.telefono || !empresaInfo.correo) {
+-      toast.error('Por favor completa todos los campos')
+-      return
+-    }
+-
+-    setLoading(true)
+-    try {
+-      await api.put(`/empresas/${id}`, {
+-        nombre: empresaInfo.nombre,
+-        direccion: empresaInfo.direccion,
+-        telefono: empresaInfo.telefono,
+-        correo: empresaInfo.correo
+-      })
+-      toast.success('Información de la empresa actualizada')
+-    } catch (error) {
+-      // El error ya se maneja en el interceptor
+-    } finally {
+-      setLoading(false)
+-    }
+-  }
+ 
+   return (
+@@ -129,6 +126,10 @@
+               <TextField
+                 label="Nombre"
+-                value={empresaInfo.nombre}
+-                onChange={e => setEmpresaInfo({ ...empresaInfo, nombre: e.target.value })}
++                name="nombre"
++                value={formik.values.nombre}
++                onChange={formik.handleChange}
++                onBlur={formik.handleBlur}
++                error={formik.touched.nombre && Boolean(formik.errors.nombre)}
++                helperText={formik.touched.nombre && formik.errors.nombre}
+                 inputProps={{ "data-testid": "input-empresa-nombre" }}
+                 sx={{ flex: 1, minWidth: 200 }}
+@@ -139,6 +140,10 @@
+               <TextField
+                 label="Dirección"
+-                value={empresaInfo.direccion}
+-                onChange={e => setEmpresaInfo({ ...empresaInfo, direccion: e.target.value })}
++                name="direccion"
++                value={formik.values.direccion}
++                onChange={formik.handleChange}
++                onBlur={formik.handleBlur}
++                error={formik.touched.direccion && Boolean(formik.errors.direccion)}
++                helperText={formik.touched.direccion && formik.errors.direccion}
+                 inputProps={{ "data-testid": "input-empresa-direccion" }}
+                 sx={{ flex: 1, minWidth: 200 }}
+@@ -151,6 +156,10 @@
+               <TextField
+                 label="Teléfono"
+-                value={empresaInfo.telefono}
+-                onChange={e => setEmpresaInfo({ ...empresaInfo, telefono: e.target.value })}
++                name="telefono"
++                value={formik.values.telefono}
++                onChange={formik.handleChange}
++                onBlur={formik.handleBlur}
++                error={formik.touched.telefono && Boolean(formik.errors.telefono)}
++                helperText={formik.touched.telefono && formik.errors.telefono}
+                 inputProps={{ "data-testid": "input-empresa-telefono" }}
+                 sx={{ flex: 1, minWidth: 200 }}</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/usuarios/UsuarioForm.jsx</code></td><td><b>MODIFICADO</b></td><td>122 líneas añadidas / 79 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/usuarios/UsuarioForm.jsx
++++ nuevo/FRONTEND/src/pages/usuarios/UsuarioForm.jsx
+@@ -11,4 +11,8 @@
+   Typography,
+   Box,
++  FormControl,
++  InputLabel,
++  Select,
++  MenuItem,
+ } from "@mui/material";
+ import { toast } from "sonner";
+@@ -18,16 +22,63 @@
+ import LockIcon from "@mui/icons-material/Lock";
+ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
++import { useFormik } from "formik";
++import { updateUsuarioSchema, updatePasswordSchema } from "../../validations/users";
++import { useAuth } from "../../hooks/useAuth";
+ 
+ export default function UsuarioForm() {
+   const { id } = useParams();
+   const navigate = useNavigate();
++  const { user } = useAuth();
+   const [loading, setLoading] = useState(false);
+-  const [usuarioInfo, setUsuarioInfo] = useState({
+-    nombre_usuario: "",
+-    correo: "",
++  const [roles, setRoles] = useState([]);
++  const [esUnicoAdministrador, setEsUnicoAdministrador] = useState(false);
++  
++  // Verificar si el usuario editado es el mismo que el de la sesión
++  const esUsuarioActual = user?.usuarioId && id && Number(user.usuarioId) === Number(id);
++
++  const usuarioFormik = useFormik({
++    initialValues: {
++      nombre_usuario: "",
++      correo: "",
++      rol_id: "",
++    },
++    validationSchema: updateUsuarioSchema,
++    enableReinitialize: true,
++    onSubmit: async (values) => {
++      setLoading(true);
++      try {
++        await api.put(`/usuarios/${id}`, {
++          correo: values.correo,
++          rol_id: values.rol_id ? Number(values.rol_id) : undefined,
++        });
++        toast.success("Información del usuario actualizada");
++      } catch {
++        // El error ya se maneja en el interceptor
++      } finally {
++        setLoading(false);
++      }
++    },
+   });
+-  const [passwordForm, setPasswordForm] = useState({
+-    contrasena_hash: "",
+-    confirmar_contrasena: "",
++
++  const passwordFormik = useFormik({
++    initialValues: {
++      contrasena_hash: "",
++      confirmar_contrasena: "",
++    },
++    validationSchema: updatePasswordSchema,
++    onSubmit: async (values) => {
++      setLoading(true);
++      try {
++        await api.put(`/usuarios/${id}`, {
++          contrasena_hash: values.contrasena_hash,
++        });
++        toast.success("Contraseña actualizada");
++        passwordFormik.resetForm();
++      } catch {
++        // El error ya se maneja en el interceptor
++      } finally {
++        setLoading(false);
++      }
++    },
+   });
+ 
+@@ -36,58 +87,23 @@
+     (async () => {
+       try {
++        // Cargar roles disponibles
++        const rolesResponse = await api.get("/roles");
++        setRoles(rolesResponse.data || []);
++        
++        // Cargar información del usuario
+         const { data } = await api.get(`/usuarios/${id}`);
+-        setUsuarioInfo({
++        const usuarioData = {
+           nombre_usuario: data.nombre_usuario || "",
+           correo: data.correo || "",
+-        });
+-      } catch (error) {
++          rol_id: data.rol_id || "",
++        };
++        setEsUnicoAdministrador(data.es_unico_administrador || false);
++        usuarioFormik.setValues(usuarioData);
++      } catch {
+         toast.error("Error al cargar usuario");
+       }
+     })();
++    // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, [id]);
+-
+-  const onUpdateUsuario = async () => {
+-    if (!usuarioInfo.correo) {
+-      toast.error("Por favor completa el campo de correo");
+-      return;
+-    }
+-
+-    setLoading(true);
+-    try {
+-      await api.put(`/usuarios/${id}`, {
+-        correo: usuarioInfo.correo,
+-      });
+-      toast.success("Información del usuario actualizada");
+-    } catch (error) {</pre></td></tr>
+<tr><td><code>FRONTEND/src/pages/usuarios/UsuariosTabList.jsx</code></td><td><b>MODIFICADO</b></td><td>21 líneas añadidas / 14 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/FRONTEND/src/pages/usuarios/UsuariosTabList.jsx
++++ nuevo/FRONTEND/src/pages/usuarios/UsuariosTabList.jsx
+@@ -21,5 +21,5 @@
+ 
+ export default function UsuariosTabList({ items, onDelete }) {
+-  const { role } = useAuth();
++  const { role, user } = useAuth();
+   const navigate = useNavigate();
+   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+@@ -105,8 +105,12 @@
+         enableSorting: false,
+         enableColumnActions: false,
+-        Cell: ({ row }) => (
+-          <Stack direction="row" spacing={1} justifyContent="flex-end">
+-            {role === "administrador" ? (
+-              <>
++        Cell: ({ row }) => {
++          // El editor solo puede editar su propio usuario
++          const puedeEditar = role === "administrador" || 
++            (role === "editor" && user?.usuarioId && Number(user.usuarioId) === Number(row.original.id));
++          
++          return (
++            <Stack direction="row" spacing={1} justifyContent="flex-end">
++              {puedeEditar && (
+                 <IconButton
+                   color="primary"
+@@ -124,4 +128,6 @@
+                   <EditIcon />
+                 </IconButton>
++              )}
++              {role === "administrador" && (
+                 <IconButton
+                   color="error"
+@@ -142,15 +148,16 @@
+                   <DeleteIcon />
+                 </IconButton>
+-              </>
+-            ) : (
+-              <Typography variant="body2" color="text.secondary">
+-                Solo lectura
+-              </Typography>
+-            )}
+-          </Stack>
+-        ),
++              )}
++              {!puedeEditar && role !== "administrador" && (
++                <Typography variant="body2" color="text.secondary">
++                  Solo lectura
++                </Typography>
++              )}
++            </Stack>
++          );
++        },
+       },
+     ],
+-    [role, navigate, handleDeleteClick]
++    [role, user, navigate, handleDeleteClick]
+   );
+ </pre></td></tr>
+<tr><td><code>FRONTEND/src/validations/auth.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>import * as yup from "yup";
+
+export const loginSchema = yup.object().shape({
+  nombre_usuario: yup
+    .string()
+    .required("El nombre de usuario es requerido")
+    .min(3, "El nombre de usuario debe tener al menos 3 caracteres")
+    .max(50, "El nombre de usuario no puede exceder 50 caracteres"),
+  password: yup
+    .string()
+    .required("La contraseña es requerida")
+    .min(1, "La contraseña es requerida"),
+});
+
+export const registerUserSchema = yup.object().shape({
+  nombre_usuario: yup
+    .string()
+    .required("El nombre de usuario es requerido")
+    .min(3, "El nombre de usuario debe tener al menos 3 caracteres")
+    .max(50, "El nombre de usuario no puede exceder 50 caracteres"),
+  correo: yup
+    .string()
+    .required("El correo es requerido")
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres"),
+  contrasena_hash: yup
+    .string()
+    .required("La contraseña es requerida")
+    .min(6, "La contraseña debe tener al menos 6 caracteres"),
+});
+
+export const registerEmpresaSchema = yup.object().shape({
+  nombre: yup
+    .string()
+    .required("El nombre de la empresa es requerido")
+    .min(2, "El nombre debe tener al menos 2 caracteres")
+    .max(255, "El nombre no puede exceder 255 caracteres"),
+  calle: yup
+    .string()
+    .required("La calle es requerida")
+    .max(255, "La calle no puede exceder 255 caracteres"),
+  comuna: yup
+    .string()
+    .required("La comuna es requerida")
+    .max(100, "</pre></td></tr>
+<tr><td><code>FRONTEND/src/validations/clients.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>import * as yup from "yup";
+
+export const clienteSchema = yup.object().shape({
+  nombre: yup
+    .string()
+    .required("El nombre es requerido")
+    .min(2, "El nombre debe tener al menos 2 caracteres")
+    .max(255, "El nombre no puede exceder 255 caracteres"),
+  correo: yup
+    .string()
+    .required("El correo es requerido")
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres"),
+  telefono: yup
+    .string()
+    .required("El teléfono es requerido")
+    .max(50, "El teléfono no puede exceder 50 caracteres"),
+  es_empresa: yup.boolean().default(false),
+  rut: yup
+    .string()
+    .required("El RUT es requerido")
+    .max(20, "El RUT no puede exceder 20 caracteres"),
+  nombre_fantasia: yup
+    .string()
+    .required("El nombre de fantasía es requerido")
+    .max(255, "El nombre de fantasía no puede exceder 255 caracteres"),
+  giro_actividad_economica: yup
+    .string()
+    .required("El giro o actividad económica es requerido")
+    .max(255, "El giro no puede exceder 255 caracteres"),
+  nombre_representante: yup
+    .string()
+    .required("El nombre del representante es requerido")
+    .max(255, "El nombre del representante no puede exceder 255 caracteres"),
+  cargo_representante: yup
+    .string()
+    .required("El cargo del representante es requerido")
+    .max(100, "El cargo no puede exceder 100 caracteres"),
+  correo_representante: yup
+    .string()
+    .required("El correo del representante es requerido")
+ </pre></td></tr>
+<tr><td><code>FRONTEND/src/validations/contracts.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>import * as yup from "yup";
+
+export const contratoSchema = yup.object().shape({
+  cliente_id: yup
+    .string()
+    .required("Debe seleccionar un cliente"),
+  titulo: yup
+    .string()
+    .required("El título es requerido")
+    .min(3, "El título debe tener al menos 3 caracteres")
+    .max(255, "El título no puede exceder 255 caracteres"),
+  descripcion: yup
+    .string()
+    .nullable()
+    .max(2000, "La descripción no puede exceder 2000 caracteres"),
+  fecha_inicio: yup
+    .date()
+    .required("La fecha de inicio es requerida")
+    .typeError("La fecha de inicio debe ser una fecha válida"),
+  fecha_fin: yup
+    .date()
+    .required("La fecha de fin es requerida")
+    .typeError("La fecha de fin debe ser una fecha válida")
+    .min(yup.ref("fecha_inicio"), "La fecha de fin debe ser posterior a la fecha de inicio"),
+});
+</pre></td></tr>
+<tr><td><code>FRONTEND/src/validations/empresas.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>import * as yup from "yup";
+
+export const updateEmpresaSchema = yup.object().shape({
+  nombre: yup
+    .string()
+    .required("El nombre es requerido")
+    .min(2, "El nombre debe tener al menos 2 caracteres")
+    .max(255, "El nombre no puede exceder 255 caracteres"),
+  direccion: yup
+    .string()
+    .required("La dirección es requerida")
+    .max(500, "La dirección no puede exceder 500 caracteres"),
+  telefono: yup
+    .string()
+    .required("El teléfono es requerido")
+    .max(50, "El teléfono no puede exceder 50 caracteres"),
+  correo: yup
+    .string()
+    .required("El correo es requerido")
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres"),
+});
+</pre></td></tr>
+<tr><td><code>FRONTEND/src/validations/users.js</code></td><td><b>ARCHIVO NUEVO</b></td><td>Archivo agregado en la nueva versión de Atlas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>import * as yup from "yup";
+
+export const updateUsuarioSchema = yup.object().shape({
+  correo: yup
+    .string()
+    .required("El correo es requerido")
+    .email("El correo debe tener un formato válido")
+    .max(255, "El correo no puede exceder 255 caracteres"),
+});
+
+export const updatePasswordSchema = yup.object().shape({
+  contrasena_hash: yup
+    .string()
+    .required("La contraseña es requerida")
+    .min(6, "La contraseña debe tener al menos 6 caracteres"),
+  confirmar_contrasena: yup
+    .string()
+    .required("Debe confirmar la contraseña")
+    .oneOf([yup.ref("contrasena_hash")], "Las contraseñas no coinciden"),
+});
+</pre></td></tr>
+<tr><td><code>docker-compose.yml</code></td><td><b>MODIFICADO</b></td><td>14 líneas añadidas / 13 eliminadas</td><td><pre style='margin:0;font-size:11px;max-height:160px;overflow:auto;'>--- original/docker-compose.yml
++++ nuevo/docker-compose.yml
+@@ -1,6 +1,6 @@
+ services:
+-  atlas-postgres:
++  atlas-postgres-et:
+     image: postgres:15-alpine
+-    container_name: atlas-postgres
++    container_name: atlas-postgres-et
+     environment:
+       POSTGRES_USER: ${POSTGRES_USER:-postgres}
+@@ -9,5 +9,5 @@
+       PGDATA: /var/lib/postgresql/data/pgdata
+     ports:
+-      - "${PORT_POSTGRES:-15432}:5432"
++      - "${PORT_POSTGRES:-15433}:5432"
+     volumes:
+       - postgres_data:/var/lib/postgresql/data
+@@ -23,19 +23,20 @@
+     restart: unless-stopped
+ 
+-  atlas-backend:
++  atlas-backend-et:
+     build:
+       context: ./BACKEND
+       dockerfile: Dockerfile
+-    container_name: atlas-backend
++    container_name: atlas-backend-et
+     hostname: atlas-api
+     environment:
+       - PORT=4000
+-      - DATABASE_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@atlas-postgres:5432/${POSTGRES_DB:-atlas}
++      - DATABASE_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@atlas-postgres-et:5432/${POSTGRES_DB:-atlas}
+       - NODE_ENV=${NODE_ENV:-production}
+       - JWT_SECRET=${JWT_SECRET:-your-secret-key-change-in-production}
++      - FRONTEND_URL=http://localhost:${PORT_FRONTEND:-3351}
+     ports:
+-      - "${PORT_BACKEND:-4450}:4000"
++      - "${PORT_BACKEND:-4451}:4000"
+     depends_on:
+-      atlas-postgres:
++      atlas-postgres-et:
+         condition: service_healthy
+     volumes:
+@@ -45,16 +46,16 @@
+     restart: unless-stopped
+ 
+-  atlas-frontend:
++  atlas-frontend-et:
+     build:
+       context: ./FRONTEND
+       dockerfile: Dockerfile
+       args:
+-        VITE_API_URL: "http://localhost:${PORT_BACKEND:-4450}"
+-    container_name: atlas-frontend
++        VITE_API_URL: "http://localhost:${PORT_BACKEND:-4451}"
++    container_name: atlas-frontend-et
+     hostname: atlas-web
+     ports:
+-      - "${PORT_FRONTEND:-3350}:80"
++      - "${PORT_FRONTEND:-3351}:80"
+     depends_on:
+-      - atlas-backend
++      - atlas-backend-et
+     networks:
+       - atlas-network</pre></td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2. Hallazgos Automáticos SAST por Ubicación Exacta (Archivo y Línea)</h2>
+    <table>
+      <thead><tr><th>Regla</th><th>Unidad / Marco</th><th>Severidad</th><th>Archivo:Línea</th><th> Evidencia en Código</th><th>Descripción Técnica</th></tr></thead>
+      <tbody><tr><td><b>SAST-CORS-OPEN</b></td><td>U2/U3 (Configuración DAST - OWASP A05)</td><td><span class='badge grave'>GRAVE</span></td><td><code>BACKEND/src/app.js:23</code></td><td><code>app.use(cors());</code></td><td>CORS completamente abierto (`Access-Control-Allow-Origin: *`) sin restricción de orígenes.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/audit.js:6</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || "inseguro";</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/audit.js:31</code></td><td><code>res.status(500).json({ error: "Error al registrar log", glosa: err.message || err.toString() });</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/audit.js:56</code></td><td><code>res.status(500).json({ error: "Error al listar logs", glosa: err.message || err.toString() });</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/auth.js:7</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || "inseguro";</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-PLAIN-PWD</b></td><td>U1/U2 (Seguridad - OWASP A02 / A07)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/auth.js:20</code></td><td><code>if (user.contrasena_hash !== password) {</code></td><td>Comparación de contraseña en texto claro sin algoritmo de hashing (bcrypt/argon2).</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/auth.js:73</code></td><td><code>.json({ error: "Error en login", glosa: err.message || err.toString() });</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/clients.js:7</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || "inseguro";</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/clients.js:113</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/clients.js:141</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/clients.js:167</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/clients.js:196</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/clients.js:295</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/clients.js:332</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/clients.js:20</code></td><td><code>router.post("/", validate(clienteSchema), async (req, res) => {</code></td><td>Endpoint `POST /` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/clients.js:201</code></td><td><code>router.put("/:id", validate(clienteSchema), async (req, res) => {</code></td><td>Endpoint `PUT /:id` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/contracts.js:12</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || "inseguro";</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:71</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:109</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:170</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:258</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:276</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:398</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:415</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:438</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:461</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:529</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:560</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:636</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:692</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/contracts.js:743</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/contracts.js:27</code></td><td><code>router.post("/", upload.array("files", 10), validate(createContractSchema), async (req, res) => {</code></td><td>Endpoint `POST /` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/contracts.js:263</code></td><td><code>router.get("/:id", async (req, res) => {</code></td><td>Endpoint `GET /:id` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/contracts.js:404</code></td><td><code>router.get("/:id/files", async (req, res) => {</code></td><td>Endpoint `GET /:id/files` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/contracts.js:421</code></td><td><code>router.get("/:id/file/:fileId", async (req, res) => {</code></td><td>Endpoint `GET /:id/file/:fileId` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/contracts.js:444</code></td><td><code>router.get("/:id/file", async (req, res) => {</code></td><td>Endpoint `GET /:id/file` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/empresa_usuarios.js:11</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || "inseguro";</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresa_usuarios.js:81</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresa_usuarios.js:121</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresa_usuarios.js:139</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresa_usuarios.js:168</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresa_usuarios.js:196</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/empresa_usuarios.js:126</code></td><td><code>router.get("/:id", async (req, res) => {</code></td><td>Endpoint `GET /:id` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/empresas.js:12</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || "inseguro";</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresas.js:78</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresas.js:124</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresas.js:140</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresas.js:159</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresas.js:190</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/empresas.js:220</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/empresas.js:25</code></td><td><code>router.post("/", async (req, res) => {</code></td><td>Endpoint `POST /` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/empresas.js:130</code></td><td><code>router.get("/", async (req, res) => {</code></td><td>Endpoint `GET /` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/empresas.js:145</code></td><td><code>router.get("/:id", async (req, res) => {</code></td><td>Endpoint `GET /:id` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/metricas.js:5</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || "inseguro";</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/metricas.js:154</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/public-contracts.js:74</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/public-contracts.js:134</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/public-contracts.js:205</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/public-contracts.js:80</code></td><td><code>router.get("/:token/files", async (req, res) => {</code></td><td>Endpoint `GET /:token/files` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/public-contracts.js:140</code></td><td><code>router.get("/:token/file/:fileId", async (req, res) => {</code></td><td>Endpoint `GET /:token/file/:fileId` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/roles.js:5</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || 'inseguro';</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/roles.js:32</code></td><td><code>res.status(500).json({ error: 'Error al crear rol', glosa: err.message || err.toString() });</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/roles.js:42</code></td><td><code>res.status(500).json({ error: 'Error al listar roles', glosa: err.message || err.toString() });</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/roles.js:53</code></td><td><code>res.status(500).json({ error: 'Error al obtener rol', glosa: err.message || err.toString() });</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/roles.js:72</code></td><td><code>res.status(500).json({ error: 'Error al actualizar rol', glosa: err.message || err.toString() });</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/roles.js:90</code></td><td><code>res.status(500).json({ error: 'Error al eliminar rol', glosa: err.message || err.toString() });</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/roles.js:36</code></td><td><code>router.get('/', async (req, res) => {</code></td><td>Endpoint `GET /` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/roles.js:46</code></td><td><code>router.get('/:id', async (req, res) => {</code></td><td>Endpoint `GET /:id` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-HARDCODED-SECRET</b></td><td>U2/U3 (Shift-Left Secrets - OWASP A02)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/users.js:8</code></td><td><code>const JWT_SECRET = process.env.JWT_SECRET || "inseguro";</code></td><td>Secreto o credencial de base de datos hardcodeada en el código fuente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/users.js:35</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/users.js:65</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/users.js:119</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/users.js:242</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-ERROR-LEAK</b></td><td>U2/U3 (Fuga de Información - OWASP A05)</td><td><span class='badge moderado'>MODERADO</span></td><td><code>BACKEND/src/routes/users.js:270</code></td><td><code>glosa: err.message || err.toString(),</code></td><td>Respuesta HTTP 500 expone `err.message` interno de PostgreSQL/Node al cliente.</td></tr>
+<tr><td><b>SAST-MISSING-AUTH</b></td><td>U2/U3 (Control de Acceso IDOR - OWASP A01)</td><td><span class='badge crítico'>CRÍTICO</span></td><td><code>BACKEND/src/routes/users.js:23</code></td><td><code>router.post("/", validate(createUserSchema), async (req, res) => {</code></td><td>Endpoint `POST /` definido sin validación de token JWT ni rol.</td></tr>
+<tr><td><b>SAST-LOCALSTORAGE-JWT</b></td><td>U2/U3 (Sesión y XSS - OWASP A07)</td><td><span class='badge grave'>GRAVE</span></td><td><code>FRONTEND/src/context/AuthContext.jsx:8</code></td><td><code>() => localStorage.getItem("token") || null</code></td><td>Almacenamiento de token JWT en `localStorage` expuesto a exfiltración mediante XSS.</td></tr>
+<tr><td><b>SAST-LOCALSTORAGE-JWT</b></td><td>U2/U3 (Sesión y XSS - OWASP A07)</td><td><span class='badge grave'>GRAVE</span></td><td><code>FRONTEND/src/context/AuthContext.jsx:38</code></td><td><code>localStorage.setItem("token", newToken);</code></td><td>Almacenamiento de token JWT en `localStorage` expuesto a exfiltración mediante XSS.</td></tr>
+<tr><td><b>SAST-LOCALSTORAGE-JWT</b></td><td>U2/U3 (Sesión y XSS - OWASP A07)</td><td><span class='badge grave'>GRAVE</span></td><td><code>FRONTEND/src/lib/api.jsx:21</code></td><td><code>const token = localStorage.getItem("token");</code></td><td>Almacenamiento de token JWT en `localStorage` expuesto a exfiltración mediante XSS.</td></tr></tbody>
+    </table>
+  </div>
+</body>
+</html>
