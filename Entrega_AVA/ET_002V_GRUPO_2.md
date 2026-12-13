@@ -658,7 +658,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
 
 ### Anexo C · Evidencia de consola de estrés, muestra de datos crudos CSV y referencias
 
-![Evidencia Anexo C: Consola de ejecución de test_et_estres_comparativo.py (3 passed en 9,83 s, RTO 7,0 ms)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/02_estres_comparativo_consola.png)
+![Evidencia Anexo C: Consola de ejecución de test_et_estres_comparativo.py (3 funciones Pytest que cubren los 4 escenarios — test_et_est_02 ejecuta B1 y B2 — en 9,83 s, RTO 7,0 ms)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/02_estres_comparativo_consola.png)
 
 **Muestra de datos crudos registrados (`jmeter_resultados_et.csv` — total 750 muestras):**
 
