@@ -7,7 +7,7 @@
 **Asignatura:** ISY1102 — Seguridad y Calidad en el Desarrollo de Software
 **Sección:** 002V
 **Docente:** Christian Rodrigo Álvarez Lobos
-**Fecha de entrega:** 13 de diciembre de 2026 *(Ejecución de pruebas: 05 de diciembre de 2026)*
+**Fecha de entrega:** 13 de diciembre de 2026 *(Ejecución de suites: 05-12-2026 · Escaneos SAST/SCA/DAST/Lighthouse: 13-12-2026)*
 
 **Integrantes (Grupo 2):**
 - Luis Mario Tasso Delgado
@@ -151,7 +151,7 @@ A partir del documento oficial **Especificación de Requerimientos de Software (
 |---|---|---|---|
 | **Validación de Secretos (Shift-Left)** | Detecta credenciales y claves expuestas en el repositorio antes del merge. | **Gitleaks v2** (GitHub Actions) | Detecta exposición de `JWT_SECRET` con respaldo `"inseguro"` y URI de PostgreSQL en `db.js`. |
 | **SCA (Composición de Software)** | Identifica vulnerabilidades públicas (CVE) en dependencias de terceros (`package.json`). | **`npm audit`** (local + GitHub Actions) | Halló **10 vulnerabilidades en Backend** (1 Critical `proxy-addr`, 7 High, 2 Moderate) y **25 en Frontend** (1 Critical `cross-spawn`, 17 High `axios`/`lodash`, 6 Moderate, 1 Low); bloqueó Job 2 en CI/CD (`exit code 1`). |
-| **SAST (Caja Blanca)** | Analiza el código fuente sin ejecutarlo para hallar fallas de seguridad, *hotspots* y deuda técnica. | **SonarQube Community 26.12**, **ESLint 9**, **`auditor_et_diff_sast.py`** | **SonarQube:** **Security Rating E** (4 issues: **Blocker** `db.js:6` clave PostgreSQL, Medium `app.js:23` CORS y `contracts.js:14` multer, Low `app.js:21` versión Express; 65 Reliability C; **0,0 % cobertura**; 16,3 % duplicación). **ESLint 9:** 12 problemas (9 errores, 3 warnings en 8 archivos). **Auditor Diff/SAST:** **78 hallazgos** (26 C, 4 G, 48 M). |
+| **SAST (Caja Blanca)** | Analiza el código fuente sin ejecutarlo para hallar fallas de seguridad, *hotspots* y deuda técnica. | **SonarQube Community 26.12**, **ESLint 9**, **`auditor_et_diff_sast.py`** | **SonarQube:** **Security Rating E** (4 issues: **Blocker** `db.js:6` clave PostgreSQL, Medium `app.js:23` CORS y `contracts.js:14` multer, Low `app.js:21` versión Express; 65 Reliability C; **0,0 % cobertura**; 16,3 % duplicación). **ESLint 9 (`exit code 1`):** 12 problemas de **calidad de código** (9 errores `no-unused-vars`, 3 warnings en 8 archivos; no de seguridad directa). **Auditor Diff/SAST:** **78 hallazgos** (26 C, 4 G, 48 M). |
 | **Pentesting (Caja Gris)** | Simula ataques controlados sobre la API para validar si los controles reales resisten. | **Pytest (`test_et_funcional_y_seguridad.py`, `test_et_cobertura_ampliada.py`)**, **`curl`**, **Swagger UI** | Demostró que **`DELETE /contratos/4` sin token elimina la fila en PostgreSQL** (`GET` posterior `404`), que `editor` crea clientes (`201`), que `logout` no existe (`404`) y que `public-contracts` expone `?password=1234` en la URL. |
 | **DAST (Caja Gris/Negra)** | Escanea la aplicación desplegada analizando cabeceras HTTP, CORS y configuración en tiempo de ejecución. | **OWASP ZAP 2.17.1** (Docker) + inspección HTTP | **ZAP API `:4451`:** 1 High (*Vulnerable JS Library* en `swagger-ui-bundle.js`), 3 Medium (`CORS *`, `CSP`), 6 Low (`X-Powered-By`, `nosniff`, `Permissions-Policy`). **ZAP Front `:3351`:** 3 Medium (`CSP`, `Anti-clickjacking`, `SRI`), 7 Low (`Server` version, `nosniff`). |
 
@@ -173,7 +173,8 @@ A partir del documento oficial **Especificación de Requerimientos de Software (
 | 2 | Reajuste del plan de pruebas y adaptación de scripts a puertos `:3351` / `:4451` | 03-12-2026 | 04-12-2026 | Luis Tasso / Miguel Arredondo | `Suite_Pruebas_ET/` (**5 scripts** automatizados) |
 | 3 | Levantamiento de `CodigoFuenteETA` en Docker y smoke test de servicios | 04-12-2026 | 05-12-2026 | Nicolás Iturrieta | Contenedores activos + capturas `:3351` / `:4451` |
 | 4 | Ejecución automatizada funcional, regresión, seguridad, cobertura ampliada, E2E POM y estrés (750 muestras) | 05-12-2026 | 05-12-2026 | Equipo completo | Reportes HTML, `jmeter_resultados_et.csv`, `evidencia_et_raw_http.txt`, `evidencia_et_ampliada_raw.txt` |
-| 5 | Consolidación de hallazgos, Plan de Mantenimiento, informe final y presentación | 05-12-2026 | 13-12-2026 | Equipo completo | `ET_002V_GRUPO_2.pdf`, `Presentacion_ET_002V_GRUPO_2.pptx` y Guion de Defensa |
+| 5 | Auditoría complementaria de herramientas SAST, SCA, DAST y usabilidad (`SonarQube 26.12`, `OWASP ZAP 2.17.1`, `ESLint 9`, `npm audit` y `Google Lighthouse`) | 13-12-2026 | 13-12-2026 | Equipo completo | 6 capturas en `Entrega_AVA/Evidencias_Herramientas/` |
+| 6 | Consolidación de hallazgos, Plan de Mantenimiento, informe final y presentación | 05-12-2026 | 13-12-2026 | Equipo completo | `ET_002V_GRUPO_2.pdf`, `Presentacion_ET_002V_GRUPO_2.pptx` y Guion de Defensa |
 
 ---
 
@@ -348,7 +349,9 @@ La matriz recorre la totalidad de los **42 requisitos oficiales del ERS v2.0** (
 
 ### 6.1. Verificación del despliegue y auditoría estática/SCA (Diff SAST, SonarQube, ESLint 9 y `npm audit`)
 
-Se comprobó el despliegue real de `CodigoFuenteETA` en Docker Compose sobre los puertos `:3351` (Frontend React) y `:4451/docs` (API Express + Swagger), seguido de la auditoría diferencial y estática del código fuente mediante tres herramientas complementarias: **`auditor_et_diff_sast.py`** (**78 hallazgos**: 26 Críticos, 4 Graves y 48 Moderados), **SonarQube Community 26.12** (**Security Rating E** con 4 vulnerabilidades —1 *Blocker* en `db.js:6`—, Reliability C con 65 issues, 0,0 % cobertura unitaria y 16,3 % duplicación en 10.244 líneas), **ESLint 9** (**12 problemas**: 9 errores y 3 advertencias en 8 archivos del Frontend) y **SCA (`npm audit`)** (**10 vulnerabilidades en Backend** y **25 en Frontend**):
+Se comprobó el despliegue real de `CodigoFuenteETA` en Docker Compose sobre los puertos `:3351` (Frontend React) y `:4451/docs` (API Express + Swagger), seguido de la auditoría diferencial y estática del código fuente (`05-12-2026` y `13-12-2026`) mediante herramientas complementarias: **`auditor_et_diff_sast.py`** (**78 hallazgos**: 26 Críticos, 4 Graves y 48 Moderados), **SonarQube Community 26.12** (**Security Rating E** con 4 vulnerabilidades —1 *Blocker* en `db.js:6`—, Reliability C con 65 issues, 0,0 % cobertura unitaria y 16,3 % duplicación en 10.244 líneas), **ESLint 9** (**`exit code 1`**, 12 problemas de **calidad de código** —9 errores `no-unused-vars` y 3 advertencias en 8 archivos del Frontend, sin corresponder a vulnerabilidades de seguridad directa—) y **SCA (`npm audit`)** (**`exit code 1`**, **10 vulnerabilidades en Backend** y **25 en Frontend**).
+
+**Complementariedad y defensa en profundidad (78 hallazgos vs. 4 issues de seguridad en SonarQube):** el auditor diferencial propio (`auditor_et_diff_sast.py`) aplica reglas específicas del dominio Atlas e incluye deuda técnica y mantenibilidad (**78 hallazgos**), mientras **SonarQube** solo contabiliza vulnerabilidades reconocibles por patrones estáticos genéricos (**4 issues de seguridad**, además de 65 de confiabilidad y 20 de mantenibilidad) y **no detecta** fallas de lógica de autorización/autenticación como el `DELETE /contratos/:id` sin JWT (`ET-08`) ni las contraseñas almacenadas en texto plano (`ET-BUG-02` y `ET-BUG-03`), las cuales solo fueron comprobadas mediante el **pentesting funcional con Pytest**. Esto confirma por qué una estrategia robusta requiere **defensa en profundidad** combinando SAST, SCA, DAST y Pentesting:
 
 ![Evidencia 1: Despliegue real del Frontend Atlas (CodigoFuenteETA) en http://localhost:3351/login](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/05_despliegue_frontend_3351.png)
 
@@ -356,11 +359,11 @@ Se comprobó el despliegue real de `CodigoFuenteETA` en Docker Compose sobre los
 
 ![Evidencia 3: Reporte de Auditoría Diferencial y SAST sobre CodigoFuenteETA (78 hallazgos detectados)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/04_reporte_diff_sast.png)
 
-![Evidencia 4: Dashboard real de SonarQube Community 26.12 sobre CodigoFuenteETA (Security Rating E, 4 issues de seguridad, Reliability C, 0,0 % cobertura y 16,3 % duplicación)](Evidencias_Herramientas/05_sonarqube_dashboard_v2.png)
+![Evidencia 4: Dashboard real de SonarQube Community 26.12 sobre CodigoFuenteETA (13-12-2026 — Security Rating E, 4 issues de seguridad, Reliability C, 0,0 % cobertura y 16,3 % duplicación). Nota: el Quality Gate por defecto ("Sonar way") muestra Passed porque evalúa únicamente código nuevo, mientras en un análisis inicial toda la base se clasifica como código existente (Overall Code)](Evidencias_Herramientas/05_sonarqube_dashboard_v2.png)
 
 ![Evidencia 5: Detalle de los 4 Security Issues en SonarQube sobre CodigoFuenteETA (Blocker secrets:S6698 en db.js:6, CORS en app.js:23, límite multer en contracts.js:14 y Express version en app.js:21)](Evidencias_Herramientas/06_sonarqube_issues_seguridad_v2.png)
 
-![Evidencia 6: Auditoría real SCA (npm audit: 10 vulnerabilidades Backend y 25 Frontend) y SAST Linter (ESLint 9: 9 errores y 3 advertencias en 40 archivos de CodigoFuenteETA/FRONTEND)](Evidencias_Herramientas/04_eslint_y_npm_audit_v2.png)
+![Evidencia 6: Auditoría real SCA (npm audit exit code 1: 10 vulnerabilidades Backend y 25 Frontend) y SAST Linter de calidad (ESLint 9 exit code 1: 9 errores no-unused-vars y 3 advertencias de calidad en 40 archivos de CodigoFuenteETA/FRONTEND — 13-12-2026)](Evidencias_Herramientas/04_eslint_y_npm_audit_v2.png)
 
 ### 6.2. Resultados de pruebas funcionales, regresión, seguridad (Pentest/DAST ZAP), cobertura ampliada y Lighthouse
 
@@ -372,9 +375,9 @@ La ejecución de `test_et_funcional_y_seguridad.py` completó los primeros 15 es
 
 Como complemento DAST de caja negra sobre los contenedores desplegados de `CodigoFuenteETA`, se ejecutó **OWASP ZAP 2.17.1** contra el Backend API (`:4451`) y el Frontend (`:3351`), confirmando **1 alerta High** (*Vulnerable JS Library* en `swagger-ui-bundle.js`), **6 alertas Medium** combinadas (`Cross-Domain Misconfiguration / CORS *`, ausencia de `CSP`, `Missing Anti-clickjacking Header` y falta de `SRI`) y **13 alertas Low** (`X-Powered-By`, `Server` version, `X-Content-Type-Options` y `Permissions-Policy`):
 
-![Evidencia 9: Reporte oficial OWASP ZAP 2.17.1 sobre Backend API de CodigoFuenteETA (:4451 — 1 High, 3 Medium, 6 Low)](Evidencias_Herramientas/01_owasp_zap_api_v2.png)
+![Evidencia 9: Reporte oficial OWASP ZAP 2.17.1 sobre Backend API de CodigoFuenteETA (:4451 — 1 High, 3 Medium, 6 Low — 13-12-2026)](Evidencias_Herramientas/01_owasp_zap_api_v2.png)
 
-![Evidencia 10: Reporte oficial OWASP ZAP 2.17.1 sobre Frontend de CodigoFuenteETA (:3351 — 3 Medium, 7 Low)](Evidencias_Herramientas/02_owasp_zap_frontend_v2.png)
+![Evidencia 10: Reporte oficial OWASP ZAP 2.17.1 sobre Frontend de CodigoFuenteETA (:3351 — 3 Medium, 7 Low — 13-12-2026)](Evidencias_Herramientas/02_owasp_zap_frontend_v2.png)
 
 Adicionalmente, la suite de cobertura ampliada (`test_et_cobertura_ampliada.py`) ejecutó los 7 casos complementarios (`ET-16` a `ET-22`) en **8,21 segundos**, elevando la cobertura plena del ERS v2.0 a **36/42 requisitos (85,7 %)** —y **38/42 (90,5 %)** al sumar los 2 requisitos de cobertura parcial (`NFR-USAB-1` y `NFR-USAB-3`)— y detectando **2 defectos adicionales en Atlas** (`ET-16` ausencia de revocación post-logout y `ET-19` fuga de error SQL `500` ante correo duplicado), mientras confirmó el cumplimiento de registro/roles, carga móvil (`390,1 ms`), responsividad y soporte en Microsoft Edge. La auditoría oficial con **Google Lighthouse** sobre `:3351/login` respaldó cuantitativamente el desempeño y accesibilidad base (**Performance 93**, **Accessibility 96**, **Best Practices 100**, **SEO 83**, FCP/LCP `1,4 s` y CLS `0`):
 
@@ -384,7 +387,7 @@ Adicionalmente, la suite de cobertura ampliada (`test_et_cobertura_ampliada.py`)
 
 ![Evidencia 13: Validación de carga y diseño responsivo en viewport móvil (375×812 — ET-20 y ET-21)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/15_vista_movil_375x812_atlas.png)
 
-![Evidencia 14: Auditoría oficial Google Lighthouse móvil sobre CodigoFuenteETA (:3351/login — Performance 93, Accessibility 96, Best Practices 100, SEO 83)](Evidencias_Herramientas/03_lighthouse_atlas_v2.png)
+![Evidencia 14: Auditoría oficial Google Lighthouse móvil sobre CodigoFuenteETA (:3351/login — Performance 93, Accessibility 96, Best Practices 100, SEO 83 — 13-12-2026)](Evidencias_Herramientas/03_lighthouse_atlas_v2.png)
 
 ### 6.3. Comparativa de rendimiento y pruebas de carga, estrés y pico (750 muestras)
 
@@ -404,9 +407,9 @@ La suite refactorizada con **Page Object Model (`LoginPage` y `AtlasAppPage`)** 
 
 ![Evidencia 16: Ejecución en vivo de Selenium WebDriver + POM contra http://localhost:3351 (3 passed en 12,58 s)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/03_selenium_pom_et_consola.png)
 
-**Evidencia real de ejecución de CI/CD en GitHub Actions (`.github/workflows/ci-devsecops-atlas.yml`):** se completó la ejecución del pipeline en el repositorio oficial (originado en `unidad-3-automatizacion-pentesting` e integrado también en la rama de entrega `entrega-ava-examen-transversal-v2`). En el **Run #1** (`17 s`, *Success*, mostrado en la captura inferior) validó `Gitleaks` y `Build & SCA`; posteriormente, en el **Run #2** (`30 s`, commit `72d8f5f` en GitHub Actions) se integraron los 4 jobs completos, generando **2 Artifacts descargables** (`gitleaks-results.sarif` de 6,76 KB y `reporte-sast-atlas` de 19,5 KB) y **bloqueando automáticamente el Job 4 (Deploy Staging)** mediante *Fail Fast* al detectar vulnerabilidades en `npm audit` (`exit code 1`) y errores de `ESLint 9` (`exit code 2`):
+**Evidencia real de ejecución de CI/CD en GitHub Actions (`.github/workflows/ci-devsecops-atlas.yml`):** se completó la ejecución del pipeline en el repositorio oficial (originado en `unidad-3-automatizacion-pentesting` e integrado también en la rama de entrega `entrega-ava-examen-transversal-v2`). En el **Run #1** (`17 s`, *Success*, commit `31cfe14`, mostrado en la captura inferior), el workflow inicial solo incluía `Gitleaks` y `npm ci` en `BACKEND` (sin haber agregado todavía el comando `npm audit --audit-level=high`), razón por la cual finalizó en verde; posteriormente, en el **Run #2** (`30 s`, commit `72d8f5f` en GitHub Actions) se incorporaron `npm audit --audit-level=high` (Backend y Frontend) y los 4 jobs completos, generando **2 Artifacts descargables** (`gitleaks-results.sarif` de 6,76 KB y `reporte-sast-atlas` de 19,5 KB) y **bloqueando automáticamente el Job 4 (Deploy Staging)** mediante *Fail Fast* al fallar `npm audit` (`exit code 1`, confirmado luego en ejecución local el `13-12-2026` con 10 CVE en Backend y 25 en Frontend) y `ESLint 9` (`exit code 1` en `CodigoFuenteETA/FRONTEND` con 9 errores de calidad `no-unused-vars` y 3 advertencias):
 
-![Evidencia 17: Ejecución real en GitHub Actions — Run #1 (17 s, Success en Jobs 1 y 2: Gitleaks y Build & SCA); Run #2 (30 s, commit 72d8f5f) amplió a 4 jobs con bloqueo Fail Fast](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/07_evidencia_github_actions_cicd.png)
+![Evidencia 17: Ejecución real en GitHub Actions — Run #1 (17 s, commit 31cfe14: Success en Jobs 1 y 2 antes de añadir npm audit); Run #2 (30 s, commit 72d8f5f) incorporó npm audit --audit-level=high y los 4 jobs con bloqueo Fail Fast](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/07_evidencia_github_actions_cicd.png)
 
 **Estimación desglosada de eficiencia (Manual vs. Automatizado):** para respaldar cuantitativamente la ganancia de tiempo y recursos con cifras verificables, se desglosa cada actividad de un ciclo completo de aseguramiento:
 

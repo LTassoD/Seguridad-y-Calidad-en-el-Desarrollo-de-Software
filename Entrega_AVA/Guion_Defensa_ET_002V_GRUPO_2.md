@@ -224,3 +224,97 @@
 - [ ] Ensayar una corrida completa con cronómetro para no superar los **10:00 minutos** (máximo 1 min por lámina).
 - [ ] Repasar los 5 números clave que todos deben saber de memoria: **36/42 (85,7 %) cobertura plena**, **29 casos (20 OK / 9 fallidos)**, **78 hallazgos SAST**, **5 Críticos / 4 Graves / 1 Moderado**, **`4.011 → 11,7 ms` (-99,7 %) y 750 muestras con 0 % error (RTO `7,0 ms`)**, y **-93,3 % de ahorro (180 → 12 min)**.
 - [ ] Tener claro el marco legal vigente: **Ley 19.628** (hoy vigente) + **Ley 21.719** postergada al **15-10-2027** por la **Ley 21.855**.
+
+<div style="page-break-before: always"></div>
+
+## 5. Glosario de Términos Técnicos y Normativos
+
+> **Uso del glosario:** reúne los términos que aparecen en el guion, las láminas y el informe `ET_002V_GRUPO_2.pdf`. Cada definición incluye, cuando aplica, dónde se usa en Atlas v2.0, para responder con un ejemplo concreto en la ronda de preguntas.
+
+### 5.1. Términos técnicos de calidad, pruebas y seguridad
+
+| Término | Definición y uso en Atlas v2.0 |
+|---|---|
+| **Artifact (GitHub Actions)** | Archivo que un workflow guarda al terminar y que se puede descargar desde la ejecución. En el Run #2 se generaron dos: `gitleaks-results.sarif` y `reporte-sast-atlas`. |
+| **Auditoría diferencial (diff)** | Comparación línea a línea entre dos versiones del código. Entre `CodigoFuenteA` y `CodigoFuenteETA` detectó 15 archivos nuevos y 34 modificados (`auditor_et_diff_sast.py`). |
+| **bcrypt** | Algoritmo de *hash* lento y con sal, diseñado para almacenar contraseñas. Lo exige NFR-SEG-2; Atlas v2.0 no lo usa (ET-BUG-02 y ET-BUG-03). |
+| **Borrado lógico vs. físico** | El lógico marca el registro como inactivo (`activo = false`, `deleted_at`) y conserva la trazabilidad. El físico lo elimina con `DELETE FROM`. RF-4.2 exige el lógico (ET-14, ET-BUG-10). |
+| **Caja blanca / gris / negra** | Enfoques según cuánto se conoce del sistema: blanca analiza el código fuente (SAST); gris ataca la aplicación conociendo rutas y lógica (Pentesting con Pytest); negra la observa solo desde afuera (DAST). |
+| **CI/CD** | Integración y entrega continuas: cada *push* o *pull request* ejecuta automáticamente compilación, análisis y pruebas. En Atlas: `.github/workflows/ci-devsecops-atlas.yml`. |
+| **Cobertura plena / parcial** | Plena: el requisito del ERS fue verificado completamente por al menos un caso. Parcial: solo una parte (NFR-USAB-1 y NFR-USAB-3). Atlas: 36/42 plena (85,7 %) y 38/42 sumando parciales (90,5 %). |
+| **Conforme / Con defectos** | Resultado de un requisito cubierto: conforme si cumple el ERS; con defectos si al menos un caso falló. De los 36 cubiertos: 17 conformes y 19 con defectos. |
+| **CORS** | *Cross-Origin Resource Sharing*: cabecera que define qué dominios pueden llamar a la API. `Access-Control-Allow-Origin: *` permite cualquiera (ET-13, ET-BUG-08). |
+| **CSP, X-Frame-Options, nosniff** | Cabeceras de seguridad HTTP que mitigan XSS, *clickjacking* y ejecución de archivos con tipo MIME falso. Se agregan con `helmet()`; Atlas no las envía. |
+| **CSRF** | *Cross-Site Request Forgery*: un sitio malicioso hace que el navegador de la víctima envíe peticiones autenticadas sin que lo sepa. Cubierto por NFR-SEG-5. |
+| **CVE** | *Common Vulnerabilities and Exposures*: identificador público de una vulnerabilidad conocida. `npm audit` busca CVE en las dependencias. |
+| **Códigos HTTP clave** | 200 OK · 201 creado · 400 datos inválidos · 401 no autenticado · 404 no encontrado · 409 conflicto (duplicado) · 429 demasiadas peticiones · 500 error interno del servidor. |
+| **DAST** | *Dynamic Application Security Testing*: análisis de la aplicación en ejecución (cabeceras, CORS, respuestas). Herramientas: OWASP ZAP e inspección HTTP (ET-13). |
+| **DevSecOps** | Integración de la seguridad en todo el ciclo de desarrollo y operación, automatizando controles dentro del pipeline CI/CD. |
+| **Docker / Docker Compose** | Contenedores que empaquetan cada servicio con sus dependencias. Compose levanta los tres servicios de Atlas: frontend `:3351`, API `:4451` y PostgreSQL `:15433`. |
+| **E2E (End-to-End)** | Prueba de un flujo completo desde el navegador, como lo haría un usuario. Atlas: E2E-01..03 con Selenium POM (login, clientes/contratos, logout). |
+| **ERS** | Especificación de Requerimientos de Software. La v2.0 de Atlas define 42 requisitos: 17 RF, 9 NFR-SEG, 3 NFR-PERF, 4 NFR-USAB, 2 NFR-DIS, 2 NFR-COMPAT y 5 RB. |
+| **ESLint** | Analizador estático de JavaScript (linter). Ejecutado localmente el 13-12-2026 sobre 40 archivos del Frontend: 12 problemas (9 errores y 3 advertencias, principalmente `no-unused-vars`), `exit code 1`. Aporta calidad de código más que hallazgos de seguridad. |
+| **Fail Fast** | Principio de detener el pipeline en cuanto falla un control crítico para no desplegar una versión insegura. |
+| **Gitleaks** | Herramienta que busca secretos (claves, contraseñas, tokens) en el repositorio y su historial. Detecta `JWT_SECRET` y la URI de PostgreSQL en `db.js`. |
+| **Hallazgo SAST vs. defecto (ET-BUG)** | Un hallazgo es una alerta del análisis estático (78: 26 C, 4 G, 48 M). Un defecto ET-BUG es un problema consolidado y confirmado con evidencia (10: 5 críticos, 4 graves y 1 moderado). Varios hallazgos pueden corresponder a un mismo defecto. |
+| **Hash** | Transformación irreversible de un dato. Las contraseñas deben guardarse como *hash* (bcrypt), nunca en texto plano. |
+| **helmet()** | Middleware de Express que agrega en una sola línea las cabeceras de seguridad HTTP (CSP, X-Frame-Options, nosniff, entre otras). |
+| **IDOR** | *Insecure Direct Object Reference*: acceder o modificar un recurso cambiando su ID sin que el servidor verifique permisos. Atlas: `DELETE /contratos/4` sin token (ET-08, ET-BUG-01). |
+| **JWT** | *JSON Web Token*: token firmado que identifica al usuario en cada petición. Se firma con `JWT_SECRET`; Atlas no lo revoca en el logout (ET-16). |
+| **Magic bytes** | Primeros bytes de un archivo que identifican su tipo real, sin depender de la extensión. Sirven para validar uploads (ET-BUG-04). |
+| **Middleware** | Función de Express que se ejecuta antes del controlador: por ejemplo `authenticateJWT`, `authorizeRole` o `validate.js` (Yup). |
+| **Modo auditoría no-bloqueante** | Diseño de las suites de Pytest: cada función ejecuta el escenario completo y registra el veredicto en el reporte sin abortar. Por eso la consola muestra `passed` aunque haya 9 casos con veredicto Falló (defectos reales de Atlas). |
+| **multer / fileFilter** | `multer` procesa la subida de archivos en Express; `fileFilter` es la función que decide qué tipos se aceptan. Atlas no la define, por eso acepta `.exe` y `.html`. |
+| **npm audit (SCA)** | Revisa las dependencias de `package.json` contra bases de CVE. Con `--audit-level=high` termina con `exit code 1` si hay vulnerabilidades altas o críticas. En v2.0: 10 en Backend (1 crítica en `proxy-addr`, 7 altas, 2 moderadas) y 25 en Frontend (1 crítica en `cross-spawn`, 17 altas, 6 moderadas, 1 baja). |
+| **OWASP ZAP** | Escáner DAST de código abierto que explora y ataca la aplicación en ejecución. ZAP 2.17.1 sobre la API (:4451): 1 alta (librería JS vulnerable en `swagger-ui-bundle.js`), 3 medias (CORS *, CSP) y 6 bajas. Sobre el Frontend (:3351): 3 medias (CSP, anti-clickjacking, SRI) y 7 bajas. |
+| **P95 / Throughput** | P95: latencia bajo la cual queda el 95 % de las peticiones. Throughput: peticiones atendidas por segundo (240–271 req/s en Atlas). |
+| **Pentesting** | Prueba de penetración: simulación controlada de ataques reales para comprobar si los controles resisten. |
+| **Pirámide de testing** | Modelo que recomienda muchas pruebas rápidas de bajo nivel (unitarias/API) y menos pruebas lentas de alto nivel (E2E). |
+| **POM (Page Object Model)** | Patrón que encapsula cada página web en una clase (`LoginPage`, `AtlasAppPage`) para que las pruebas Selenium sean legibles y mantenibles. |
+| **Pytest** | Framework de pruebas en Python usado en las suites ET, E2E y de estrés. |
+| **Quality Gate / Release Gate** | Compuerta automática con criterios mínimos que una versión debe cumplir para avanzar. El plan define 4 Release Gates: Security, Quality, Resilience y Compliance. |
+| **Quality Gate de SonarQube ("Passed")** | Compuerta de aprobación de SonarQube. El gate por defecto (*Sonar way*) evalúa solo el **código nuevo**; en un primer análisis todo el código se considera existente, por eso aparece **Passed** aunque la calificación de seguridad del código total sea E. |
+| **Rate limiting** | Límite de peticiones por cliente en un periodo. Mitiga fuerza bruta (RF-1.3) y abuso del módulo público (`express-rate-limit`). |
+| **RBAC** | *Role-Based Access Control*: permisos asignados según el rol (administrador, editor). Atlas no lo valida en el backend (ET-10, ET-BUG-06). |
+| **Regresión (prueba de)** | Re-ejecución de pruebas tras un cambio para confirmar que lo corregido sigue funcionando y que no se rompió nada existente (ET-04, ET-05, ET-15). |
+| **RF / NFR / RB** | Requisito funcional, requisito no funcional (seguridad, rendimiento, usabilidad, disponibilidad, compatibilidad) y regla de negocio del ERS. |
+| **RTO / RPO / MTTR** | RTO: tiempo máximo aceptable para recuperar el servicio (Atlas: 7,0 ms tras el pico; objetivo < 30 s). RPO: pérdida de datos máxima tolerable (objetivo 0). MTTR: tiempo medio para reparar un incidente. |
+| **Run #1 vs. Run #2 (GitHub Actions)** | En el Run #1 (`17 s`, *Success*, commit `31cfe14`), el workflow solo incluía `Gitleaks` y `npm ci` en `BACKEND` (aún no agregaba `npm audit --audit-level=high`). En el Run #2 (`30 s`, commit `72d8f5f`) se incorporó `npm audit --audit-level=high` y los 4 jobs completos, generando 2 *Artifacts* y bloqueando el deploy por *Fail Fast* (`exit code 1`). |
+| **SAST** | *Static Application Security Testing*: análisis del código fuente sin ejecutarlo (SonarQube, ESLint, `auditor_et_diff_sast.py`). |
+| **SAST propio vs. SonarQube (78 vs. 4)** | El auditor propio aplica reglas específicas de Atlas e incluye calidad y mantenibilidad (78 hallazgos). SonarQube solo cuenta vulnerabilidades que reconoce por patrón (4) y **no detecta** fallas de lógica como el DELETE sin JWT o las contraseñas en texto plano, que encontró el pentest. Por eso se combinan herramientas: defensa en profundidad. |
+| **SCA** | *Software Composition Analysis*: análisis de vulnerabilidades en librerías de terceros (`npm audit`). |
+| **Security Rating (A–E)** | Calificación de SonarQube según la vulnerabilidad más severa abierta. E significa al menos una de severidad Blocker (en Atlas, la contraseña de PostgreSQL en `db.js:6`). |
+| **Selenium WebDriver** | Herramienta que controla un navegador real de forma automatizada para ejecutar pruebas E2E. |
+| **Severidad: Crítico / Grave / Moderado** | Clasificación del impacto de un defecto. Crítico: bloquea la salida a producción (pérdida o exposición de datos). Grave: riesgo alto que debe cerrarse antes de producción. Moderado: incumplimiento sin exposición directa. |
+| **Shift-Left** | Mover los controles de calidad y seguridad lo más temprano posible en el ciclo (en el *commit* o el *build*), donde corregir cuesta menos. |
+| **Smoke test** | Verificación rápida de que los servicios levantaron y responden antes de ejecutar las pruebas completas (ET-01). |
+| **SonarQube** | Plataforma de análisis estático con métricas de seguridad, confiabilidad, mantenibilidad, cobertura y duplicación. SonarQube Community 26.12 sobre v2.0: 10.244 líneas, Security E (4 issues, 1 Blocker en `db.js:6`), Reliability C (65), Maintainability A (20), cobertura 0,0 % y duplicación 16,3 %. |
+| **Sprint 0** | Iteración correctiva previa a producción propuesta para cerrar los 5 defectos críticos y los 4 graves (prioridades P0 y P1). |
+| **SQL Injection (SQLi)** | Inyección de SQL a través de entradas del usuario. Atlas resistió (ET-12) gracias a consultas parametrizadas (`$1`). |
+| **SRI (Subresource Integrity)** | Atributo `integrity` que permite al navegador verificar que un script o estilo externo no fue alterado. ZAP lo reportó ausente en el Frontend. |
+| **Swagger / OpenAPI** | Especificación y documentación interactiva de la API, publicada en `/docs`. |
+| **TLS / HTTPS** | Cifrado de las comunicaciones en tránsito. Obligatorio por NFR-SEG-1; Atlas corre solo sobre HTTP. |
+| **Transacción (BEGIN / COMMIT)** | Agrupa varias operaciones de base de datos para que se apliquen todas o ninguna. Su ausencia permitió borrar el contrato aunque fallara el registro de auditoría (ET-BUG-09). |
+| **Trazabilidad (matriz de)** | Tabla que vincula cada requisito del ERS con sus casos de prueba y su resultado, desde el requisito hasta el dictamen. |
+| **Viewport** | Área visible del navegador. ET-20/21 apuntaron a 375×812 (móvil) y 768×1024 (tablet); Chrome en Windows limitó el ancho efectivo a 512 px. |
+| **Vulnerable JS Library** | Alerta de ZAP que indica una librería JavaScript con vulnerabilidades conocidas; en Atlas, `swagger-ui-bundle.js` servido en `/docs`. |
+| **WCAG 2.1 AA / Lighthouse** | WCAG: pautas internacionales de accesibilidad web (nivel AA). Lighthouse: auditoría de Chrome; sobre `:3351/login` en móvil dio Performance 93, Accessibility 96, Best Practices 100 y SEO 83 (FCP y LCP 1,4 s, CLS 0). |
+| **XSS** | *Cross-Site Scripting*: inyección de JavaScript que se ejecuta en el navegador de otro usuario, por ejemplo con el `.html` subido en ET-09. |
+| **Yup** | Librería de validación de esquemas usada en backend (`middleware/validate.js`) y frontend. Responde HTTP 400 con el detalle de cada campo inválido (ET-03). |
+
+### 5.2. Normas, estándares y marco legal
+
+| Término | Definición y relación con el proyecto |
+|---|---|
+| **Deber de cuidado (Ley 19.628)** | Obligación vigente del responsable de un registro de datos personales de cuidarlos con diligencia y responder por los daños. Es el fundamento legal actual del dictamen. |
+| **Derechos ARCO** | Acceso, Rectificación, Cancelación (supresión) y Oposición sobre los datos personales propios. La Ley 21.719 los fortalece y agrega portabilidad y bloqueo. |
+| **ISO/IEC 14764** | Norma de mantenimiento de software. Define cuatro tipos: correctivo (corregir defectos), preventivo (evitar fallas futuras), adaptativo (ajustarse a cambios del entorno, incluidas las leyes) y perfectivo (mejorar desempeño y mantenibilidad). |
+| **ISO/IEC 25010 (SQuaRE)** | Modelo de calidad del producto de software: adecuación funcional, eficiencia de desempeño, compatibilidad, usabilidad, confiabilidad, seguridad, mantenibilidad y portabilidad. |
+| **ISO/IEC 27001:2022** | Norma de sistemas de gestión de seguridad de la información. Controles del Anexo A citados: **A.5.31** requisitos legales y contractuales · **A.8.3** restricción de acceso a la información · **A.8.15** registro de eventos (logging) · **A.8.24** uso de criptografía · **A.8.25** ciclo de vida de desarrollo seguro. |
+| **ISO/IEC/IEEE 29119** | Familia de normas internacionales de pruebas de software: procesos, documentación (plan, casos, informes) y técnicas de prueba. |
+| **ISTQB** | *International Software Testing Qualifications Board*: organismo que estandariza la terminología y las buenas prácticas de pruebas (por ejemplo, el enfoque basado en riesgo). |
+| **Ley N.º 19.628** | Ley chilena sobre protección de la vida privada, vigente hoy. Regula el tratamiento de datos personales y establece el deber de cuidado. |
+| **Ley N.º 21.719** | Reforma integral de la protección de datos personales en Chile. Crea la Agencia de Protección de Datos Personales, fortalece los derechos de los titulares, exige medidas de seguridad proporcionales al riesgo y notificación de brechas, y establece un régimen de sanciones. |
+| **Ley N.º 21.855** | Publicada en el Diario Oficial el 23-11-2026. Posterga la entrada en vigencia de la Ley 21.719 hasta el 15-10-2027 y amplía el consejo directivo de la Agencia. |
+| **OWASP Top 10 (2021)** | Ranking de los riesgos de seguridad web más críticos. Citados: **A01** control de acceso roto · **A02** fallas criptográficas · **A03** inyección · **A05** configuración de seguridad incorrecta · **A06** componentes vulnerables · **A07** fallas de identificación y autenticación · **A08** fallas de integridad de software y datos. |
+| **Privacy & Security by Design** | Principio de incorporar la privacidad y la seguridad desde el diseño del sistema, no como un agregado final. |
