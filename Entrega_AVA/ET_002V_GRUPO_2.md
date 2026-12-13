@@ -40,8 +40,8 @@
    5.1. Resumen consolidado de ejecución (`05-12-2026`)
    5.2. Detalle de ejecución de casos funcionales, de seguridad, cobertura ampliada, E2E y estrés
 6. Resultados, evidencias y capturas de pruebas efectuadas
-   6.1. Verificación del despliegue y auditoría diferencial de código (SAST)
-   6.2. Resultados de pruebas funcionales, de regresión, seguridad y cobertura ampliada
+   6.1. Verificación del despliegue y auditoría estática/SCA (Diff SAST, SonarQube, ESLint 9 y `npm audit`)
+   6.2. Resultados de pruebas funcionales, regresión, seguridad (Pentest/DAST ZAP), cobertura ampliada y Lighthouse
    6.3. Comparativa de rendimiento y pruebas de carga, estrés y pico (750 muestras)
    6.4. Evidencia de automatización E2E, CI/CD en GitHub Actions y estimación desglosada de eficiencia
    6.5. Clasificación de incidentes y criticidad
@@ -143,17 +143,17 @@ A partir del documento oficial **Especificación de Requerimientos de Software (
 | **De Seguridad (SAST, SCA, Pentest, DAST)** | Identificar vulnerabilidades de código, dependencias, configuración y lógica de negocio que comprometan datos personales. | Auditoría diferencial SAST (78 hallazgos), pruebas de IDOR/borrado sin token, RBAC `editor`, contraseñas en query string, upload `.exe`/`.html`, revocación post-logout, SQLi y cabeceras HTTP. |
 | **No Funcionales de Rendimiento y Estrés** | Comprobar cumplimiento de latencia (`< 300 ms`), carga móvil (`< 2 s`), comportamiento bajo concurrencia (`200 usuarios`) y tiempo de recuperación (**RTO**). | 5 mediciones CRUD (`ET-15`), carga inicial móvil (`ET-20`) + 4 escenarios de carga/estrés/pico totalizando **750 muestras** (`test_et_estres_comparativo.py`). |
 | **Funcionales Automatizadas E2E** | Asegurar flujos críticos desde el navegador real optimizando tiempo y mantenibilidad. | Suite Selenium WebDriver + Pytest con patrón **Page Object Model (POM)** (`test_et_pom.py` en `:3351`). |
-| **No Funcionales de Usabilidad y Compatibilidad** | Evaluar accesibilidad para adultos mayores, validaciones en campos, responsividad móvil/tablet y soporte multi-navegador. | Verificación de validaciones Yup en formularios, vista móvil `375×812` y tablet `768×1024` (`ET-21`), ejecución en **Chrome** y **Microsoft Edge** (`ET-22`) y revisión previa WCAG/Lighthouse. |
+| **No Funcionales de Usabilidad y Compatibilidad** | Evaluar accesibilidad para adultos mayores, validaciones en campos, responsividad móvil/tablet y soporte multi-navegador. | Verificación de validaciones Yup en formularios, vista móvil `375×812` y tablet `768×1024` (`ET-21`), ejecución en **Chrome** y **Microsoft Edge** (`ET-22`) y auditoría oficial **Google Lighthouse** (`Perf 93`, `Acc 96`, `BP 100`). |
 
 ### 3.3. Enfoques y herramientas de pruebas de seguridad aplicados a Atlas
 
 | Enfoque de Seguridad | Función en la Detección de Vulnerabilidades | Herramientas Utilizadas | Ejemplo Real Detectado en `CodigoFuenteETA` |
 |---|---|---|---|
 | **Validación de Secretos (Shift-Left)** | Detecta credenciales y claves expuestas en el repositorio antes del merge. | **Gitleaks v2** (GitHub Actions) | Detecta exposición de `JWT_SECRET` con respaldo `"inseguro"` y URI de PostgreSQL en `db.js`. |
-| **SCA (Composición de Software)** | Identifica vulnerabilidades públicas (CVE) en dependencias de terceros (`package.json`). | **`npm audit --audit-level=high`** | Bloqueó el Job 2 en GitHub Actions (`exit code 1`) al hallar vulnerabilidades en paquetes Node/React. |
-| **SAST (Caja Blanca)** | Analiza el código fuente sin ejecutarlo para hallar fallas de seguridad, *hotspots* y deuda técnica. | **SonarQube 10.6**, **ESLint 9**, **`auditor_et_diff_sast.py`** | Detectó **78 hallazgos** (26 Críticos, 4 Graves, 48 Moderados) en `CodigoFuenteETA`: `auth.js:20` sin `bcrypt`, `contracts.js:14` sin `fileFilter`, `DELETE` previo a validar token y fuga de `err.message`. |
-| **Pentesting (Caja Gris)** | Simula ataques controlados sobre la API para validar si los controles reales resisten. | **Pytest (`test_et_funcional_y_seguridad.py`, `test_et_cobertura_ampliada.py`)**, **`curl`**, **Postman** | Demostró que **`DELETE /contratos/4` sin token elimina la fila en PostgreSQL** (`GET` posterior `404`), que `editor` crea clientes (`201`), que `logout` no existe (`404`) y que `public-contracts` expone `?password=1234` en la URL. |
-| **DAST (Caja Gris/Negra)** | Escanea la aplicación desplegada analizando cabeceras HTTP, CORS y configuración en tiempo de ejecución. | **OWASP ZAP** + inspección HTTP automatizada | Confirmó `Access-Control-Allow-Origin: *`, ausencia de `X-Frame-Options`, `nosniff`, `CSP`, `X-Powered-By: Express` y falta de TLS. |
+| **SCA (Composición de Software)** | Identifica vulnerabilidades públicas (CVE) en dependencias de terceros (`package.json`). | **`npm audit`** (local + GitHub Actions) | Halló **10 vulnerabilidades en Backend** (1 Critical `proxy-addr`, 7 High, 2 Moderate) y **25 en Frontend** (1 Critical `cross-spawn`, 17 High `axios`/`lodash`, 6 Moderate, 1 Low); bloqueó Job 2 en CI/CD (`exit code 1`). |
+| **SAST (Caja Blanca)** | Analiza el código fuente sin ejecutarlo para hallar fallas de seguridad, *hotspots* y deuda técnica. | **SonarQube Community 26.12**, **ESLint 9**, **`auditor_et_diff_sast.py`** | **SonarQube:** **Security Rating E** (4 issues: **Blocker** `db.js:6` clave PostgreSQL, Medium `app.js:23` CORS y `contracts.js:14` multer, Low `app.js:21` versión Express; 65 Reliability C; **0,0 % cobertura**; 16,3 % duplicación). **ESLint 9:** 12 problemas (9 errores, 3 warnings en 8 archivos). **Auditor Diff/SAST:** **78 hallazgos** (26 C, 4 G, 48 M). |
+| **Pentesting (Caja Gris)** | Simula ataques controlados sobre la API para validar si los controles reales resisten. | **Pytest (`test_et_funcional_y_seguridad.py`, `test_et_cobertura_ampliada.py`)**, **`curl`**, **Swagger UI** | Demostró que **`DELETE /contratos/4` sin token elimina la fila en PostgreSQL** (`GET` posterior `404`), que `editor` crea clientes (`201`), que `logout` no existe (`404`) y que `public-contracts` expone `?password=1234` en la URL. |
+| **DAST (Caja Gris/Negra)** | Escanea la aplicación desplegada analizando cabeceras HTTP, CORS y configuración en tiempo de ejecución. | **OWASP ZAP 2.17.1** (Docker) + inspección HTTP | **ZAP API `:4451`:** 1 High (*Vulnerable JS Library* en `swagger-ui-bundle.js`), 3 Medium (`CORS *`, `CSP`), 6 Low (`X-Powered-By`, `nosniff`, `Permissions-Policy`). **ZAP Front `:3351`:** 3 Medium (`CSP`, `Anti-clickjacking`, `SRI`), 7 Low (`Server` version, `nosniff`). |
 
 ### 3.4. Criterios de aceptación y certificación
 
@@ -165,7 +165,7 @@ A partir del documento oficial **Especificación de Requerimientos de Software (
 ### 3.5. Recursos humanos, técnicos, entorno y cronograma de ejecución
 
 - **Recursos humanos:** Luis Mario Tasso Delgado (Auditoría SAST/Diff, Seguridad API y Pipeline CI/CD), Miguel Andrés Arredondo Vargas (Pruebas Funcionales, Validaciones, Registro/Roles y Automatización Selenium POM) y Nicolás Alejandro Iturrieta Villalobos (Despliegue Docker, Pruebas de Carga/Estrés, Responsividad/Compatibilidad y Evidencias).
-- **Recursos técnicos y entorno:** Docker Desktop + Docker Compose (`atlas-frontend-et:3351`, `atlas-backend-et:4451`, `atlas-postgres-et:15433`), Python 3.13.7 + Pytest 9.2.0 + Selenium WebDriver, Google Chrome, Microsoft Edge, Node.js 20, SonarQube 10.6, ESLint 9, Gitleaks y GitHub Actions. Todas las pruebas se ejecutaron en laboratorio local aislado con datos sintéticos.
+- **Recursos técnicos y entorno:** Docker Desktop + Docker Compose (`atlas-frontend-et:3351`, `atlas-backend-et:4451`, `atlas-postgres-et:15433`), Python 3.13.7 + Pytest 9.2.0 + Selenium WebDriver, Google Chrome, Microsoft Edge, Node.js 24, **SonarQube Community 26.12**, **OWASP ZAP 2.17.1**, **Google Lighthouse**, **ESLint 9**, **`npm audit`**, Gitleaks y GitHub Actions. Todas las pruebas se ejecutaron en laboratorio local aislado con datos sintéticos.
 
 | N.º | Actividad de la Nueva Iteración | Inicio | Fin | Responsable | Entregable |
 |---|---|---|---|---|---|
@@ -280,7 +280,7 @@ La matriz recorre la totalidad de los **42 requisitos oficiales del ERS v2.0** (
 | 27 | `NFR-PERF-1` | Respuesta CRUD simple < 300 ms | `ET-15` (`11,7 ms`), `EST-01` | Cubierto | Conforme |
 | 28 | `NFR-PERF-2` | Carga de página principal < 2 s (móvil) | `ET-20` (`390,1 ms` en `375×812`) | Cubierto | Conforme |
 | 29 | `NFR-PERF-3` | Soporte de 200 usuarios concurrentes | `EST-02`, `EST-03`, `EST-04` | Cubierto | Conforme |
-| 30 | `NFR-USAB-1` | Tipografía legible, contraste y controles adultos mayores | Revisión previa Lighthouse | Parcial | Con defectos |
+| 30 | `NFR-USAB-1` | Tipografía legible, contraste y controles adultos mayores | Lighthouse v2.0 (`Acc 96`, `Perf 93`) + fuente `14px` | Parcial | Con defectos |
 | 31 | `NFR-USAB-2` | Flujos claros de registro y creación de empresas | — | No cubierto | Pendiente |
 | 32 | `NFR-USAB-3` | Ayuda contextual y mensajes de error amigables | `ET-03` (mensajes Yup) | Parcial | Conforme |
 | 33 | `NFR-USAB-4` | Validaciones directas en campos | `ET-03`, `FRONTEND/validations` | Cubierto | Conforme |
@@ -346,9 +346,9 @@ La matriz recorre la totalidad de los **42 requisitos oficiales del ERS v2.0** (
 
 ## 6. Resultados, evidencias y capturas de pruebas efectuadas
 
-### 6.1. Verificación del despliegue y auditoría diferencial de código (SAST)
+### 6.1. Verificación del despliegue y auditoría estática/SCA (Diff SAST, SonarQube, ESLint 9 y `npm audit`)
 
-Se comprobó el despliegue real de `CodigoFuenteETA` en Docker Compose sobre los puertos `:3351` (Frontend React) y `:4451/docs` (API Express + Swagger), seguido de la auditoría diferencial y estática del código fuente (**78 hallazgos detectados: 26 Críticos, 4 Graves y 48 Moderados**):
+Se comprobó el despliegue real de `CodigoFuenteETA` en Docker Compose sobre los puertos `:3351` (Frontend React) y `:4451/docs` (API Express + Swagger), seguido de la auditoría diferencial y estática del código fuente mediante tres herramientas complementarias: **`auditor_et_diff_sast.py`** (**78 hallazgos**: 26 Críticos, 4 Graves y 48 Moderados), **SonarQube Community 26.12** (**Security Rating E** con 4 vulnerabilidades —1 *Blocker* en `db.js:6`—, Reliability C con 65 issues, 0,0 % cobertura unitaria y 16,3 % duplicación en 10.244 líneas), **ESLint 9** (**12 problemas**: 9 errores y 3 advertencias en 8 archivos del Frontend) y **SCA (`npm audit`)** (**10 vulnerabilidades en Backend** y **25 en Frontend**):
 
 ![Evidencia 1: Despliegue real del Frontend Atlas (CodigoFuenteETA) en http://localhost:3351/login](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/05_despliegue_frontend_3351.png)
 
@@ -356,21 +356,35 @@ Se comprobó el despliegue real de `CodigoFuenteETA` en Docker Compose sobre los
 
 ![Evidencia 3: Reporte de Auditoría Diferencial y SAST sobre CodigoFuenteETA (78 hallazgos detectados)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/04_reporte_diff_sast.png)
 
-### 6.2. Resultados de pruebas funcionales, de regresión, seguridad y cobertura ampliada
+![Evidencia 4: Dashboard real de SonarQube Community 26.12 sobre CodigoFuenteETA (Security Rating E, 4 issues de seguridad, Reliability C, 0,0 % cobertura y 16,3 % duplicación)](Evidencias_Herramientas/05_sonarqube_dashboard_v2.png)
+
+![Evidencia 5: Detalle de los 4 Security Issues en SonarQube sobre CodigoFuenteETA (Blocker secrets:S6698 en db.js:6, CORS en app.js:23, límite multer en contracts.js:14 y Express version en app.js:21)](Evidencias_Herramientas/06_sonarqube_issues_seguridad_v2.png)
+
+![Evidencia 6: Auditoría real SCA (npm audit: 10 vulnerabilidades Backend y 25 Frontend) y SAST Linter (ESLint 9: 9 errores y 3 advertencias en 40 archivos de CodigoFuenteETA/FRONTEND)](Evidencias_Herramientas/04_eslint_y_npm_audit_v2.png)
+
+### 6.2. Resultados de pruebas funcionales, regresión, seguridad (Pentest/DAST ZAP), cobertura ampliada y Lighthouse
 
 La ejecución de `test_et_funcional_y_seguridad.py` completó los primeros 15 escenarios en **0,88 segundos**, validando las mejoras incorporadas (Yup, `/auditoria` protegida, multi-archivos y `11,7 ms` de latencia), pero confirmando **7 fallos reales de seguridad y negocio en Atlas** (incluyendo el borrado no autenticado `ET-08` y las fallas del nuevo módulo de contratos compartidos `ET-07`). En la consola de Pytest las 11 funciones aparecen como `PASSED` porque concluyeron la captura de evidencia sin interrumpirse, mientras el reporte técnico clasifica cada caso según el cumplimiento del ERS:
 
-![Evidencia 4: Ejecución en consola de test_et_funcional_y_seguridad.py (11 funciones Pytest en modo auditoría en 0,88 s — 8 casos aprobados y 7 fallos reales de Atlas)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/01_funcional_seguridad_consola.png)
+![Evidencia 7: Ejecución en consola de test_et_funcional_y_seguridad.py (11 funciones Pytest en modo auditoría en 0,88 s — 8 casos aprobados y 7 fallos reales de Atlas)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/01_funcional_seguridad_consola.png)
 
-![Evidencia 5: Reporte consolidado de pruebas funcionales, regresión y seguridad en CodigoFuenteETA](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/01_reporte_funcional_seguridad.png)
+![Evidencia 8: Reporte consolidado de pruebas funcionales, regresión y seguridad en CodigoFuenteETA](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/01_reporte_funcional_seguridad.png)
 
-Adicionalmente, la suite de cobertura ampliada (`test_et_cobertura_ampliada.py`) ejecutó los 7 casos complementarios (`ET-16` a `ET-22`) en **8,21 segundos**, elevando la cobertura plena del ERS v2.0 a **36/42 requisitos (85,7 %)** —y **38/42 (90,5 %)** al sumar los 2 requisitos de cobertura parcial (`NFR-USAB-1` y `NFR-USAB-3`)— y detectando **2 defectos adicionales en Atlas** (`ET-16` ausencia de revocación post-logout y `ET-19` fuga de error SQL `500` ante correo duplicado), mientras confirmó el cumplimiento de registro/roles, carga móvil (`390,1 ms`), responsividad y soporte en Microsoft Edge:
+Como complemento DAST de caja negra sobre los contenedores desplegados de `CodigoFuenteETA`, se ejecutó **OWASP ZAP 2.17.1** contra el Backend API (`:4451`) y el Frontend (`:3351`), confirmando **1 alerta High** (*Vulnerable JS Library* en `swagger-ui-bundle.js`), **6 alertas Medium** combinadas (`Cross-Domain Misconfiguration / CORS *`, ausencia de `CSP`, `Missing Anti-clickjacking Header` y falta de `SRI`) y **13 alertas Low** (`X-Powered-By`, `Server` version, `X-Content-Type-Options` y `Permissions-Policy`):
 
-![Evidencia 6: Ejecución en consola de test_et_cobertura_ampliada.py (6 funciones Pytest en modo auditoría en 8,21 s — 5 casos aprobados y 2 fallos reales de Atlas)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/13_consola_cobertura_ampliada.png)
+![Evidencia 9: Reporte oficial OWASP ZAP 2.17.1 sobre Backend API de CodigoFuenteETA (:4451 — 1 High, 3 Medium, 6 Low)](Evidencias_Herramientas/01_owasp_zap_api_v2.png)
 
-![Evidencia 7: Reporte HTML de la Suite de Cobertura Ampliada (ET-16 a ET-22)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/14_reporte_cobertura_ampliada.png)
+![Evidencia 10: Reporte oficial OWASP ZAP 2.17.1 sobre Frontend de CodigoFuenteETA (:3351 — 3 Medium, 7 Low)](Evidencias_Herramientas/02_owasp_zap_frontend_v2.png)
 
-![Evidencia 8: Validación de carga y diseño responsivo en viewport móvil (375×812 — ET-20 y ET-21)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/15_vista_movil_375x812_atlas.png)
+Adicionalmente, la suite de cobertura ampliada (`test_et_cobertura_ampliada.py`) ejecutó los 7 casos complementarios (`ET-16` a `ET-22`) en **8,21 segundos**, elevando la cobertura plena del ERS v2.0 a **36/42 requisitos (85,7 %)** —y **38/42 (90,5 %)** al sumar los 2 requisitos de cobertura parcial (`NFR-USAB-1` y `NFR-USAB-3`)— y detectando **2 defectos adicionales en Atlas** (`ET-16` ausencia de revocación post-logout y `ET-19` fuga de error SQL `500` ante correo duplicado), mientras confirmó el cumplimiento de registro/roles, carga móvil (`390,1 ms`), responsividad y soporte en Microsoft Edge. La auditoría oficial con **Google Lighthouse** sobre `:3351/login` respaldó cuantitativamente el desempeño y accesibilidad base (**Performance 93**, **Accessibility 96**, **Best Practices 100**, **SEO 83**, FCP/LCP `1,4 s` y CLS `0`):
+
+![Evidencia 11: Ejecución en consola de test_et_cobertura_ampliada.py (6 funciones Pytest en modo auditoría en 8,21 s — 5 casos aprobados y 2 fallos reales de Atlas)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/13_consola_cobertura_ampliada.png)
+
+![Evidencia 12: Reporte HTML de la Suite de Cobertura Ampliada (ET-16 a ET-22)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/14_reporte_cobertura_ampliada.png)
+
+![Evidencia 13: Validación de carga y diseño responsivo en viewport móvil (375×812 — ET-20 y ET-21)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/15_vista_movil_375x812_atlas.png)
+
+![Evidencia 14: Auditoría oficial Google Lighthouse móvil sobre CodigoFuenteETA (:3351/login — Performance 93, Accessibility 96, Best Practices 100, SEO 83)](Evidencias_Herramientas/03_lighthouse_atlas_v2.png)
 
 ### 6.3. Comparativa de rendimiento y pruebas de carga, estrés y pico (750 muestras)
 
@@ -382,17 +396,17 @@ La eliminación de `delay(4000)` produjo una mejora radical y cuantificable entr
 | Estrés sobre `/clientes` (concurrencia) | `4.019 ms` · `6,17 req/s` · `100 %` rechazo | `38,3 ms` (10 hilos) · `465,6 ms` (150 hilos) · **`271,5 req/s`** · **`0 %` error** | **Cuello de botella corregido** |
 | Pico de 200 usuarios (`NFR-PERF-3`) + RTO | `342,4 ms` (solo `/contratos/1`) · RTO `8,4 ms` | `598,7 ms` (`/clientes` autenticado) · `240,7 req/s` · **`0 %` error** · **RTO `7,0 ms`** | **Cumple 200 usuarios con JWT** |
 
-![Evidencia 9: Reporte de Carga, Estrés y Pico sobre CodigoFuenteETA (750 muestras reales y RTO 7,0 ms)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/02_reporte_estres.png)
+![Evidencia 15: Reporte de Carga, Estrés y Pico sobre CodigoFuenteETA (750 muestras reales y RTO 7,0 ms)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/02_reporte_estres.png)
 
 ### 6.4. Evidencia de automatización E2E, CI/CD en GitHub Actions y estimación desglosada de eficiencia
 
 La suite refactorizada con **Page Object Model (`LoginPage` y `AtlasAppPage`)** validó login, navegación a clientes/contratos y logout contra `http://localhost:3351` en **12,58 segundos** con 100 % de aprobación:
 
-![Evidencia 10: Ejecución en vivo de Selenium WebDriver + POM contra http://localhost:3351 (3 passed en 12,58 s)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/03_selenium_pom_et_consola.png)
+![Evidencia 16: Ejecución en vivo de Selenium WebDriver + POM contra http://localhost:3351 (3 passed en 12,58 s)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/03_selenium_pom_et_consola.png)
 
 **Evidencia real de ejecución de CI/CD en GitHub Actions (`.github/workflows/ci-devsecops-atlas.yml`):** se completó la ejecución del pipeline en el repositorio oficial (originado en `unidad-3-automatizacion-pentesting` e integrado también en la rama de entrega `entrega-ava-examen-transversal-v2`). En el **Run #1** (`17 s`, *Success*, mostrado en la captura inferior) validó `Gitleaks` y `Build & SCA`; posteriormente, en el **Run #2** (`30 s`, commit `72d8f5f` en GitHub Actions) se integraron los 4 jobs completos, generando **2 Artifacts descargables** (`gitleaks-results.sarif` de 6,76 KB y `reporte-sast-atlas` de 19,5 KB) y **bloqueando automáticamente el Job 4 (Deploy Staging)** mediante *Fail Fast* al detectar vulnerabilidades en `npm audit` (`exit code 1`) y errores de `ESLint 9` (`exit code 2`):
 
-![Evidencia 11: Ejecución real en GitHub Actions — Run #1 (17 s, Success en Jobs 1 y 2: Gitleaks y Build & SCA); Run #2 (30 s, commit 72d8f5f) amplió a 4 jobs con bloqueo Fail Fast](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/07_evidencia_github_actions_cicd.png)
+![Evidencia 17: Ejecución real en GitHub Actions — Run #1 (17 s, Success en Jobs 1 y 2: Gitleaks y Build & SCA); Run #2 (30 s, commit 72d8f5f) amplió a 4 jobs con bloqueo Fail Fast](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/07_evidencia_github_actions_cicd.png)
 
 **Estimación desglosada de eficiencia (Manual vs. Automatizado):** para respaldar cuantitativamente la ganancia de tiempo y recursos con cifras verificables, se desglosa cada actividad de un ciclo completo de aseguramiento:
 
@@ -660,7 +674,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "inseguro";
 
 ![Evidencia Anexo C: Consola de ejecución de test_et_estres_comparativo.py (3 funciones Pytest que cubren los 4 escenarios — test_et_est_02 ejecuta B1 y B2 — en 9,83 s, RTO 7,0 ms)](../Examen%20Transversal/Suite_Pruebas_ET/Evidencias_ET/02_estres_comparativo_consola.png)
 
-**Muestra de datos crudos registrados (`jmeter_resultados_et.csv` — total 750 muestras):**
+**Muestra de datos crudos registrados (`jmeter_resultados_et.csv` — formato CSV compatible con JMeter generado por `test_et_estres_comparativo.py` a partir del plan `.jmx` de Unidad 3 · total 750 muestras):**
 
 ```csv
 ts,escenario,endpoint,code,latency_ms,ok,bytes
